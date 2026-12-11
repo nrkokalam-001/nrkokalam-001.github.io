@@ -7,151 +7,159 @@
     <script src="https://tailwindcss.com"></script>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        body { font-family: 'Hind Siliguri', sans-serif; background-color: #f8fafc; }
+        body { font-family: 'Hind Siliguri', sans-serif; background-color: #f1f5f9; }
     </style>
 </head>
 <body class="text-slate-800">
 
-    <!-- হেডার ও ডানদিকের মেনু বাটন -->
-    <header class="bg-emerald-800 text-white shadow-md sticky top-0 z-40">
-        <div class="max-w-5xl mx-auto px-4 py-3.5 flex justify-between items-center">
-            <!-- দোকানের নাম -->
-            <div>
-                <h1 class="text-xl md:text-2xl font-bold">এ মালেক স্টোর এন্ড টেলিকম</h1>
-                <p class="text-xs text-emerald-200">মুদি সামগ্রী • কসমেটিক্স • ইলেকট্রনিক্স • টেলিকম</p>
+    <!-- উপরের হেডার বার (ডানদিকে কার্ট, মাঝখানে সার্চ, একদম ডানে মেনু) -->
+    <header class="bg-emerald-800 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+            
+            <!-- বাম পাশে দোকানের সংক্ষিপ্ত নাম -->
+            <div onclick="showSection('home')" class="cursor-pointer shrink-0">
+                <h1 class="text-sm sm:text-lg font-bold leading-tight">এ মালেক স্টোর</h1>
+                <p class="text-[10px] text-emerald-200 hidden sm:block">এন্ড টেলিকম • নওগাঁ</p>
             </div>
 
-            <!-- ডানদিকের বাটনসমূহ (কার্ট + মেনু) -->
-            <div class="flex items-center gap-2">
-                <button class="bg-amber-400 text-slate-900 px-3 py-2 rounded-xl font-bold text-sm flex items-center gap-1 shadow">
-                    <span>🛒</span>
-                    <span id="cart-count" class="bg-red-600 text-white text-xs px-1.5 py-0.5 rounded-full">0</span>
-                </button>
-                
-                <!-- ডানদিকের মেনু খোলার বাটন -->
-                <button onclick="toggleMenu()" class="bg-emerald-700 hover:bg-emerald-600 border border-emerald-500 px-3 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 shadow transition">
-                    <span>☰ মেনু</span>
-                </button>
-            </div>
-        </div>
+            <!-- কার্ট বাটন -->
+            <button class="bg-amber-400 hover:bg-amber-300 text-slate-900 px-2.5 py-1.5 rounded-lg font-bold text-xs sm:text-sm flex items-center gap-1 shrink-0 shadow">
+                <span>🛒</span>
+                <span id="cart-count" class="bg-red-600 text-white text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+            </button>
 
-        <!-- সার্চ বার -->
-        <div class="max-w-5xl mx-auto px-4 pb-3">
-            <input type="text" placeholder="পণ্যের নাম লিখে খুঁজুন..." 
-                class="w-full px-4 py-2 rounded-xl text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+            <!-- মাঝখানে সার্চ বার (কার্ট ও মেনুর মাঝে) -->
+            <div class="flex-1 max-w-md">
+                <input type="text" id="search-input" placeholder="পণ্য খুঁজুন..." 
+                    class="w-full px-3 py-1.5 rounded-lg text-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner">
+            </div>
+
+            <!-- একদম ডান পাশে মেনু বাটন -->
+            <button onclick="toggleRightPopupMenu()" class="bg-emerald-700 hover:bg-emerald-600 border border-emerald-500 px-3 py-1.5 rounded-lg font-bold text-xs sm:text-sm flex items-center gap-1 shrink-0 shadow">
+                <span>☰</span>
+                <span class="hidden sm:inline">মেনু</span>
+            </button>
         </div>
     </header>
 
-    <!-- ডানদিকের স্লাইড মেনু (Right-Side Drawer Menu) -->
-    <div id="menu-overlay" onclick="toggleMenu()" class="fixed inset-0 bg-black/50 hidden z-50 transition-opacity"></div>
-    <aside id="right-menu" class="fixed top-0 right-0 w-72 h-full bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
-        <!-- মেনু হেডার -->
-        <div class="bg-emerald-800 text-white p-4 flex justify-between items-center">
-            <span class="font-bold text-lg">মেনু তালিকা</span>
-            <button onclick="toggleMenu()" class="text-2xl leading-none hover:text-amber-300">&times;</button>
+    <!-- ডান পাশে পপআপ মেনু (Right Side Popup Menu) -->
+    <div id="menu-backdrop" onclick="closeAllMenus()" class="fixed inset-0 bg-black/40 hidden z-50"></div>
+    
+    <div id="right-popup-menu" class="fixed top-14 right-3 w-64 bg-white rounded-2xl shadow-2xl border border-slate-200 hidden z-50 overflow-hidden">
+        <div class="bg-emerald-800 text-white px-4 py-2.5 flex justify-between items-center">
+            <span class="font-bold text-sm">মেনু অপশন</span>
+            <button onclick="closeAllMenus()" class="text-lg leading-none hover:text-amber-300">&times;</button>
         </div>
 
-        <!-- মেনু আইটেমসমূহ -->
-        <nav class="p-3 space-y-1.5 overflow-y-auto flex-1 font-semibold text-slate-700">
-            
+        <div class="p-2 space-y-1 text-sm font-semibold text-slate-700">
             <!-- ১. হোম -->
-            <button onclick="showSection('home')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2.5 transition">
+            <button onclick="showSection('home')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2 transition">
                 <span>🏠</span> হোম (Home)
             </button>
 
-            <!-- ২. পণ্যের বিবরণ (সাব-মেনুসহ) -->
-            <div>
-                <button onclick="toggleProductSubmenu()" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-emerald-50/70 hover:bg-emerald-100 text-emerald-900 flex items-center justify-between transition">
-                    <span class="flex items-center gap-2.5"><span>📦</span> পণ্যের বিবরণ (Product Details)</span>
-                    <span id="submenu-arrow" class="text-xs transition-transform">▼</span>
-                </button>
-
-                <!-- নতুন আইটেম মেনু (Grocery, Cosmetic, Electronic, Telecom) -->
-                <div id="product-submenu" class="hidden mt-1 ml-4 pl-3 border-l-2 border-emerald-500 space-y-1 text-sm">
-                    <button onclick="showSection('grocery')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700 flex items-center gap-2">
-                        <span>🛒</span> মুদি সামগ্রী (Grocery)
-                    </button>
-                    <button onclick="showSection('cosmetic')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700 flex items-center gap-2">
-                        <span>✨</span> কসমেটিক্স (Cosmetic)
-                    </button>
-                    <button onclick="showSection('electronic')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700 flex items-center gap-2">
-                        <span>🔌</span> ইলেকট্রনিক্স (Electronic)
-                    </button>
-                    <button onclick="showSection('telecom')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700 flex items-center gap-2">
-                        <span>📱</span> টেলিকম (Telecom)
-                    </button>
-                </div>
-            </div>
+            <!-- ২. পণ্যের বিবরণ (ক্লিক করলে নতুন পপআপ খুলবে) -->
+            <button onclick="openProductCategoryPopup()" class="w-full text-left px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 flex items-center justify-between transition">
+                <span class="flex items-center gap-2"><span>📦</span> পণ্যের বিবরণ</span>
+                <span class="text-xs bg-emerald-700 text-white px-2 py-0.5 rounded-full">মেনু ▸</span>
+            </button>
 
             <!-- ৩. পরামর্শ -->
-            <button onclick="showSection('advice')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2.5 transition">
+            <button onclick="showSection('advice')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2 transition">
                 <span>💡</span> পরামর্শ (Advice)
             </button>
 
             <!-- ৪. যোগাযোগ -->
-            <button onclick="showSection('contact')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2.5 transition">
+            <button onclick="showSection('contact')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2 transition">
                 <span>📞</span> যোগাযোগ (Contact)
             </button>
-        </nav>
-
-        <div class="p-4 border-t text-xs text-center text-slate-500 bg-slate-50">
-            এ মালেক স্টোর এন্ড টেলিকম<br>হোয়াটসঅ্যাপ: 01705208843
         </div>
-    </aside>
+    </div>
 
-    <!-- মূল কন্টেন্ট এরিয়া (মেনু অনুযায়ী পরিবর্তন হবে) -->
-    <main class="max-w-5xl mx-auto px-4 mt-6 pb-20">
+    <!-- পণ্যের বিবরণ-এ ক্লিক করলে নতুন পপআপ (Grocery, Cosmetic, Electronic, Telecom) -->
+    <div id="product-category-popup" class="fixed inset-0 flex items-center justify-center p-4 hidden z-50 pointer-events-none">
+        <div class="bg-white w-full max-w-xs rounded-2xl shadow-2xl border-2 border-emerald-600 overflow-hidden pointer-events-auto transform transition-all">
+            <div class="bg-emerald-700 text-white px-4 py-3 flex justify-between items-center">
+                <h3 class="font-bold text-base">📦 পণ্যের ক্যাটাগরি বেছে নিন</h3>
+                <button onclick="closeProductCategoryPopup()" class="text-xl leading-none hover:text-amber-300">&times;</button>
+            </div>
+            <div class="p-3 grid grid-cols-1 gap-2 text-sm font-bold">
+                <button onclick="showSection('grocery')" class="w-full text-left px-4 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-900 flex items-center gap-3 transition shadow-xs">
+                    <span class="text-xl">🛒</span>
+                    <div>
+                        <div>মুদি সামগ্রী (Grocery)</div>
+                        <div class="text-[11px] font-normal opacity-80">চাল, ডাল, তেল, চিনি ও মশলা</div>
+                    </div>
+                </button>
 
-        <!-- সেকশন ১: হোম (Home) -->
+                <button onclick="showSection('cosmetic')" class="w-full text-left px-4 py-3 rounded-xl bg-pink-50 hover:bg-pink-600 hover:text-white text-pink-900 flex items-center gap-3 transition shadow-xs">
+                    <span class="text-xl">✨</span>
+                    <div>
+                        <div>কসমেটিক্স (Cosmetic)</div>
+                        <div class="text-[11px] font-normal opacity-80">সাবান, শ্যাম্পু, ক্রিম ও প্রসাধনী</div>
+                    </div>
+                </button>
+
+                <button onclick="showSection('electronic')" class="w-full text-left px-4 py-3 rounded-xl bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-900 flex items-center gap-3 transition shadow-xs">
+                    <span class="text-xl">🔌</span>
+                    <div>
+                        <div>ইলেকট্রনিক্স (Electronic)</div>
+                        <div class="text-[11px] font-normal opacity-80">বাল্ব, চার্জার, কেবল ও এক্সেসরিজ</div>
+                    </div>
+                </button>
+
+                <button onclick="showSection('telecom')" class="w-full text-left px-4 py-3 rounded-xl bg-amber-50 hover:bg-amber-500 hover:text-slate-900 text-amber-900 flex items-center gap-3 transition shadow-xs">
+                    <span class="text-xl">📱</span>
+                    <div>
+                        <div>টেলিকম (Telecom)</div>
+                        <div class="text-[11px] font-normal opacity-80">ফ্লেক্সিলোড, এমবি ও মিনিট অফার</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- মূল কন্টেন্ট এরিয়া -->
+    <main class="max-w-5xl mx-auto px-4 mt-5 pb-20">
+
+        <!-- হোম সেকশন -->
         <div id="sec-home" class="page-section space-y-4">
-            <div class="bg-gradient-to-r from-emerald-800 to-teal-700 text-white p-6 rounded-2xl shadow">
-                <h2 class="text-2xl font-bold">স্বাগতম! এ মালেক স্টোর এন্ড টেলিকম</h2>
-                <p class="text-sm text-emerald-100 mt-1">ডানদিকের <b>☰ মেনু</b> বাটনে ক্লিক করে মুদি সামগ্রী, কসমেটিক্স, ইলেকট্রনিক্স ও টেলিকম পণ্য অর্ডার করুন।</p>
-                <div class="mt-4 flex flex-wrap gap-2">
-                    <button onclick="showSection('grocery')" class="bg-white text-emerald-900 px-4 py-2 rounded-xl text-xs font-bold shadow">🛒 মুদি অর্ডার</button>
-                    <button onclick="showSection('cosmetic')" class="bg-white text-emerald-900 px-4 py-2 rounded-xl text-xs font-bold shadow">✨ কসমেটিক্স</button>
-                    <button onclick="showSection('electronic')" class="bg-white text-emerald-900 px-4 py-2 rounded-xl text-xs font-bold shadow">🔌 ইলেকট্রনিক্স</button>
-                    <button onclick="showSection('telecom')" class="bg-amber-400 text-slate-900 px-4 py-2 rounded-xl text-xs font-bold shadow">📱 টেলিকম অফার</button>
+            <div class="bg-gradient-to-r from-emerald-800 to-teal-700 text-white p-6 rounded-2xl shadow-md">
+                <h2 class="text-xl sm:text-2xl font-bold">এ মালেক স্টোর এন্ড টেলিকম</h2>
+                <p class="text-xs sm:text-sm text-emerald-100 mt-1">উপরের ডানপাশের <b>☰ মেনু</b> বাটনে চাপ দিয়ে আপনার প্রয়োজনীয় পণ্যের ক্যাটাগরি বেছে নিন।</p>
+                <div class="mt-4">
+                    <button onclick="openProductCategoryPopup()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-4 py-2 rounded-xl text-sm shadow transition">
+                        📦 পণ্যের বিবরণ দেখুন
+                    </button>
                 </div>
             </div>
         </div>
 
-        <!-- সেকশন ২.১: মুদি সামগ্রী (Grocery + অর্ডার ফর্মুলা) -->
-        <div id="sec-grocery" class="page-section hidden bg-white p-5 rounded-2xl shadow-sm border space-y-4">
-            <h2 class="text-xl font-bold text-emerald-800 border-b pb-2">🛒 মুদি সামগ্রী (Grocery) - অর্ডার ফর্মুলা</h2>
-            <p class="text-sm text-slate-600">এখানে গুগল শিট থেকে মুদি পণ্য লোড হবে এবং ওজন/পরিমাণ (কেজি/লিটার) অনুযায়ী অর্ডার ফর্মুলা থাকবে।</p>
-            <div class="bg-emerald-50 p-4 rounded-xl text-sm text-emerald-900">
-                <b>অর্ডার ফর্মুলা:</b> পণ্যের পরিমাণ (+ / -) নির্বাচন ➔ মোট মূল্য হিসাব ➔ ক্যাশ অন ডেলিভারি বা বিকাশ (01319 131 943)।
-            </div>
+        <!-- মুদি সেকশন -->
+        <div id="sec-grocery" class="page-section hidden bg-white p-5 rounded-2xl shadow border">
+            <h2 class="text-lg font-bold text-emerald-800 border-b pb-2">🛒 মুদি সামগ্রী (Grocery) - অর্ডার ফর্মুলা</h2>
+            <p class="text-sm text-slate-600 mt-2">পরবর্তী ধাপে এখানে গুগল শিট থেকে মুদি পণ্যের তালিকা ও কার্ট ফর্মুলা যুক্ত হবে।</p>
         </div>
 
-        <!-- সেকশন ২.২: কসমেটিক্স (Cosmetic + অর্ডার ফর্মুলা) -->
-        <div id="sec-cosmetic" class="page-section hidden bg-white p-5 rounded-2xl shadow-sm border space-y-4">
-            <h2 class="text-xl font-bold text-pink-700 border-b pb-2">✨ কসমেটিক্স (Cosmetic) - অর্ডার ফর্মুলা</h2>
-            <p class="text-sm text-slate-600">এখানে গুগল শিট থেকে সব ধরনের কসমেটিক্স পণ্য লোড হবে।</p>
-            <div class="bg-pink-50 p-4 rounded-xl text-sm text-pink-900">
-                <b>অর্ডার ফর্মুলা:</b> ব্র্যান্ড ও পিস নির্বাচন ➔ কার্টে যোগ ➔ সরাসরি হোয়াটসঅ্যাপ অর্ডার।
-            </div>
+        <!-- কসমেটিক সেকশন -->
+        <div id="sec-cosmetic" class="page-section hidden bg-white p-5 rounded-2xl shadow border">
+            <h2 class="text-lg font-bold text-pink-700 border-b pb-2">✨ কসমেটিক্স (Cosmetic) - অর্ডার ফর্মুলা</h2>
+            <p class="text-sm text-slate-600 mt-2">পরবর্তী ধাপে এখানে কসমেটিক্স পণ্যের তালিকা ও অর্ডার ফর্মুলা যুক্ত হবে।</p>
         </div>
 
-        <!-- সেকশন ২.৩: ইলেকট্রনিক্স (Electronic + অর্ডার ফর্মুলা) -->
-        <div id="sec-electronic" class="page-section hidden bg-white p-5 rounded-2xl shadow-sm border space-y-4">
-            <h2 class="text-xl font-bold text-blue-800 border-b pb-2">🔌 ইলেকট্রনিক্স (Electronic) - অর্ডার ফর্মুলা</h2>
-            <p class="text-sm text-slate-600">এখানে বাল্ব, চার্জার, কেবল, মাল্টিপ্লাগ ও অন্যান্য ইলেকট্রনিক্স পণ্য ও ওয়ারেন্টি তথ্য থাকবে।</p>
-            <div class="bg-blue-50 p-4 rounded-xl text-sm text-blue-900">
-                <b>অর্ডার ফর্মুলা:</b> মডেল ও ওয়ারেন্টি যাচাই ➔ পিস সিলেক্ট ➔ হোম ডেলিভারি / দোকান পিকআপ অর্ডার।
-            </div>
+        <!-- ইলেকট্রনিক সেকশন -->
+        <div id="sec-electronic" class="page-section hidden bg-white p-5 rounded-2xl shadow border">
+            <h2 class="text-lg font-bold text-blue-800 border-b pb-2">🔌 ইলেকট্রনিক্স (Electronic) - অর্ডার ফর্মুলা</h2>
+            <p class="text-sm text-slate-600 mt-2">পরবর্তী ধাপে এখানে ইলেকট্রনিক্স পণ্যের তালিকা ও অর্ডার ফর্মুলা যুক্ত হবে।</p>
         </div>
 
-        <!-- সেকশন ২.৪: টেলিকম (Telecom + রিচার্জ/অফার অর্ডার ফর্মুলা) -->
-        <div id="sec-telecom" class="page-section hidden bg-white p-5 rounded-2xl shadow-sm border space-y-4">
-            <h2 class="text-xl font-bold text-amber-700 border-b pb-2">📱 টেলিকম (Telecom) - রিচার্জ ও এমবি অফার ফর্মুলা</h2>
-            <div class="grid md:grid-cols-2 gap-3 text-sm">
-                <select id="tel-op" class="border p-2.5 rounded-xl">
+        <!-- টেলিকম সেকশন -->
+        <div id="sec-telecom" class="page-section hidden bg-white p-5 rounded-2xl shadow border space-y-3">
+            <h2 class="text-lg font-bold text-amber-700 border-b pb-2">📱 টেলিকম (Telecom) - রিচার্জ ও এমবি অফার ফর্মুলা</h2>
+            <div class="grid sm:grid-cols-3 gap-2.5 text-sm">
+                <select id="tel-op" class="border p-2.5 rounded-xl bg-slate-50">
                     <option>গ্রামীণফোন (GP)</option>
                     <option>বাংলালিংক (Banglalink)</option>
                     <option>রবি (Robi)</option>
                     <option>এয়ারটেল (Airtel)</option>
                     <option>টেলিটক (Teletalk)</option>
                 </select>
-                <input type="tel" id="tel-num" placeholder="মোবাইল নম্বর লিখুন (017...)" class="border p-2.5 rounded-xl">
