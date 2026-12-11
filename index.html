@@ -3,183 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>এ মালেক স্টোর এন্ড টেলিকম</title>
+    <title>এ মালেক স্টোর এন্ড টেলিকম | নওগাঁ সদর</title>
     <script src="https://tailwindcss.com"></script>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        body { font-family: 'Hind Siliguri', sans-serif; background-color: #f3f4f6; }
+        body { font-family: 'Hind Siliguri', sans-serif; background-color: #f8fafc; }
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-header { background: linear-gradient(135deg, #065f46 0%, #047857 100%); }
     </style>
 </head>
-<body class="pb-24">
+<body class="pb-28 text-slate-800">
 
-    <!-- হেডার সেকশন -->
-    <header class="bg-emerald-700 text-white sticky top-0 z-40 shadow-md">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
-            <div>
-                <h1 class="text-xl md:text-2xl font-bold">এ মালেক স্টোর এন্ড টেলিকম</h1>
-                <p class="text-xs text-emerald-100">মুদি সামগ্রী • ইলেকট্রনিক্স • টেলিকম ও কসমেটিক্স</p>
+    <!-- প্রিমিয়াম হেডার -->
+    <header class="glass-header text-white sticky top-0 z-40 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 py-3.5 flex justify-between items-center">
+            <div class="flex items-center gap-2.5">
+                <div class="bg-white/20 p-2 rounded-xl backdrop-blur-sm text-xl">🏪</div>
+                <div>
+                    <h1 class="text-lg md:text-2xl font-bold tracking-tight">এ মালেক স্টোর এন্ড টেলিকম</h1>
+                    <p class="text-[11px] md:text-xs text-emerald-100">নওগাঁ সদর • মুদি সামগ্রী, ইলেকট্রনিক্স ও টেলিকম</p>
+                </div>
             </div>
-            <button onclick="toggleCart()" class="relative bg-white text-emerald-800 px-3.5 py-2 rounded-lg font-bold shadow flex items-center gap-2 hover:bg-emerald-50 transition">
-                <span>🛒 কার্ট</span>
-                <span id="cart-count" class="bg-red-600 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+            <button onclick="toggleCart()" class="relative bg-amber-400 hover:bg-amber-300 text-slate-900 px-3.5 py-2 rounded-xl font-bold shadow-md flex items-center gap-1.5 transition active:scale-95">
+                <span>🛒</span>
+                <span class="hidden sm:inline text-sm">কার্ট</span>
+                <span id="cart-count" class="bg-red-600 text-white text-xs px-2 py-0.5 rounded-full font-extrabold">0</span>
             </button>
         </div>
 
-        <!-- সার্চ বার -->
-        <div class="max-w-5xl mx-auto px-4 pb-3">
-            <input type="text" id="search-input" onkeyup="filterProducts()" placeholder="পণ্যের নাম বা কোম্পানি লিখে খুঁজুন (যেমন: চাল, তৈল, চিনি, চার্জার)..." 
-                class="w-full px-4 py-2 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-emerald-300 shadow-inner text-sm">
+        <!-- আধুনিক সার্চ বার -->
+        <div class="max-w-5xl mx-auto px-4 pb-3.5">
+            <div class="relative">
+                <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400">🔍</span>
+                <input type="text" id="search-input" onkeyup="filterProducts()" placeholder="কী খুঁজছেন? যেমন: চাল, তৈল, চিনি, চার্জার, ডাল..." 
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner text-sm font-medium">
+            </div>
         </div>
     </header>
 
-    <!-- ক্যাটাগরি বাটন -->
-    <div class="bg-white shadow-sm sticky top-[106px] z-30 border-b">
+    <!-- ক্যাটাগরি ফিল্টার ট্যাব -->
+    <nav class="bg-white/95 backdrop-blur-md shadow-sm sticky top-[116px] z-30 border-b border-slate-200">
         <div id="category-tabs" class="max-w-5xl mx-auto px-4 py-2.5 flex gap-2 overflow-x-auto hide-scrollbar">
-            <button onclick="selectCategory('সব')" class="bg-emerald-600 text-white px-4 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap">সব পণ্য</button>
+            <!-- জাভাস্ক্রিপ্ট দিয়ে ক্যাটাগরি আসবে -->
         </div>
-    </div>
+    </nav>
 
-    <!-- পণ্যের তালিকা (গ্রিড) -->
-    <main class="max-w-5xl mx-auto px-4 mt-5">
-        <div id="loading" class="text-center py-12">
-            <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-emerald-600 border-t-transparent"></div>
-            <p class="mt-2 text-gray-600 font-medium">গুগল শিট থেকে পণ্যের তালিকা লোড হচ্ছে...</p>
+    <main class="max-w-5xl mx-auto px-4 mt-4 space-y-5">
+        
+        <!-- টেলিকম ও দ্রুত অর্ডার ব্যানার -->
+        <section class="bg-gradient-to-r from-emerald-800 via-teal-700 to-emerald-700 rounded-2xl p-4 md:p-5 text-white shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+                <span class="bg-amber-400 text-slate-900 text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase">দ্রুত সেবা</span>
+                <h2 class="text-lg md:text-xl font-bold mt-1">ফ্লেক্সিলোড, এমবি/মিনিট অফার ও হোম ডেলিভারি!</h2>
+                <p class="text-xs md:text-sm text-emerald-100 mt-0.5">যেকোনো সিমের স্পেশাল অফার বা বাজারের লিস্ট সরাসরি হোয়াটসঅ্যাপে পাঠান।</p>
+            </div>
+            <div class="flex gap-2 w-full sm:w-auto">
+                <button onclick="openTelecomModal()" class="flex-1 sm:flex-none bg-white text-emerald-900 hover:bg-emerald-50 font-bold text-xs md:text-sm px-4 py-2.5 rounded-xl shadow transition text-center">
+                    📱 রিচার্জ / অফার নিন
+                </button>
+                <a href="https://wa.me" target="_blank" class="flex-1 sm:flex-none bg-emerald-950/50 hover:bg-emerald-950/70 border border-emerald-400/30 text-white font-semibold text-xs md:text-sm px-4 py-2.5 rounded-xl transition text-center">
+                    💬 চ্যাট করুন
+                </a>
+            </div>
+        </section>
+
+        <!-- লোডিং অ্যানিমেশন -->
+        <div id="loading" class="text-center py-16">
+            <div class="inline-block animate-spin rounded-full h-10 w-10 border-4 border-emerald-600 border-t-transparent"></div>
+            <p class="mt-3 text-slate-600 font-semibold">দোকানের পণ্যের তালিকা লোড হচ্ছে...</p>
         </div>
 
-        <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
-            <!-- জাভাস্ক্রিপ্ট দিয়ে পণ্য এখানে লোড হবে -->
+        <!-- পণ্যের গ্রিড -->
+        <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 md:gap-4">
+            <!-- পণ্য কার্ড এখানে আসবে -->
         </div>
     </main>
 
-    <!-- ফ্লোটিং হোয়াটসঅ্যাপ বাটন -->
-    <a href="https://wa.me" target="_blank" class="fixed bottom-5 left-5 bg-green-600 hover:bg-green-700 text-white px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-semibold z-30 text-sm">
-        <span>💬 সরাসরি কথা বলুন</span>
-    </a>
+    <!-- নিচের ভাসমান চেকআউট বার (কার্টে পণ্য থাকলে দেখাবে) -->
+    <div id="floating-cart-bar" class="fixed bottom-4 inset-x-4 max-w-2xl mx-auto bg-slate-900 text-white p-3.5 rounded-2xl shadow-2xl hidden z-30 flex items-center justify-between border border-slate-700">
+        <div class="flex items-center gap-3">
+            <div class="bg-emerald-600 w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg" id="bar-qty">0</div>
+            <div>
+                <p class="text-xs text-slate-300">মোট অর্ডার বিল</p>
+                <p class="text-base font-extrabold text-amber-400" id="bar-total">৳ ০</p>
+            </div>
+        </div>
+        <button onclick="toggleCart()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm shadow transition flex items-center gap-1.5">
+            <span>অর্ডার সম্পন্ন করুন</span>
+            <span>➔</span>
+        </button>
+    </div>
 
     <!-- শপিং কার্ট ও চেকআউট মডাল -->
-    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex justify-end">
+    <div id="cart-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden z-50 flex justify-end">
         <div class="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl">
-            <!-- কার্ট হেডার -->
-            <div class="p-4 bg-emerald-700 text-white flex justify-between items-center">
-                <h2 class="text-lg font-bold">আপনার অর্ডার তালিকা</h2>
-                <button onclick="toggleCart()" class="text-2xl leading-none hover:text-gray-200">&times;</button>
+            <div class="p-4 glass-header text-white flex justify-between items-center">
+                <h2 class="text-lg font-bold flex items-center gap-2">🛒 আপনার বাজারের ব্যাগ</h2>
+                <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-xl hover:bg-white/20">&times;</button>
             </div>
 
-            <!-- কার্ট আইটেম লিস্ট -->
-            <div id="cart-items" class="p-4 overflow-y-auto flex-1 space-y-3">
-                <p class="text-center text-gray-500 mt-10">আপনার কার্ট বর্তমানে খালি</p>
+            <!-- কার্ট আইটেম তালিকা -->
+            <div id="cart-items" class="p-4 overflow-y-auto flex-1 space-y-2.5 bg-slate-50">
+                <p class="text-center text-slate-400 mt-12">আপনার কার্ট বর্তমানে খালি</p>
             </div>
 
-            <!-- চেকআউট ফর্ম ও বিকাশ তথ্য -->
-            <div class="p-4 border-t bg-gray-50 space-y-2.5 overflow-y-auto max-h-[65vh]">
-                <div class="flex justify-between text-lg font-bold text-gray-800">
-                    <span>মোট বিল:</span>
-                    <span id="cart-total">৳ ০</span>
+            <!-- পেমেন্ট ও ঠিকানা ফর্ম -->
+            <div class="p-4 border-t border-slate-200 bg-white space-y-2.5 overflow-y-auto max-h-[68vh] shadow-[0_-4px_15px_rgba(0,0,0,0.05)]">
+                <div class="flex justify-between items-center bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-100">
+                    <span class="font-bold text-slate-700">সর্বমোট বিল:</span>
+                    <span id="cart-total" class="text-xl font-extrabold text-emerald-700">৳ ০</span>
                 </div>
 
-                <!-- বিকাশ পেমেন্ট বক্স -->
-                <div class="bg-pink-50 border border-pink-200 rounded-lg p-3 text-sm">
+                <!-- বিকাশ পেমেন্ট কার্ড -->
+                <div class="bg-pink-50/80 border border-pink-200 rounded-xl p-3 text-sm">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="font-bold text-pink-700">বিকাশ পেমেন্ট / সেন্ড মানি:</p>
-                            <p class="text-lg font-extrabold text-gray-900 tracking-wider">01319 131 943</p>
+                            <span class="text-[11px] font-bold bg-pink-600 text-white px-2 py-0.5 rounded">bKash পেমেন্ট</span>
+                            <p class="text-lg font-extrabold text-slate-900 tracking-wider mt-0.5">01319 131 943</p>
                         </div>
                         <div class="flex flex-col gap-1.5">
-                            <button onclick="copyBkash()" class="bg-pink-600 text-white text-xs px-2.5 py-1.5 rounded hover:bg-pink-700 font-medium">নম্বর কপি</button>
-                            <button onclick="toggleQR()" class="bg-white border border-pink-600 text-pink-700 text-xs px-2.5 py-1 rounded hover:bg-pink-100 font-medium">QR কোড দেখুন</button>
+                            <button onclick="copyBkash()" class="bg-pink-600 text-white text-xs px-3 py-1.5 rounded-lg hover:bg-pink-700 font-semibold shadow-xs">নম্বর কপি</button>
+                            <button onclick="toggleQR()" class="bg-white border border-pink-600 text-pink-700 text-xs px-3 py-1 rounded-lg hover:bg-pink-100 font-semibold">QR কোড</button>
                         </div>
                     </div>
-                    <!-- বিকাশ QR কোড ছবি (গিটহাবে bkash-qr.png নামে আপলোড করলে দেখাবে) -->
-                    <div id="bkash-qr-box" class="hidden mt-3 text-center bg-white p-2 rounded border">
-                        <img src="bkash-qr.png" alt="বিকাশ QR কোড - 01319 131 943" class="w-48 mx-auto rounded">
-                        <p class="text-xs text-gray-500 mt-1">বিকাশ অ্যাপ দিয়ে স্ক্যান করে পেমেন্ট করুন</p>
+                    <div id="bkash-qr-box" class="hidden mt-3 text-center bg-white p-2.5 rounded-xl border border-pink-200">
+                        <img src="bkash-qr.png" alt="বিকাশ QR কোড - 01319 131 943" class="w-44 mx-auto rounded-lg">
+                        <p class="text-xs text-slate-500 mt-1">বিকাশ অ্যাপ দিয়ে স্ক্যান করে পেমেন্ট করুন</p>
                     </div>
-                    <p class="text-xs text-gray-600 mt-1.5">* ক্যাশ অন ডেলিভারি অথবা বিকাশে পেমেন্ট করতে পারবেন।</p>
                 </div>
 
-                <!-- ক্রেতার তথ্য -->
-                <input type="text" id="cust-name" placeholder="আপনার নাম *" class="w-full px-3 py-2 border rounded text-sm focus:outline-none focus:border-emerald-500">
-                <input type="tel" id="cust-phone" placeholder="আপনার মোবাইল নম্বর *" class="w-full px-3 py-2 border rounded text-sm focus:outline-none focus:border-emerald-500">
-                <input type="text" id="cust-address" placeholder="সম্পূর্ণ ঠিকানা (গ্রাম/মহল্লা) *" class="w-full px-3 py-2 border rounded text-sm focus:outline-none focus:border-emerald-500">
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="cust-name" placeholder="আপনার নাম *" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-emerald-500">
+                    <input type="tel" id="cust-phone" placeholder="মোবাইল নম্বর *" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-emerald-500">
+                </div>
+                <input type="text" id="cust-address" placeholder="সম্পূর্ণ ঠিকানা (গ্রাম/মহল্লা, নওগাঁ) *" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-emerald-500">
                 
-                <select id="payment-method" class="w-full px-3 py-2 border rounded text-sm bg-white focus:outline-none focus:border-emerald-500">
-                    <option value="ক্যাশ অন ডেলিভারি (COD)">ক্যাশ অন ডেলিভারি (পণ্য হাতে পেয়ে টাকা)</option>
-                    <option value="বিকাশ পেমেন্ট (01319131943)">বিকাশ পেমেন্ট (01319131943)</option>
+                <select id="payment-method" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white focus:outline-none focus:border-emerald-500 font-medium">
+                    <option value="ক্যাশ অন ডেলিভারি (COD)">💵 ক্যাশ অন ডেলিভারি (পণ্য হাতে পেয়ে টাকা)</option>
+                    <option value="বিকাশ পেমেন্ট (01319131943)">📱 বিকাশ পেমেন্ট (01319 131 943)</option>
                 </select>
 
-                <button onclick="sendWhatsAppOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg shadow text-center transition">
-                    ✅ হোয়াটসঅ্যাপে অর্ডার নিশ্চিত করুন
+                <button onclick="sendWhatsAppOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md text-center transition active:scale-98">
+                    ✅ হোয়াটসঅ্যাপে অর্ডার পাঠান
                 </button>
             </div>
         </div>
     </div>
 
-    <script>
-        const SHEET_ID = '1CnTpTKj2xb_Y5Vds5OWC30KeZLD1TsIHipq7cDATDzQ';
-        const WHATSAPP_NUMBER = '8801705208843';
-        
-        let allProducts = [];
-        let categories = new Set(['সব']);
-        let currentCategory = 'সব';
-        let cart = JSON.parse(localStorage.getItem('malek_store_cart')) || {};
-
-        // গুগল শিট থেকে ডাটা লোড করা
-        async function fetchSheetData() {
-            const url = `https://google.com{SHEET_ID}/gviz/tq?tqx=out:json`;
-            try {
-                const response = await fetch(url);
-                const text = await response.text();
-                const json = JSON.parse(text.substring(47).slice(0, -2));
-                const rows = json.table.rows;
-
-                let activeCategory = 'মুদি সামগ্রী';
-                categories.add(activeCategory);
-
-                rows.forEach((row, index) => {
-                    const c0 = row.c[0]?.v ? String(row.c[0].v).trim() : '';
-                    const c1 = row.c[1]?.v ? String(row.c[1].v).trim() : '';
-                    const c2 = row.c[2]?.v ? String(row.c[2].v).trim() : '';
-                    const c3 = row.c[3]?.v ? String(row.c[3].v).trim() : '';
-                    const c4 = row.c[4]?.v ? String(row.c[4].v).trim() : '';
-
-                    // প্রথম হেডার সারি বাদ দেওয়া
-                    if (index === 0 && c0 === 'কোড') {
-                        return;
-                    }
-
-                    // শিটের মাঝখানে নতুন ক্যাটাগরি হেডার শনাক্ত করা
-                    if (c0 === 'কোড' && c1 !== '') {
-                        activeCategory = c1;
-                        categories.add(activeCategory);
-                        return;
-                    }
-
-                    // পণ্যের নাম এবং সঠিক দাম থাকলে তালিকায় যোগ করা
-                    if (c1 !== '' && c4 !== '' && !isNaN(parseFloat(c4))) {
-                        allProducts.push({
-                            id: c0 || `item_${index}`,
-                            name: c1,
-                            unit: c2,
-                            company: c3,
-                            price: parseFloat(c4),
-                            category: activeCategory
-                        });
-                    }
-                });
-
-                document.getElementById('loading').style.display = 'none';
-                renderCategories();
-                renderProducts(allProducts);
-                updateCartUI();
-            } catch (error) {
-                document.getElementById('loading').innerHTML = `
-                    <p class="text-red-600 font-bold">ডাটা লোড করতে সমস্যা হয়েছে!</p>
-                    <p class="text-sm text-gray-600 mt-1">দয়া করে নিশ্চিত করুন আপনার গুগল শিটটি "Anyone with the link (Viewer)" করা আছে।</p>
-                `;
-            }
-        }
-
-        // ক্যাটাগরি বাটন তৈরি
-        function renderCategories() {
+    <!-- টেলিকম রিচার্জ / অফার পপআপ মডাল -->
