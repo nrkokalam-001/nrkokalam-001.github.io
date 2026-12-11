@@ -355,13 +355,17 @@ function showCart() {
   let l = document.getElementById('order-list');
   l.innerHTML = cart.length ? cart.map((x, i) => `<li>${i+1}. ${x.n} (${x.q}) <button type="button" onclick="delItem(${i})" style="color:red;border:none;background:none;">[মুছুন]</button></li>`).join('') : '<li style="color:#64748b;">এখনো কোনো পণ্য যোগ করা হয়নি।</li>';
 }
-function sendWA() {
+function sendWhatsAppOrder() {
   if (!cart.length) return alert("আগে পণ্য যোগ করুন!");
+  let cname = document.getElementById('customerName').value.trim();
+  let caddr = document.getElementById('customerAddress').value.trim();
   let t = "অর্ডার তালিকা:\n" + cart.map((x, i) => `${i+1}. ${x.n} - ${x.q}`).join('\n');
+  if (cname) t += "\n\nনাম: " + cname;
+  if (caddr) t += "\nঠিকানা/মোবাইল: " + caddr;
   let link = "https://" + "wa.me/" + "8801705208843" + "?text=";
-window.open(link + encodeURIComponent(t), "_blank");
-
-
+  window.open(link + encodeURIComponent(t), "_blank");
+}
 </script>
+</div>
 </body>
 </html>
