@@ -1,220 +1,174 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>এ মালেক স্টোর এন্ড টেলিকম | নওগাঁ সদর</title>
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind Siliguri', 'Segoe UI', Tahoma, sans-serif; scroll-behavior: smooth; }
-body { color: #1f2937; background-color: #f3f4f6; line-height: 1.6; }
-a { text-decoration: none; color: inherit; }
-header { background: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 1000; }
-.nav-container { max-width: 1100px; margin: auto; padding: 0.9rem 1.2rem; display: flex; justify-content: space-between; align-items: center; }
-.logo { font-size: 1.25rem; font-weight: 800; color: #059669; }
-.logo span { color: #111827; }
-nav ul { list-style: none; display: flex; gap: 0.9rem; }
-nav ul li a { font-weight: 600; color: #374151; font-size: 0.92rem; }
-.hero { background: linear-gradient(135deg, #065f46 0%, #059669 100%); color: #ffffff; text-align: center; padding: 3.5rem 1.2rem; }
-.hero h1 { font-size: 1.9rem; max-width: 750px; margin: 0 auto 0.8rem; line-height: 1.3; }
-.hero p { font-size: 1.05rem; max-width: 620px; margin: 0 auto 1.6rem; color: #d1fae5; }
-.hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
-.btn-primary { background: #ffffff; color: #065f46; font-weight: 700; padding: 0.8rem 1.4rem; border-radius: 50px; }
-.btn-wa { background: #25D366; color: #ffffff; font-weight: 700; padding: 0.8rem 1.4rem; border-radius: 50px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); cursor: pointer; }
-.section { max-width: 1100px; margin: auto; padding: 3.5rem 1.2rem; }
-.section-title { text-align: center; font-size: 1.7rem; margin-bottom: 0.4rem; color: #111827; }
-.section-subtitle { text-align: center; color: #6b7280; margin-bottom: 2rem; font-size: 1rem; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
-.product-card { background: #ffffff; padding: 1.4rem; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.04); border: 1px solid #e5e7eb; display: flex; flex-direction: column; justify-content: space-between; }
-.badge { display: inline-block; background: #d1fae5; color: #065f46; font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 4px; margin-bottom: 0.5rem; width: fit-content; }
-.product-card h3 { font-size: 1.15rem; color: #111827; margin-bottom: 0.3rem; }
-.price { font-size: 1.25rem; font-weight: 800; color: #059669; margin: 0.5rem 0 1rem; }
-.btn-order { display: block; text-align: center; background: #059669; color: #ffffff; padding: 0.65rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
-.telecom-bg { background: #e0f2fe; }
-.sim-card { background: #ffffff; padding: 1.5rem; border-radius: 12px; border-top: 5px solid #0284c7; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-.sim-tag { font-weight: 800; font-size: 0.95rem; margin-bottom: 0.4rem; display: block; }
-.sim-card h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
-.sim-details { color: #4b5563; font-size: 0.92rem; margin-bottom: 1rem; }
-.sim-price { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-.old-price { text-decoration: line-through; color: #9ca3af; font-size: 0.95rem; }
-.offer-price { font-size: 1.35rem; font-weight: 800; color: #dc2626; }
-.btn-drive { display: block; text-align: center; background: #0284c7; color: #ffffff; padding: 0.7rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
-.forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
-.form-box { background: #ffffff; padding: 1.8rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-.form-box h3 { font-size: 1.25rem; margin-bottom: 1rem; color: #111827; border-bottom: 2px solid #f3f4f6; padding-bottom: 0.5rem; }
-.form-group { margin-bottom: 1rem; }
-.form-group label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.95rem; }
-.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.7rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; }
-.btn-submit { width: 100%; background: #25D366; color: #ffffff; border: none; padding: 0.85rem; font-size: 1.05rem; font-weight: 700; border-radius: 8px; cursor: pointer; }
-.footer-box { background: #111827; color: #9ca3af; text-align: center; padding: 2.2rem 1.2rem; font-size: 0.95rem; line-height: 1.8; }
-.footer-box strong { color: #ffffff; }
-.floating-wa { position: fixed; bottom: 18px; right: 18px; background-color: #25D366; color: white; padding: 12px 18px; border-radius: 50px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.25); z-index: 9999; cursor: pointer; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>এ মালেক স্টোর এন্ড টেলিকম | নওগাঁ সদর</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { color: #1f2937; background-color: #f9fafb; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    
+    /* Header */
+    header { background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; }
+    .nav-container { max-width: 1100px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.25rem; font-weight: 800; color: #047857; }
+    .logo span { color: #111827; }
+    nav ul { list-style: none; display: flex; gap: 15px; }
+    nav ul li a { font-weight: 600; color: #374151; font-size: 0.95rem; }
+
+    /* Hero Section */
+    .hero { background: linear-gradient(135deg, #065f46, #047857); color: #ffffff; text-align: center; padding: 50px 20px; }
+    .hero h1 { font-size: 1.9rem; max-width: 700px; margin: 0 auto 15px; }
+    .hero p { font-size: 1.05rem; max-width: 650px; margin: 0 auto 25px; color: #d1fae5; }
+    .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn-primary { background: #ffffff; color: #065f46; padding: 10px 22px; border-radius: 25px; font-weight: 700; }
+    .btn-wa { background: #25D366; color: #ffffff; padding: 10px 22px; border-radius: 25px; font-weight: 700; display: inline-block; }
+
+    /* Container & Sections */
+    .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+    .section-title { text-align: center; margin-bottom: 25px; }
+    .section-title h2 { font-size: 1.6rem; color: #111827; }
+    .section-title p { color: #6b7280; font-size: 0.95rem; }
+
+    /* Product Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 40px; }
+    .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { display: inline-block; background: #d1fae5; color: #065f46; font-size: 0.8rem; font-weight: 700; padding: 3px 10px; border-radius: 12px; margin-bottom: 10px; width: fit-content; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: #111827; }
+    .card p { color: #4b5563; font-size: 0.9rem; margin-bottom: 15px; }
+    .price { font-size: 1.15rem; font-weight: 800; color: #047857; margin-bottom: 15px; }
+    .btn-order { background: #047857; color: #ffffff; text-align: center; padding: 10px; border-radius: 8px; font-weight: 600; display: block; transition: 0.2s; }
+    .btn-order:hover { background: #065f46; }
+
+    /* Notice Box */
+    .notice-box { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 15px 20px; border-radius: 10px; text-align: center; margin: 20px auto 40px; max-width: 800px; }
+    .notice-box a { color: #065f46; font-weight: 700; text-decoration: underline; }
+
+    /* Payment & Form Grid */
+    .order-payment-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 50px; align-items: start; }
+    
+    /* Payment QR Card */
+    .payment-box { background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 2px solid #e2136e; text-align: center; }
+    .bkash-header { color: #e2136e; font-size: 1.35rem; font-weight: 800; margin-bottom: 5px; }
+    .bangla-qr-tag { display: inline-block; background: #fce7f3; color: #e2136e; font-weight: 700; font-size: 0.85rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 15px; }
+    .qr-frame { background: #e2136e; padding: 15px; border-radius: 14px; display: inline-block; margin-bottom: 15px; }
+    .qr-inner { background: #ffffff; padding: 10px; border-radius: 10px; }
+    .qr-inner img { width: 190px; height: 190px; display: block; margin: 0 auto; }
+    .qr-number { font-size: 1.3rem; font-weight: 800; color: #111827; margin-top: 8px; letter-spacing: 1px; }
+    .payment-note { font-size: 0.9rem; color: #4b5563; margin-top: 8px; }
+
+    /* Sim Drive Form */
+    .form-box { background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 1px solid #e5e7eb; }
+    .form-box h3 { font-size: 1.25rem; color: #111827; margin-bottom: 15px; text-align: center; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: #374151; }
+    .form-group select, .form-group input { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; }
+    .btn-submit { width: 100%; background: #25D366; color: #ffffff; border: none; padding: 12px; border-radius: 8px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+
+    /* Footer */
+    footer { background: #111827; color: #f9fafb; text-align: center; padding: 35px 20px; }
+    footer h3 { font-size: 1.3rem; margin-bottom: 8px; color: #10b981; }
+    footer p { color: #d1d5db; font-size: 0.95rem; margin-bottom: 6px; }
+    .copyright { margin-top: 20px; font-size: 0.85rem; color: #9ca3af; }
+  </style>
 </head>
 <body>
 
-<script>
-// =========================================================
-// এখান থেকে সহজেই পণ্যের নাম, বিবরণ ও দাম পরিবর্তন করুন
-// =========================================================
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">এ মালেক স্টোর <span>এন্ড টেলিকম</span></div>
+      <nav>
+        <ul>
+          <li><a href="#grocery">মুদি বাজার</a></li>
+          <li><a href="#sim">সিম ড্রাইভ</a></li>
+          <li><a href="#payment">পেমেন্ট ও অর্ডার</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-var mudiProducts = [
-  {
-    category: "চাল ও ডাল",
-    name: "মিনিকেট চাল (প্রিমিয়াম)",
-    desc: "পরিষ্কার ও ঝরঝরে ৫ কেজি / ২৫ কেজি বস্তা",
-    price: "৳৭৫ / কেজি"
-  },
-  {
-    category: "ভোজ্য তেল",
-    name: "সয়াবিন তেল (৫ লিটার বোতল)",
-    desc: "রূপচাঁদা / তীর / ফ্রেশ ব্র্যান্ড",
-    price: "৳৮৪০ / ৫ লিটার"
-  },
-  {
-    category: "মসলা ও ডাল",
-    name: "দেশি মসুর ডাল ও পেঁয়াজ",
-    desc: "বাছাইকৃত ভালো মানের ডাল ও দেশি পেঁয়াজ",
-    price: "৳১৩০ / কেজি"
-  },
-  {
-    category: "দৈনন্দিন",
-    name: "চিনি, লবণ, চা পাতা ও সাবান",
-    desc: "সকল ধরনের সংসারের বাজার একসাথে",
-    price: "পাইকারি ও খুচরা দাম"
-  }
-];
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>এ মালেক স্টোর এন্ড টেলিকম – নওগাঁ সদর</h1>
+    <p>ঘরে বসেই নিত্যপ্রয়োজনীয় মুদি বাজারের হোম ডেলিভারি এবং জিপি, রবি, এয়ারটেল ও বাংলালিংকের স্পেশাল এমবি-মিনিট ড্রাইভ অফার নিন।</p>
+    <div class="hero-btns">
+      <a href="#grocery" class="btn-primary">মুদি পণ্য দেখুন</a>
+      <a href="#sim" class="btn-primary">ড্রাইভ অফার দেখুন</a>
+      <a href="https://wa.me" target="_blank" class="btn-wa">হোয়াটসঅ্যাপ: 01705208843</a>
+    </div>
+  </section>
 
-var simOffers = [
-  {
-    operator: "গ্রামীণফোন (GP)",
-    color: "#0078cf",
-    pack: "৪০ জিবি + ৫০০ মিনিট",
-    desc: "মেয়াদ: ৩০ দিন | সারা বাংলাদেশ (সকল সিমে প্রযোজ্য)",
-    oldPrice: "৳৭৯৯",
-    offerPrice: "৳৫৮০"
-  },
-  {
-    operator: "রবি (Robi)",
-    color: "#e11d48",
-    pack: "৫০ জিবি + ৬০০ মিনিট",
-    desc: "মেয়াদ: ৩০ দিন | ইনস্ট্যান্ট রিচার্জ ও ড্রাইভ",
-    oldPrice: "৳৮৪৯",
-    offerPrice: "৳৫৯০"
-  },
-  {
-    operator: "এয়ারটেল (Airtel)",
-    color: "#dc2626",
-    pack: "৪৫ জিবি + ৫০০ মিনিট",
-    desc: "মেয়াদ: ৩০ দিন | কোনো বকেয়া না থাকলে সাথে সাথে যাবে",
-    oldPrice: "৳৭৯৮",
-    offerPrice: "৳৫৫০"
-  },
-  {
-    operator: "বাংলালিংক (Banglalink)",
-    color: "#d97706",
-    pack: "৪০ জিবি + ৪০০ মিনিট",
-    desc: "মেয়াদ: ৩০ দিন | সুপার ফাস্ট ফোরজি প্যাক",
-    oldPrice: "৳৬৯৯",
-    offerPrice: "৳৪৮০"
-  }
-];
-// =========================================================
-</script>
+  <div class="container">
+    
+    <!-- Google Sheet Notice -->
+    <div class="notice-box">
+      📢 <strong>বিঃদ্রঃ</strong> যাদের গুগল শিট বা পণ্যের তালিকা দেখতে সমস্যা হচ্ছে, তারা সরাসরি আমাদের 
+      <a href="https://wa.me" target="_blank">হোয়াটসঅ্যাপে (01705208843) যোগাযোগ করুন</a>।
+    </div>
 
-<header>
-<div class="nav-container">
-<a href="#" class="logo">এ মালেক স্টোর <span>এন্ড টেলিকম</span></a>
-<nav>
-<ul>
-<li><a href="#grocery">মুদি বাজার</a></li>
-<li><a href="#telecom">সিম ড্রাইভ</a></li>
-<li><a href="#order-form">অর্ডার</a></li>
-</ul>
-</nav>
-</div>
-</header>
+    <!-- Grocery & Food Section -->
+    <section id="grocery">
+      <div class="section-title">
+        <h2>নিত্যপ্রয়োজনীয় মুদি ও খাবার মালামাল</h2>
+        <p>নওগাঁ সদর এলাকায় সেরা মানের পণ্য ও ন্যায্য মূল্যে দ্রুত ডেলিভারি</p>
+      </div>
+      <div id="grocery-list" class="grid">
+        <p style="text-align:center; grid-column: 1/-1;">পণ্য লোড হচ্ছে... লোড না হলে অনুগ্রহ করে হোয়াটসঅ্যাপে (01705208843) যোগাযোগ করুন।</p>
+      </div>
+    </section>
 
-<section class="hero">
-<h1>এ মালেক স্টোর এন্ড টেলিকম — নওগাঁ সদর</h1>
-<p>ঘরে বসেই নিত্যপ্রয়োজনীয় মুদি বাজারের হোম ডেলিভারি এবং জিপি, রবি, এয়ারটেল ও বাংলালিংকের স্পেশাল এমবি-মিনিট ড্রাইভ অফার নিন।</p>
-<div class="hero-btns">
-<a href="#grocery" class="btn-primary">মুদি পণ্য দেখুন</a>
-<a href="#telecom" class="btn-primary">ড্রাইভ অফার দেখুন</a>
-<a href="#" onclick="openWA('আসসালামু আলাইকুম! আমি এ মালেক স্টোর এন্ড টেলিকম থেকে অর্ডার করতে চাই।'); return false;" class="btn-wa">হোয়াটসঅ্যাপ: 01705208843</a>
-</div>
-</section>
+    <!-- Sim Drive Offers Section -->
+    <section id="sim">
+      <div class="section-title">
+        <h2>স্পেশাল সিম ড্রাইভ অফার</h2>
+        <p>সারা বাংলাদেশে যেকোনো নম্বরে কম দামে এমবি ও মিনিট প্যাক</p>
+      </div>
+      <div id="sim-list" class="grid">
+        <p style="text-align:center; grid-column: 1/-1;">অফার লোড হচ্ছে... লোড না হলে অনুগ্রহ করে হোয়াটসঅ্যাপে (01705208843) যোগাযোগ করুন।</p>
+      </div>
+    </section>
 
-<section id="grocery" class="section">
-<h2 class="section-title">নিত্যপ্রয়োজনীয় মুদি মালামাল</h2>
-<p class="section-subtitle">নওগাঁ সদর এলাকায় সেরা মানের পণ্য ও ন্যায্য মূল্যে দ্রুত ডেলিভারি</p>
-<div id="grocery-list" class="grid"></div>
-</section>
+    <!-- Payment QR & Direct Order Section -->
+    <section id="payment">
+      <div class="section-title">
+        <h2>পেমেন্ট পদ্ধতি ও সরাসরি অর্ডার</h2>
+        <p>নিচের বাংলা QR স্ক্যান করে পেমেন্ট করুন এবং হোয়াটসঅ্যাপে অর্ডার কনফার্ম করুন</p>
+      </div>
+      
+      <div class="order-payment-wrapper">
+        <!-- bKash Bangla QR Box -->
+        <div class="payment-box">
+          <div class="bkash-header">বিকাশ পেমেন্ট</div>
+          <div class="bangla-qr-tag">BANGLA QR</div>
+          <div class="qr-frame">
+            <div class="qr-inner">
+              <img src="https://qrserver.com" alt="bKash Bangla QR - 01319131943">
+              <div class="qr-number">01319 131 943</div>
+            </div>
+          </div>
+          <p class="payment-note">বিকাশ অ্যাপ বা যেকোনো ব্যাংক অ্যাপ থেকে <strong>QR স্ক্যান</strong> করে অথবা <strong>01319131943</strong> নম্বরে পেমেন্ট করে স্ক্রিনশট হোয়াটসঅ্যাপে (01705208843) পাঠান।</p>
+        </div>
 
-<section id="telecom" class="telecom-bg">
-<div class="section">
-<h2 class="section-title">আজকের স্পেশাল সিম ড্রাইভ অফার</h2>
-<p class="section-subtitle">সারা বাংলাদেশে ফ্যামিলি প্যাক ও স্পেশাল ড্রাইভ (মেয়াদ ৩০ দিন)</p>
-<div id="sim-list" class="grid"></div>
-</div>
-</section>
-
-<section id="order-form" class="section">
-<h2 class="section-title">সরাসরি অর্ডার ফর্ম</h2>
-<p class="section-subtitle">ফর্ম পূরণ করলেই আপনার অর্ডার সরাসরি আমাদের হোয়াটসঅ্যাপে চলে যাবে</p>
-<div class="forms-grid">
-
-<div class="form-box">
-<h3>মুদি বাজারের লিস্ট পাঠান</h3>
-<form onsubmit="orderGrocery(event)">
-<div class="form-group">
-<label>আপনার নাম</label>
-<input type="text" id="g-name" placeholder="আপনার নাম লিখুন" required>
-</div>
-<div class="form-group">
-<label>ডেলিভারি ঠিকানা ও মোবাইল নম্বর</label>
-<input type="text" id="g-address" placeholder="গ্রাম/মহল্লা ও মোবাইল নম্বর" required>
-</div>
-<div class="form-group">
-<label>কী কী লাগবে তার তালিকা লিখুন</label>
-<textarea id="g-list" rows="3" placeholder="যেমন: চাল ৫ কেজি, তেল ২ লিটার, চিনি ১ কেজি..." required></textarea>
-</div>
-<button type="submit" class="btn-submit">হোয়াটসঅ্যাপে বাজার অর্ডার করুন</button>
-</form>
-</div>
-
-<div class="form-box">
-<h3>সিম ড্রাইভ / রিচার্জ অর্ডার</h3>
-<form onsubmit="orderDrive(event)">
-<div class="form-group">
-<label>সিম কোম্পানি বেছে নিন</label>
-<select id="d-sim">
-<option value="গ্রামীণফোন (GP)">গ্রামীণফোন (GP)</option>
-<option value="রবি (Robi)">রবি (Robi)</option>
-<option value="এয়ারটেল (Airtel)">এয়ারটেল (Airtel)</option>
-<option value="বাংলালিংক (Banglalink)">বাংলালিংক (Banglalink)</option>
-</select>
-</div>
-<div class="form-group">
-<label>যে নম্বরে অফার নিবেন</label>
-<input type="tel" id="d-number" placeholder="01XXXXXXXXX" required>
-</div>
-<div class="form-group">
-<label>কোন প্যাকটি নিতে চান?</label>
-<input type="text" id="d-pack" placeholder="যেমন: ৪০ জিবি + ৫০০ মিনিট (৫৮০ টাকা)" required>
-</div>
-<button type="submit" class="btn-submit">হোয়াটসঅ্যাপে ড্রাইভ অর্ডার করুন</button>
-</form>
-</div>
-
-</div>
-</section>
-
-<div class="footer-box">
-<p><strong>এ মালেক স্টোর এন্ড টেলিকম</strong></p>
-<p>প্রোপ্রাইটর: <strong>মোঃ আবুল কালাম আজাদ</strong></p>
-<p>ঠিকানা: <strong>নওগাঁ সদর</strong></p>
-<p>বিকাশ / নগদ পেমেন্ট ও হোয়াটসঅ্যাপ নম্বর: <strong>01705208843</strong></p>
-<p style="margin-top: 0.5rem;">© ২০২৬ এ মালেক স্টোর এন্ড টেলিকম। সর্বস্বত্ব সংরক্ষিত।</p>
-</div>
-
-  
+        <!-- Direct Order Form -->
+        <div class="form-box">
+          <h3>সরাসরি ড্রাইভ অফার অর্ডার করুন</h3>
+          <div class="form-group">
+            <label>সিম কোম্পানি বেছে নিন</label>
+            <select id="operator">
+              <option value="গ্রামীণফোন (GP)">গ্রামীণফোন (GP)</option>
+              <option value="রবি (Robi)">রবি (Robi)</option>
+              <option value="এয়ারটেল (Airtel)">এয়ারটেল (Airtel)</option>
+              <option value="বাংলালিংক (Banglalink)">বাংলালিংক (Banglalink)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>যে নম্বরে অফার নিবেন</label>
+            <input type="tel" id="phone" placeholder="01XXXXXXXXX" required>
+          </div>
+          <div class="form-group">
+            <label>কোন প্যাকটি নিতে চান?</label>
+            <input type="text" id="pack" placeholder="যেমন: ৪০ জিবি + ৫০০ মিনিট (৫৮০ টাকা)" required>
+          </div>
+          
