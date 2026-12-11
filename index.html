@@ -352,34 +352,165 @@
     </section>
 
 <button type="button" onclick="sendWA()" style="background:#25D366;color:#fff;border:none;border-radius:8px;padding:12px;font-size:16px;font-weight:bold;width:100%;margin-top:12px;">হোয়াটসঅ্যাপে অর্ডার পাঠান</button>
-
 <script>
 let cart = [];
+let allProducts = [];
+
+window.addEventListener('load', () => {
+  setTimeout(initSearchSystem, 1500);
+});
+
+function initSearchSystem() {
+  const nameInput = document.getElementById('itemName');
+  const qtyInput = document.getElementById('itemQty');
+  const priceBox = document.querySelector('input[placeholder*="দাম"]');
+  if (!nameInput) return;
+
+  // ১. টেবিল থেকে শিটের ডাটা সংগ্রহ (কোড, নাম, বিবরণ/একক, কম্পানি, দর)
+  document.querySelectorAll('table tr').forEach((tr, i) => {
+    const tds = tr.querySelectorAll('td');
+    if (i > 0 && tds.length >= 4) {
+      const code = tds[0]?.innerText.trim() || '';
+      const name = tds[1]?.innerText.trim() || '';
+      const unit = tds[2]?.innerText.trim() || 'পিস'; // শিটের 'বিবরণ' কলাম
+      const company = tds[3]?.innerText.trim() || '';
+      const price = parseFloat((tds[tds.length - 1]?.innerText || '0').replace(/[^0-9.]/g, ''));
+
+      if (name && !isNaN(price) && price > 0 && code !== 'কোড') {
+        const display = company ? `${code}. ${name} (${company})` : `${code}. ${name}`;
+        allProducts.push({ code, name, unit, price, display });
+      }
+    }
+  });
+
+  // ২. মোবাইলে ক্লিক করলে সব নাম ও সার্চ দেখানোর কাস্টম ড্রপডাউন তৈরি
+  const wrapper = document.createElement('div');
+  wrapper.style.position = 'relative';
+  nameInput.parentNode.insertBefore(wrapper, nameInput);
+  wrapper.appendChild(nameInput);
+
+  const dropdown = document.createElement('div');
+  dropdown.style.cssText = 'display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border:1px solid #006644; max-height:220px; overflow-y:auto; z-index:9999; border-radius:6px; box-shadow:0 4px 10px rgba(0,0,0,0.15);';
+  wrapper.appendChild(dropdown);
+
+  function renderList(filterText = '') {
+    const q = filterText.toLowerCase();
+    const filtered = allProducts.filter(p => p.display.toLowerCase().includes(q));
+    
+    dropdown.innerHTML = filtered.length ? filtered.map(p => `
+      <div class="p-opt" data-disp="${p.display}" style="padding:10px 12px; border-bottom:1px solid #eee; cursor:pointer; font-size:14px;">
+        <b>${p.display}</b><br>
+        <span style="color:#006644; font-size:12px;">দর: ${p.price} টাকা / ${p.unit}</span>
+      </div>
+    `).join('') : '<div style="padding:10px; color:#888;">কোনো পণ্য পাওয়া যায়নি</div>';
+    
+    dropdown.style.display = 'block';
+
+    // তালিকা থেকে কোনো পণ্যে ক্লিক করলে
+    dropdown.querySelectorAll('.p-opt').forEach(el => {
+      el.onclick = () => {
+        const selected = allProducts.find(x => x.display === el.dataset.disp);
+        if (selected) {
+          nameInput.value = selected.display;
+          if (priceBox) priceBox.value = selected.price;
+          
+          // এককের ঘরে শিটের বিবরণ (কেজি/বোতল/গ্রাম) বসানো
+          const unitSelect = document.querySelector('select');
+          if (unitSelect) {
+            if (![...unitSelect.options].some(o => o.value === selected.unit)) {
+              unitSelect.add(new Option(selected.unit, selected.unit));
+            }
+            unitSelect.value = selected.unit;
+          }
+          
+          // পরিমাণের ঘরে ডিফল্ট ১ বসানো এবং দাম আপডেট করা
+          if (qtyInput) qtyInput.value = 1;
+          updateLivePrice();
+        }
+        dropdown.style.display = 'none';
+      };
+    });
+  }
+
+  // পণ্যের ঘরে ক্লিক করলে বা লিখলে তালিকা খুলবে
+  nameInput.addEventListener('focus', () => renderList(nameInput.value));
+  nameInput.addEventListener('click', () => renderList(nameInput.value));
+  nameInput.addEventListener('input', () => renderList(nameInput.value));
+
+  // বাইরে ক্লিক করলে ড্রপডাউন বন্ধ হবে
+  document.addEventListener('click', (e) => {
+    if (!wrapper.contains(e.target)) dropdown.style.display = 'none';
+  });
+
+  // ৩. একক/পরিমাণের ঘরে সংখ্যা দিলে সেই অনুযায়ী দাম দেখানো
+  if (qtyInput && priceBox) {
+    qtyInput.addEventListener('input', updateLivePrice);
+  }
+
+  function updateLivePrice() {
+    const selected = allProducts.find(x => x.display === nameInput.value);
+    const qty = parseFloat(qtyInput.value) || 0;
+    if (selected && priceBox) {
+      priceBox.value = qty > 0 ? (selected.price * qty) : selected.price;
+    }
+  }
+}
+
+// তালিকায় যোগ করা
 function addItem() {
-  let n = document.getElementById('itemName').value.trim();
-  let q = document.getElementById('itemQty').value.trim();
-  if (!n || !q) return alert("পণ্যের নাম ও পরিমাণ লিখুন!");
-  cart.push({n, q});
+  const n = document.getElementById('itemName').value.trim();
+  const q = parseFloat(document.getElementById('itemQty').value);
+  const totalItemPrice = parseFloat(document.querySelector('input[placeholder*="দাম"]')?.value) || 0;
+  const u = document.querySelector('select')?.value || '';
+
+  if (!n || !q || q <= 0) return alert("পণ্যের নাম ও সঠিক পরিমাণ লিখুন!");
+  
+  cart.push({ n, q, u, total: totalItemPrice });
   showCart();
+
   document.getElementById('itemName').value = "";
   document.getElementById('itemQty').value = "";
+  if (document.querySelector('input[placeholder*="দাম"]')) {
+    document.querySelector('input[placeholder*="দাম"]').value = "";
+  }
 }
-function delItem(i) { cart.splice(i, 1); showCart(); }
+
+// নির্বাচিত তালিকা ও সর্বমোট মূল্য দেখানো
 function showCart() {
-  let l = document.getElementById('order-list');
-  l.innerHTML = cart.length ? cart.map((x, i) => `<li>${i+1}. ${x.n} (${x.q}) <button type="button" onclick="delItem(${i})" style="color:red;border:none;background:none;">[মুছুন]</button></li>`).join('') : '<li style="color:#64748b;">এখনো কোনো পণ্য যোগ করা হয়নি।</li>';
+  let sum = 0;
+  const ul = document.querySelector('ul');
+  if (ul) {
+    ul.innerHTML = cart.length ? cart.map((x, i) => {
+      sum += x.total;
+      return `<li style="margin-bottom:5px;">${i+1}. ${x.n} - ${x.q} ${x.u} = <b>${x.total} টাকা</b> <b onclick="cart.splice(${i},1);showCart()" style="color:red;cursor:pointer;">❌</b></li>`;
+    }).join('') : '<li>এখনো কোনো পণ্য যোগ করা হয়নি।</li>';
+  }
+  document.querySelectorAll('span, b').forEach(el => {
+    if (el.innerText.includes('টাকা')) el.innerText = sum + ' টাকা';
+  });
 }
+
+// হোয়াটসঅ্যাপে অর্ডার পাঠানো
 function sendWhatsAppOrder() {
   if (!cart.length) return alert("আগে পণ্য যোগ করুন!");
-  let cname = document.getElementById('customerName').value.trim();
-  let caddr = document.getElementById('customerAddress').value.trim();
-  let t = "অর্ডার তালিকা:\n" + cart.map((x, i) => `${i+1}. ${x.n} - ${x.q}`).join('\n');
+  const cname = document.getElementById('customerName').value.trim();
+  const caddr = document.getElementById('customerAddress').value.trim();
+  let sum = 0;
+
+  let t = "অর্ডার তালিকা:\n" + cart.map((x, i) => {
+    sum += x.total;
+    return `${i+1}. ${x.n} - ${x.q} ${x.u} = ${x.total} টাকা`;
+  }).join('\n');
+
+  if (sum > 0) t += `\n\nসর্বমোট মূল্য: ${sum} টাকা`;
   if (cname) t += "\n\nনাম: " + cname;
   if (caddr) t += "\nঠিকানা/মোবাইল: " + caddr;
-  let link = "https://" + "wa.me/" + "8801705208843" + "?text=";
-  window.open(link + encodeURIComponent(t), "_blank");
+
+  window.open("https://wa.me" + encodeURIComponent(t), "_blank");
 }
 </script>
+
+
 </div>
 </body>
 </html>
