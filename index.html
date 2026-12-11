@@ -337,3 +337,31 @@
         </div>
     </section>
 
+<button type="button" onclick="sendWA()" style="background:#25D366;color:#fff;border:none;border-radius:8px;padding:12px;font-size:16px;font-weight:bold;width:100%;margin-top:12px;">হোয়াটসঅ্যাপে অর্ডার পাঠান</button>
+
+<script>
+let cart = [];
+function addItem() {
+  let n = document.getElementById('itemName').value.trim();
+  let q = document.getElementById('itemQty').value.trim();
+  if (!n || !q) return alert("পণ্যের নাম ও পরিমাণ লিখুন!");
+  cart.push({n, q});
+  showCart();
+  document.getElementById('itemName').value = "";
+  document.getElementById('itemQty').value = "";
+}
+function delItem(i) { cart.splice(i, 1); showCart(); }
+function showCart() {
+  let l = document.getElementById('order-list');
+  l.innerHTML = cart.length ? cart.map((x, i) => `<li>${i+1}. ${x.n} (${x.q}) <button type="button" onclick="delItem(${i})" style="color:red;border:none;background:none;">[মুছুন]</button></li>`).join('') : '<li style="color:#64748b;">এখনো কোনো পণ্য যোগ করা হয়নি।</li>';
+}
+function sendWA() {
+  if (!cart.length) return alert("আগে পণ্য যোগ করুন!");
+  let t = "অর্ডার তালিকা:\n" + cart.map((x, i) => `${i+1}. ${x.n} - ${x.q}`).join('\n');
+  let link = "https://" + "wa.me/" + "8801705208843" + "?text=";
+window.open(link + encodeURIComponent(t), "_blank");
+
+
+</script>
+</body>
+</html>
