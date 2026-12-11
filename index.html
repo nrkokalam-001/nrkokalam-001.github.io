@@ -287,8 +287,22 @@
         <p style="margin-bottom: 1rem; color: #475569;">উপরের তালিকা থেকে পণ্যের <strong>কোড বা নাম</strong> এবং <strong>পরিমাণ</strong> লিখে তালিকায় যোগ করুন:</p>
 
         <div class="order-inputs">
-            <input type="text" id="itemName" placeholder="পণ্যের কোড বা নাম (যেমন: ১ - তৈল বা চিনি)">
-            <input type="text" id="itemQty" placeholder="পরিমাণ (যেমন: ২ লিটার / ১ কেজি)">
+  <input type="text" id="itemName" placeholder="পণ্যের নাম (যেমন: চিনি / তেল)">
+  <div style="display:flex; gap:6px;">
+    <input type="number" id="unitPrice" oninput="showLivePrice()" placeholder="১ এককের দাম" style="width:55%;">
+    <select id="itemUnit" onchange="showLivePrice()" style="padding:10px; border:1px solid #cbd5e1; border-radius:6px; width:45%;">
+      <option value="কেজি">কেজি</option>
+      <option value="লিটার">লিটার</option>
+      <option value="পিস">পিস</option>
+      <option value="মণ (৪০ কেজি)">মণ (৪০ কেজি)</option>
+      <option value="বোতল">বোতল</option>
+      <option value="প্যাকেট">প্যাকেট</option>
+    </select>
+  </div>
+  <input type="number" id="itemQty" oninput="showLivePrice()" placeholder="পরিমাণ (যেমন: ২, ৫)">
+  <div id="live-price" style="color:#15803d; font-weight:bold; font-size:14px; margin:4px 0;"></div>
+
+
             <button type="button" class="btn btn-add" onclick="addItem()">+ তালিকায় যোগ করুন</button>
        <!-- নির্বাচিত পণ্যের তালিকা ও মোট মূল্য বক্স -->
 <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin:12px 0;">
