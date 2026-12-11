@@ -1,177 +1,371 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GrowthPulse | Digital Marketing Agency</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>এ মালেক স্টোর এন্ড টেলিকম | নওগাঁ সদর</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; scroll-behavior: smooth; }
-body { color: #1f2937; background-color: #f9fafb; line-height: 1.6; }
-a { text-decoration: none; color: inherit; }
-header { background: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000; }
-.nav-container { max-width: 1100px; margin: auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
-.logo { font-size: 1.5rem; font-weight: 800; color: #2563eb; }
-.logo span { color: #111827; }
-nav ul { list-style: none; display: flex; gap: 1.2rem; }
-nav ul li a { font-weight: 600; color: #4b5563; font-size: 0.95rem; }
-.hero { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #ffffff; text-align: center; padding: 4.5rem 1.5rem; }
-.hero h1 { font-size: 2.2rem; max-width: 750px; margin: 0 auto 1rem; line-height: 1.25; }
-.hero p { font-size: 1.05rem; max-width: 600px; margin: 0 auto 2rem; color: #dbeafe; }
-.btn-whatsapp { display: inline-block; background-color: #25D366; color: #ffffff; font-weight: 700; padding: 0.9rem 1.8rem; border-radius: 50px; font-size: 1rem; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); }
-.section { max-width: 1100px; margin: auto; padding: 4rem 1.5rem; }
-.section-title { text-align: center; font-size: 1.8rem; margin-bottom: 0.5rem; color: #111827; }
-.section-subtitle { text-align: center; color: #6b7280; margin-bottom: 2.5rem; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
-.card { background: #ffffff; padding: 1.8rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border: 1px solid #e5e7eb; }
-.card h3 { color: #2563eb; margin-bottom: 0.6rem; font-size: 1.2rem; }
-.card p { color: #4b5563; font-size: 0.95rem; }
-.pricing-bg { background-color: #f3f4f6; }
-.price-card { background: #ffffff; padding: 2rem 1.5rem; border-radius: 12px; text-align: center; border: 2px solid #e5e7eb; }
-.price-card.featured { border-color: #2563eb; box-shadow: 0 8px 25px rgba(37, 99, 235, 0.12); }
-.price { font-size: 2rem; font-weight: 800; color: #111827; margin: 0.8rem 0; }
-.price-card ul { list-style: none; margin-bottom: 1.5rem; color: #4b5563; font-size: 0.95rem; }
-.price-card ul li { padding: 0.4rem 0; border-bottom: 1px solid #f3f4f6; }
-.btn-outline { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 8px; background: #2563eb; color: #ffffff; font-weight: 600; }
-.contact-box { max-width: 600px; margin: auto; background: #ffffff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-.form-group { margin-bottom: 1.1rem; }
-.form-group label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
-.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; }
-.btn-submit { width: 100%; background: #25D366; color: #ffffff; border: none; padding: 0.9rem; font-size: 1.05rem; font-weight: 700; border-radius: 8px; cursor: pointer; }
-.footer-box { background: #111827; color: #9ca3af; text-align: center; padding: 2rem 1.5rem; font-size: 0.9rem; }
-.footer-box strong { color: #ffffff; }
-.floating-wa { position: fixed; bottom: 20px; right: 20px; background-color: #25D366; color: white; padding: 12px 18px; border-radius: 50px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.25); z-index: 9999; }
-</style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --bkash: #e2136e;
+            --whatsapp: #25D366;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', 'SolaimanLipi', 'Segoe UI', sans-serif;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        header h1 {
+            font-size: 1.9rem;
+            margin-bottom: 0.3rem;
+        }
+        header p {
+            font-size: 1.05rem;
+            opacity: 0.95;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+            display: grid;
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        .card h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.35rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            transition: opacity 0.2s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: white;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+        .btn-sheet {
+            background-color: var(--primary);
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        .btn-add {
+            background-color: var(--primary);
+            color: white;
+            white-space: nowrap;
+        }
+        .sheet-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .sheet-wrapper {
+            width: 100%;
+            height: 500px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f1f5f9;
+        }
+        .sheet-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .fallback-box {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        .fallback-box p {
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+        }
+        /* অর্ডার ফর্ম স্টাইল */
+        .order-inputs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .order-inputs input {
+            flex: 1;
+            min-width: 160px;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .order-inputs input:focus {
+            outline: 2px solid var(--primary);
+            border-color: transparent;
+        }
+        .order-list {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+        .order-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            border-left: 4px solid var(--primary);
+        }
+        .remove-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.3rem 0.65rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .customer-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .customer-info input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        /* বিকাশ বাংলা QR কার্ড ডিজাইন */
+        .qr-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .bkash-card {
+            background-color: var(--bkash);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            max-width: 320px;
+            width: 100%;
+            box-shadow: 0 8px 20px rgba(226, 19, 110, 0.25);
+        }
+        .bkash-header {
+            background: white;
+            color: var(--bkash);
+            padding: 0.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            font-size: 1.15rem;
+        }
+        .bkash-header span {
+            display: block;
+            font-size: 0.8rem;
+            color: #334155;
+            letter-spacing: 1px;
+        }
+        #qrcode {
+            background: white;
+            padding: 14px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+            width: fit-content;
+        }
+        .qr-number {
+            background: white;
+            color: #0f172a;
+            font-size: 1.35rem;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            letter-spacing: 1px;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+        .contact-item {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+    </style>
 </head>
 <body>
+
 <header>
-<div class="nav-container">
-<a href="#" class="logo">Growth<span>Pulse</span></a>
-<nav>
-<ul>
-<li><a href="#services">Services</a></li>
-<li><a href="#packages">Packages</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-</nav>
-</div>
+    <h1>এ মালেক স্টোর এন্ড টেলিকম</h1>
+    <p>নওগাঁ সদর, নওগাঁ</p>
+    <p style="font-size: 0.95rem; margin-top: 0.25rem;">নিত্যপ্রয়োজনীয় মুদি মালামাল ও সকল সিমের আকর্ষণীয় অফার</p>
 </header>
 
-<section class="hero">
-<h1>Grow Your Business With Results-Driven Digital Marketing</h1>
-<p>We help brands scale sales through targeted Facebook &amp; Google Ads, SEO, and high-converting social media strategies.</p>
-<a href="https://whatsapp.com." target="_blank" class="btn-whatsapp">Chat on WhatsApp: 01705208843</a>
-</section>
+<div class="container">
 
-<section id="services" class="section">
-<h2 class="section-title">Our Digital Marketing Services</h2>
-<p class="section-subtitle">Everything you need to attract customers and increase revenue online</p>
-<div class="grid">
-<div class="card">
-<h3>Facebook &amp; Instagram Ads</h3>
-<p>High-ROI ad campaigns, pixel setup, audience targeting, and retargeting to turn clicks into paying customers.</p>
-</div>
-<div class="card">
-<h3>Google Ads &amp; PPC</h3>
-<p>Capture ready-to-buy customers searching for your products or services on Google Search and YouTube.</p>
-</div>
-<div class="card">
-<h3>Search Engine Optimization (SEO)</h3>
-<p>Rank higher on Google organically with keyword research, on-page optimization, and quality backlinks.</p>
-</div>
-<div class="card">
-<h3>Social Media Management</h3>
-<p>Complete page management, engaging graphic design, content calendars, and daily audience growth.</p>
-</div>
-</div>
-</section>
+    <!-- পণ্য ও অফার তালিকা (Google Sheet) -->
+    <section class="card">
+        <h2>১. পণ্য ও অফারের তালিকা</h2>
+        
+        <div class="sheet-actions">
+            <a href="https://docs.google.com/spreadsheets/d/1CnTpTKj2xb_Y5Vds5OWC30KeZLD1TsIHipq7cDATDzQ/edit?usp=drivesdk" target="_blank" class="btn btn-sheet">
+                📄 গুগল শিট বড় করে দেখুন
+            </a>
+        </div>
 
-<section id="packages" class="pricing-bg">
-<div class="section">
-<h2 class="section-title">Popular Packages</h2>
-<p class="section-subtitle">Flexible plans tailored for startups and growing businesses</p>
-<div class="grid">
-<div class="price-card">
-<h3>Starter Boost</h3>
-<div class="price">৳5,000<span style="font-size: 0.9rem; font-weight: 400;">/mo</span></div>
-<ul>
-<li>Facebook Page Setup &amp; Optimization</li>
-<li>8 Custom Social Media Posts</li>
-<li>2 Ad Campaigns Setup</li>
-<li>Monthly Performance Report</li>
-</ul>
-<a href="https://whatsapp.com" target="_blank" class="btn-outline">Order via WhatsApp</a>
-</div>
-<div class="price-card featured">
-<h3>Business Growth</h3>
-<div class="price">৳12,000<span style="font-size: 0.9rem; font-weight: 400;">/mo</span></div>
-<ul>
-<li>16 Custom Posts + 4 Reels</li>
-<li>Full Meta &amp; Google Ads Management</li>
-<li>Pixel &amp; Conversion Tracking</li>
-<li>Weekly Analytics &amp; Strategy Call</li>
-</ul>
-<a href="https://whatsapp.com" target="_blank" class="btn-outline">Order via WhatsApp</a>
-</div>
-<div class="price-card">
-<h3>E-Commerce Pro</h3>
-<div class="price">৳25,000<span style="font-size: 0.9rem; font-weight: 400;">/mo</span></div>
-<ul>
-<li>30 Daily Posts &amp; Video Ads</li>
-<li>Full Funnel Retargeting Campaigns</li>
-<li>Complete Website SEO Optimization</li>
-<li>Dedicated Account Manager</li>
-</ul>
-<a href="https://whatsapp.com" target="_blank" class="btn-outline">Order via WhatsApp</a>
-</div>
-</div>
-</div>
-</section>
+        <div class="sheet-wrapper">
+            <iframe src="https://docs.google.com/spreadsheets/d/1CnTpTKj2xb_Y5Vds5OWC30KeZLD1TsIHipq7cDATDzQ/preview" title="এ মালেক স্টোর পণ্যের তালিকা"></iframe>
+        </div>
 
-<section id="contact" class="section">
-<h2 class="section-title">Get a Free Consultation</h2>
-<p class="section-subtitle">Fill out the details below to message us directly on WhatsApp</p>
-<div class="contact-box">
-<form onsubmit="sendToWhatsApp(event)">
-<div class="form-group">
-<label>Your Name</label>
-<input type="text" id="name" placeholder="Enter your name" required>
-</div>
-<div class="form-group">
-<label>Service Needed</label>
-<select id="service">
-<option value="Facebook & Instagram Ads">Facebook &amp; Instagram Ads</option>
-<option value="Google Ads & SEO">Google Ads &amp; SEO</option>
-<option value="Social Media Management">Social Media Management</option>
-<option value="Full Digital Marketing Package">Full Digital Marketing Package</option>
-</select>
-</div>
-<div class="form-group">
-<label>Project Details</label>
-<textarea id="message" rows="3" placeholder="Tell us about your business..." required></textarea>
-</div>
-<button type="submit" class="btn-submit">Send Inquiry on WhatsApp</button>
-</form>
-</div>
-</section>
+        <!-- শিট না খুললে যোগাযোগের বাটন -->
+        <div class="fallback-box">
+            <p>যাদের মোবাইলে গুগল শিটটি খুলছে না বা দেখতে সমস্যা হচ্ছে, তারা সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন:</p>
+            <a href="https://wa.meালামু%20আলাইকুম%20কালাম%20ভাই,%20আমি%20এ%20মালেক%20স্টোর%20এন্ড%20টেলিকম%20থেকে%20পণ্য%20ও%20অফার%20সম্পর্কে%20জানতে%20চাই।" target="_blank" class="btn btn-whatsapp" style="width: auto;">
+                💬 হোয়াটসঅ্যাপে যোগাযোগ করুন (০১৭০৫-২০৮৮৪৩)
+            </a>
+        </div>
+    </section>
 
-<div class="footer-box">
-<p><strong>GrowthPulse Digital Marketing Agency</strong></p>
-<p>Direct WhatsApp &amp; Call: <strong>01705208843</strong></p>
-<p style="margin-top: 0.5rem;">© 2026 GrowthPulse. All Rights Reserved.</p>
+    <!-- হোয়াটসঅ্যাপ অর্ডার তালিকা তৈরির ফর্ম -->
+    <section class="card">
+        <h2>২. অনলাইনে অর্ডার তালিকা তৈরি করুন</h2>
+        <p style="margin-bottom: 1rem; color: #475569;">উপরের তালিকা থেকে পণ্যের <strong>কোড বা নাম</strong> এবং <strong>পরিমাণ</strong> লিখে তালিকায় যোগ করুন:</p>
+
+        <div class="order-inputs">
+            <input type="text" id="itemName" placeholder="পণ্যের কোড বা নাম (যেমন: ১ - তৈল বা চিনি)">
+            <input type="text" id="itemQty" placeholder="পরিমাণ (যেমন: ২ লিটার / ১ কেজি)">
+            <button type="button" class="btn btn-add" onclick="addItem()">+ তালিকায় যোগ করুন</button>
+       <!-- নির্বাচিত পণ্যের তালিকা ও মোট মূল্য বক্স -->
+<div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin:12px 0;">
+  <h4 style="margin-bottom:8px; color:#115e59;">🛒 নির্বাচিত পণ্যসমূহ:</h4>
+  <ul id="order-list" class="order-list">
+    <li style="color:#64748b;">এখনো কোনো পণ্য যোগ করা হয়নি।</li>
+  </ul>
+  <div style="border-top:2px dashed #cbd5e1; padding-top:8px; display:flex; justify-content:space-between; font-weight:bold; font-size:1.1rem;">
+    <span>সর্বমোট মূল্য:</span>
+    <span style="color:#dc2626;"><span id="grand-total">০</span> টাকা</span>
+  </div>
 </div>
 
-<a href="https://whatsapp.com!" target="_blank" class="floating-wa">WhatsApp Us</a>
+        <div class="customer-info">
+            <input type="text" id="customerName" placeholder="আপনার নাম (ঐচ্ছিক)">
+            <input type="text" id="customerAddress" placeholder="আপনার ঠিকানা বা মোবাইল নম্বর">
+        </div>
+
+        <button type="button" class="btn btn-whatsapp" onclick="sendWhatsAppOrder()">
+            ✅ অর্ডার তালিকা হোয়াটসঅ্যাপে পাঠান (০১৭০৫-২০৮৮৪৩)
+        </button>
+    </section>
+
+    <!-- বিকাশ বাংলা QR পেমেন্ট -->
+    <section class="card qr-section">
+        <h2>৩. অনলাইন পেমেন্ট (বাংলা QR)</h2>
+        <p style="margin-bottom: 1rem; color: #475569;">পেমেন্ট করতে নিচের বিকাশ বাংলা QR কোডটি স্ক্যান করুন অথবা নম্বর ব্যবহার করুন:</p>
+        
+        <div class="bkash-card">
+            <div class="bkash-header">
+                বিকাশ (bKash)
+                <span>বাংলা QR (BANGLA QR)</span>
+            </div>
+   <div id="qrcode">
+  <img id="bkash-qr-img" alt="bKash Bangla QR" style="width: 190px; height: 190px; display: block; margin: 0 auto;">
+</div>
+<script>
+  const domain = ["api", "qrserver", "com"].join(".");
+  const path = "/v1/create-qr-code/?size=200x200&data=";
+  const qrData = "000201010211264100150002010110013191319430213001013191360155204541153030505802BD5917Ma and baba store6014Balovora bagar63042C07";
+  document.getElementById("bkash-qr-img").src = "https://" + domain + path + encodeURIComponent(qrData);
+</script>
+
+
+            <div class="qr-number">০১৩১৯ ১৩১ ৯৪৩</div>
+        </div>
+    </section>
+
+<button type="button" onclick="sendWA()" style="background:#25D366;color:#fff;border:none;border-radius:8px;padding:12px;font-size:16px;font-weight:bold;width:100%;margin-top:12px;">হোয়াটসঅ্যাপে অর্ডার পাঠান</button>
 
 <script>
-function sendToWhatsApp(event) {
-event.preventDefault();
-var name = document.getElementById('name').value;
-var service = document.getElementById('service').value;
-var message = document.getElementById('message').value;
-var phone = "8801705208843";
-var text = "Hello! My name is " + name + ".%0AService Needed: " + service + "%0ADetails: " + message;
-window.open("https://whatsapp.com" + phone + "&text=" + text, "_blank");
+let cart = [];
+function addItem() {
+  let n = document.getElementById('itemName').value.trim();
+  let q = document.getElementById('itemQty').value.trim();
+  if (!n || !q) return alert("পণ্যের নাম ও পরিমাণ লিখুন!");
+  cart.push({n, q});
+  showCart();
+  document.getElementById('itemName').value = "";
+  document.getElementById('itemQty').value = "";
+}
+function delItem(i) { cart.splice(i, 1); showCart(); }
+function showCart() {
+  let l = document.getElementById('order-list');
+  l.innerHTML = cart.length ? cart.map((x, i) => `<li>${i+1}. ${x.n} (${x.q}) <button type="button" onclick="delItem(${i})" style="color:red;border:none;background:none;">[মুছুন]</button></li>`).join('') : '<li style="color:#64748b;">এখনো কোনো পণ্য যোগ করা হয়নি।</li>';
+}
+function sendWhatsAppOrder() {
+  if (!cart.length) return alert("আগে পণ্য যোগ করুন!");
+  let cname = document.getElementById('customerName').value.trim();
+  let caddr = document.getElementById('customerAddress').value.trim();
+  let t = "অর্ডার তালিকা:\n" + cart.map((x, i) => `${i+1}. ${x.n} - ${x.q}`).join('\n');
+  if (cname) t += "\n\nনাম: " + cname;
+  if (caddr) t += "\nঠিকানা/মোবাইল: " + caddr;
+  let link = "https://" + "wa.me/" + "8801705208843" + "?text=";
+  window.open(link + encodeURIComponent(t), "_blank");
 }
 </script>
+</div>
 </body>
 </html>
