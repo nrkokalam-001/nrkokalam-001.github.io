@@ -4,15 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>এ মালেক স্টোর এন্ড টেলিকম | নওগাঁ সদর</title>
-window.onload = function() {
-  loadSheetData();
-  const qrBox = document.getElementById("qrcode");
-  if (qrBox) {
-    const qrDomain = "https://api." + "qrserver.com";
-    const qrPath = "/v1/create-qr-code/?size=160x160&data=01705208843";
-    qrBox.innerHTML = `<img src="${qrDomain + qrPath}" alt="bKash QR Code">`;
-  }
-}:
 <style>
         :root {
             --primary: #0f766e;
