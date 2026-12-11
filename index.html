@@ -9,30 +9,26 @@
     body { color: #1f2937; background-color: #f9fafb; line-height: 1.6; }
     a { text-decoration: none; color: inherit; }
     
-    /* Header */
     header { background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; }
     .nav-container { max-width: 1100px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 1.25rem; font-weight: 800; color: #047857; }
+    .logo { font-size: 1.2rem; font-weight: 800; color: #047857; }
     .logo span { color: #111827; }
-    nav ul { list-style: none; display: flex; gap: 15px; }
-    nav ul li a { font-weight: 600; color: #374151; font-size: 0.95rem; }
+    nav ul { list-style: none; display: flex; gap: 12px; }
+    nav ul li a { font-weight: 600; color: #374151; font-size: 0.9rem; }
 
-    /* Hero Section */
-    .hero { background: linear-gradient(135deg, #065f46, #047857); color: #ffffff; text-align: center; padding: 50px 20px; }
-    .hero h1 { font-size: 1.9rem; max-width: 700px; margin: 0 auto 15px; }
-    .hero p { font-size: 1.05rem; max-width: 650px; margin: 0 auto 25px; color: #d1fae5; }
-    .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .btn-primary { background: #ffffff; color: #065f46; padding: 10px 22px; border-radius: 25px; font-weight: 700; }
-    .btn-wa { background: #25D366; color: #ffffff; padding: 10px 22px; border-radius: 25px; font-weight: 700; display: inline-block; }
+    .hero { background: linear-gradient(135deg, #065f46, #047857); color: #ffffff; text-align: center; padding: 45px 20px; }
+    .hero h1 { font-size: 1.8rem; max-width: 700px; margin: 0 auto 12px; }
+    .hero p { font-size: 1rem; max-width: 650px; margin: 0 auto 22px; color: #d1fae5; }
+    .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .btn-primary { background: #ffffff; color: #065f46; padding: 10px 20px; border-radius: 25px; font-weight: 700; font-size: 0.95rem; }
+    .btn-wa { background: #25D366; color: #ffffff; padding: 10px 20px; border-radius: 25px; font-weight: 700; display: inline-block; font-size: 0.95rem; }
 
-    /* Container & Sections */
-    .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
-    .section-title { text-align: center; margin-bottom: 25px; }
-    .section-title h2 { font-size: 1.6rem; color: #111827; }
+    .container { max-width: 1100px; margin: 35px auto; padding: 0 20px; }
+    .section-title { text-align: center; margin-bottom: 22px; }
+    .section-title h2 { font-size: 1.55rem; color: #111827; }
     .section-title p { color: #6b7280; font-size: 0.95rem; }
 
-    /* Product Grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 40px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 40px; }
     .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; display: flex; flex-direction: column; justify-content: space-between; }
     .badge { display: inline-block; background: #d1fae5; color: #065f46; font-size: 0.8rem; font-weight: 700; padding: 3px 10px; border-radius: 12px; margin-bottom: 10px; width: fit-content; }
     .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: #111827; }
@@ -41,24 +37,20 @@
     .btn-order { background: #047857; color: #ffffff; text-align: center; padding: 10px; border-radius: 8px; font-weight: 600; display: block; transition: 0.2s; }
     .btn-order:hover { background: #065f46; }
 
-    /* Notice Box */
-    .notice-box { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 15px 20px; border-radius: 10px; text-align: center; margin: 20px auto 40px; max-width: 850px; }
+    .notice-box { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 15px 20px; border-radius: 10px; text-align: center; margin: 15px auto 35px; max-width: 800px; }
     .notice-box a { color: #065f46; font-weight: 700; text-decoration: underline; }
 
-    /* Payment & Form Grid */
-    .order-payment-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 50px; align-items: start; }
+    .order-payment-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 25px; margin-bottom: 50px; align-items: start; }
     
-    /* Payment QR Card */
     .payment-box { background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 2px solid #e2136e; text-align: center; }
-    .bkash-header { color: #e2136e; font-size: 1.4rem; font-weight: 800; margin-bottom: 5px; }
-    .bangla-qr-tag { display: inline-block; background: #fce7f3; color: #e2136e; font-weight: 700; font-size: 0.85rem; padding: 3px 14px; border-radius: 20px; margin-bottom: 15px; }
-    .qr-frame { background: #e2136e; padding: 16px; border-radius: 14px; display: inline-block; margin-bottom: 15px; }
-    .qr-inner { background: #ffffff; padding: 12px; border-radius: 10px; }
-    .qr-inner img { width: 200px; height: 200px; display: block; margin: 0 auto; }
-    .qr-number { font-size: 1.35rem; font-weight: 800; color: #111827; margin-top: 10px; letter-spacing: 1px; }
-    .payment-note { font-size: 0.92rem; color: #374151; margin-top: 8px; }
+    .bkash-header { color: #e2136e; font-size: 1.35rem; font-weight: 800; margin-bottom: 5px; }
+    .bangla-qr-tag { display: inline-block; background: #fce7f3; color: #e2136e; font-weight: 700; font-size: 0.85rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 15px; }
+    .qr-frame { background: #e2136e; padding: 15px; border-radius: 14px; display: inline-block; margin-bottom: 15px; }
+    .qr-inner { background: #ffffff; padding: 10px; border-radius: 10px; }
+    .qr-inner img { width: 185px; height: 185px; display: block; margin: 0 auto; }
+    .qr-number { font-size: 1.3rem; font-weight: 800; color: #111827; margin-top: 8px; letter-spacing: 1px; }
+    .payment-note { font-size: 0.9rem; color: #4b5563; margin-top: 8px; }
 
-    /* Sim Drive Form */
     .form-box { background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 1px solid #e5e7eb; }
     .form-box h3 { font-size: 1.25rem; color: #111827; margin-bottom: 15px; text-align: center; }
     .form-group { margin-bottom: 15px; }
@@ -66,7 +58,6 @@
     .form-group select, .form-group input { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; }
     .btn-submit { width: 100%; background: #25D366; color: #ffffff; border: none; padding: 12px; border-radius: 8px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
 
-    /* Footer */
     footer { background: #111827; color: #f9fafb; text-align: center; padding: 35px 20px; }
     footer h3 { font-size: 1.3rem; margin-bottom: 8px; color: #10b981; }
     footer p { color: #d1d5db; font-size: 0.95rem; margin-bottom: 6px; }
@@ -75,7 +66,6 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <div class="nav-container">
       <div class="logo">এ মালেক স্টোর <span>এন্ড টেলিকম</span></div>
@@ -83,13 +73,12 @@
         <ul>
           <li><a href="#grocery">মুদি বাজার</a></li>
           <li><a href="#sim">সিম ড্রাইভ</a></li>
-          <li><a href="#payment">পেমেন্ট ও অর্ডার</a></li>
+          <li><a href="#payment">পেমেন্ট</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero">
     <h1>এ মালেক স্টোর এন্ড টেলিকম – নওগাঁ সদর</h1>
     <p>ঘরে বসেই নিত্যপ্রয়োজনীয় মুদি বাজারের হোম ডেলিভারি এবং জিপি, রবি, এয়ারটেল ও বাংলালিংকের স্পেশাল এমবি-মিনিট ড্রাইভ অফার নিন।</p>
@@ -102,13 +91,11 @@
 
   <div class="container">
     
-    <!-- Google Sheet Notice -->
     <div class="notice-box">
       📢 <strong>বিঃদ্রঃ</strong> যাদের গুগল শিট বা পণ্যের তালিকা দেখতে সমস্যা হচ্ছে, তারা সরাসরি আমাদের 
-      <a href="https://wa.me" target="_blank">হোয়াটসঅ্যাপে (01705208843) যোগাযোগ করুন</a>।
+      <a href="https://wa.meালামু%20আলাইকুম,%20আমি%20পণ্যের%20তালিকা%20ও%20দাম%20জানতে%20চাই।" target="_blank">হোয়াটসঅ্যাপে (01705208843) যোগাযোগ করুন</a>।
     </div>
 
-    <!-- Grocery & Food Section -->
     <section id="grocery">
       <div class="section-title">
         <h2>নিত্যপ্রয়োজনীয় মুদি ও খাবার মালামাল</h2>
@@ -119,7 +106,6 @@
       </div>
     </section>
 
-    <!-- Sim Drive Offers Section -->
     <section id="sim">
       <div class="section-title">
         <h2>স্পেশাল সিম ড্রাইভ অফার</h2>
@@ -130,28 +116,25 @@
       </div>
     </section>
 
-    <!-- Payment QR & Direct Order Section -->
     <section id="payment">
       <div class="section-title">
-        <h2>পেমেন্ট পদ্ধতি ও সরাসরি অর্ডার</h2>
-        <p>নিচের বিকাশ বাংলা QR স্ক্যান করে পেমেন্ট করুন এবং হোয়াটসঅ্যাপে অর্ডার কনফার্ম করুন</p>
+        <h2>বাংলা QR পেমেন্ট ও সরাসরি অর্ডার</h2>
+        <p>নিচের বাংলা QR স্ক্যান করে পেমেন্ট করুন এবং হোয়াটসঅ্যাপে অর্ডার কনফার্ম করুন</p>
       </div>
       
       <div class="order-payment-wrapper">
-        <!-- bKash Bangla QR Box -->
         <div class="payment-box">
           <div class="bkash-header">বিকাশ পেমেন্ট</div>
           <div class="bangla-qr-tag">BANGLA QR</div>
           <div class="qr-frame">
             <div class="qr-inner">
-              <img src="https://qrserver.com" alt="bKash Bangla QR - 01319131943">
+              <img src="https://qrserver.com" alt="Bangla QR - 01319131943">
               <div class="qr-number">01319 131 943</div>
             </div>
           </div>
-          <p class="payment-note">বিকাশ অ্যাপ বা যেকোনো ব্যাংক অ্যাপ থেকে <strong>QR স্ক্যান</strong> করে অথবা <strong>01319131943</strong> নম্বরে পেমেন্ট করে স্ক্রিনশট হোয়াটসঅ্যাপে (<strong>01705208843</strong>) পাঠান।</p>
+          <p class="payment-note">বিকাশ অ্যাপ বা যেকোনো ব্যাংক অ্যাপ থেকে <strong>বাংলা QR স্ক্যান</strong> করে অথবা <strong>01319131943</strong> নম্বরে পেমেন্ট করে স্ক্রিনশট হোয়াটসঅ্যাপে (01705208843) পাঠান।</p>
         </div>
 
-        <!-- Direct Order Form -->
         <div class="form-box">
           <h3>সরাসরি ড্রাইভ অফার অর্ডার করুন</h3>
           <div class="form-group">
@@ -169,3 +152,28 @@
           </div>
           <div class="form-group">
             <label>কোন প্যাকটি নিতে চান?</label>
+            <input type="text" id="pack" placeholder="যেমন: ৪০ জিবি + ৫০০ মিনিট (৫৮০ টাকা)" required>
+          </div>
+          <button class="btn-submit" onclick="sendWhatsAppOrder()">হোয়াটসঅ্যাপে ড্রাইভ অর্ডার করুন</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <h3>এ মালেক স্টোর এন্ড টেলিকম</h3>
+    <p>প্রোপ্রাইটর: মোঃ আবুল কালাম আজাদ</p>
+    <p>ঠিকানা: নওগাঁ সদর</p>
+    <p>হোয়াটসঅ্যাপ যোগাযোগ নম্বর: <strong>01705208843</strong></p>
+    <p>বিকাশ / বাংলা QR পেমেন্ট নম্বর: <strong>01319131943</strong></p>
+    <p style="margin-top:10px; font-size:0.9rem; color:#fbbf24;">* যাদের গুগল শিট দেখতে সমস্যা হচ্ছে তারা সরাসরি হোয়াটসঅ্যাপে (01705208843) যোগাযোগ করবেন।</p>
+    <div class="copyright">© ২০২৬ এ মালেক স্টোর এন্ড টেলিকম। সর্বস্বত্ব সংরক্ষিত।</div>
+  </footer>
+
+  <script>
+    const sheetID = '1CnTpTKj2xb_Y5Vds5OWC30KeZLD1TsIHipq7cDATDzQ';
+    const sheetURL = 'https://google.com' + sheetID + '/gviz/tq?tqx=out:json';
+    const waNumber = '8801705208843';
+
+    fetch(sheetURL)
