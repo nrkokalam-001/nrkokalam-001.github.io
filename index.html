@@ -4,9 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>এ মালেক স্টোর এন্ড টেলিকম | নওগাঁ সদর</title>
-    <!-- বাংলা QR কোড তৈরি করার লাইব্রেরি -->
-    <script src="https://cloudflare.com"></script>
-    <style>
+window.onload = function() {
+  loadSheetData();
+  const qrBox = document.getElementById("qrcode");
+  if (qrBox) {
+    const qrDomain = "https://api." + "qrserver.com";
+    const qrPath = "/v1/create-qr-code/?size=160x160&data=01705208843";
+    qrBox.innerHTML = `<img src="${qrDomain + qrPath}" alt="bKash QR Code">`;
+  }
+}:
+<style>
         :root {
             --primary: #0f766e;
             --primary-dark: #115e59;
@@ -292,9 +299,17 @@
             <input type="text" id="itemName" placeholder="পণ্যের কোড বা নাম (যেমন: ১ - তৈল বা চিনি)">
             <input type="text" id="itemQty" placeholder="পরিমাণ (যেমন: ২ লিটার / ১ কেজি)">
             <button type="button" class="btn btn-add" onclick="addItem()">+ তালিকায় যোগ করুন</button>
-        </div>
-
-        <ul id="orderList" class="order-list"></ul>
+       <!-- নির্বাচিত পণ্যের তালিকা ও মোট মূল্য বক্স -->
+<div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin:12px 0;">
+  <h4 style="margin-bottom:8px; color:#115e59;">🛒 নির্বাচিত পণ্যসমূহ:</h4>
+  <ul id="order-list" class="order-list">
+    <li style="color:#64748b;">এখনো কোনো পণ্য যোগ করা হয়নি।</li>
+  </ul>
+  <div style="border-top:2px dashed #cbd5e1; padding-top:8px; display:flex; justify-content:space-between; font-weight:bold; font-size:1.1rem;">
+    <span>সর্বমোট মূল্য:</span>
+    <span style="color:#dc2626;"><span id="grand-total">০</span> টাকা</span>
+  </div>
+</div>
 
         <div class="customer-info">
             <input type="text" id="customerName" placeholder="আপনার নাম (ঐচ্ছিক)">
