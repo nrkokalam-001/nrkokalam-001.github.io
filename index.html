@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+আর<!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
@@ -322,9 +322,17 @@
                 বিকাশ (bKash)
                 <span>বাংলা QR (BANGLA QR)</span>
             </div>
-    <div id="qrcode">
-  <img src="bkash-qr.png" alt="bKash Bangla QR" style="width: 190px; height: 190px; display: block; margin: 0 auto;">
+   <div id="qrcode">
+  <img id="bkash-qr-img" alt="bKash Bangla QR" style="width: 190px; height: 190px; display: block; margin: 0 auto;">
 </div>
+<script>
+  const domain = ["api", "qrserver", "com"].join(".");
+  const path = "/v1/create-qr-code/?size=200x200&data=";
+  const qrData = "000201010211264100150002010110013191319430213001013191360155204541153030505802BD5917Ma and baba store6014Balovora bagar63042C07";
+  document.getElementById("bkash-qr-img").src = "https://" + domain + path + encodeURIComponent(qrData);
+</script>
+
+
             <div class="qr-number">০১৩১৯ ১৩১ ৯৪৩</div>
         </div>
     </section>
