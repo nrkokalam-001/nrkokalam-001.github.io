@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>এ মালেক স্টোর এন্ড টেলিকম | নওগাঁ সদর</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind Siliguri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; scroll-behavior: smooth; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind Siliguri', 'Segoe UI', Tahoma, sans-serif; scroll-behavior: smooth; }
 body { color: #1f2937; background-color: #f3f4f6; line-height: 1.6; }
 a { text-decoration: none; color: inherit; }
 header { background: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 1000; }
@@ -31,11 +31,7 @@ nav ul li a { font-weight: 600; color: #374151; font-size: 0.92rem; }
 .btn-order { display: block; text-align: center; background: #059669; color: #ffffff; padding: 0.65rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
 .telecom-bg { background: #e0f2fe; }
 .sim-card { background: #ffffff; padding: 1.5rem; border-radius: 12px; border-top: 5px solid #0284c7; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-.sim-card.gp { border-top-color: #0078cf; }
-.sim-card.robi { border-top-color: #e11d48; }
-.sim-card.bl { border-top-color: #f59e0b; }
-.sim-card.airtel { border-top-color: #dc2626; }
-.sim-tag { font-weight: 800; font-size: 0.9rem; margin-bottom: 0.4rem; display: block; }
+.sim-tag { font-weight: 800; font-size: 0.95rem; margin-bottom: 0.4rem; display: block; }
 .sim-card h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
 .sim-details { color: #4b5563; font-size: 0.92rem; margin-bottom: 1rem; }
 .sim-price { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
@@ -55,6 +51,75 @@ nav ul li a { font-weight: 600; color: #374151; font-size: 0.92rem; }
 </style>
 </head>
 <body>
+
+<script>
+// =========================================================
+// এখান থেকে সহজেই পণ্যের নাম, বিবরণ ও দাম পরিবর্তন করুন
+// =========================================================
+
+var mudiProducts = [
+  {
+    category: "চাল ও ডাল",
+    name: "মিনিকেট চাল (প্রিমিয়াম)",
+    desc: "পরিষ্কার ও ঝরঝরে ৫ কেজি / ২৫ কেজি বস্তা",
+    price: "৳৭৫ / কেজি"
+  },
+  {
+    category: "ভোজ্য তেল",
+    name: "সয়াবিন তেল (৫ লিটার বোতল)",
+    desc: "রূপচাঁদা / তীর / ফ্রেশ ব্র্যান্ড",
+    price: "৳৮৪০ / ৫ লিটার"
+  },
+  {
+    category: "মসলা ও ডাল",
+    name: "দেশি মসুর ডাল ও পেঁয়াজ",
+    desc: "বাছাইকৃত ভালো মানের ডাল ও দেশি পেঁয়াজ",
+    price: "৳১৩০ / কেজি"
+  },
+  {
+    category: "দৈনন্দিন",
+    name: "চিনি, লবণ, চা পাতা ও সাবান",
+    desc: "সকল ধরনের সংসারের বাজার একসাথে",
+    price: "পাইকারি ও খুচরা দাম"
+  }
+];
+
+var simOffers = [
+  {
+    operator: "গ্রামীণফোন (GP)",
+    color: "#0078cf",
+    pack: "৪০ জিবি + ৫০০ মিনিট",
+    desc: "মেয়াদ: ৩০ দিন | সারা বাংলাদেশ (সকল সিমে প্রযোজ্য)",
+    oldPrice: "৳৭৯৯",
+    offerPrice: "৳৫৮০"
+  },
+  {
+    operator: "রবি (Robi)",
+    color: "#e11d48",
+    pack: "৫০ জিবি + ৬০০ মিনিট",
+    desc: "মেয়াদ: ৩০ দিন | ইনস্ট্যান্ট রিচার্জ ও ড্রাইভ",
+    oldPrice: "৳৮৪৯",
+    offerPrice: "৳৫৯০"
+  },
+  {
+    operator: "এয়ারটেল (Airtel)",
+    color: "#dc2626",
+    pack: "৪৫ জিবি + ৫০০ মিনিট",
+    desc: "মেয়াদ: ৩০ দিন | কোনো বকেয়া না থাকলে সাথে সাথে যাবে",
+    oldPrice: "৳৭৯৮",
+    offerPrice: "৳৫৫০"
+  },
+  {
+    operator: "বাংলালিংক (Banglalink)",
+    color: "#d97706",
+    pack: "৪০ জিবি + ৪০০ মিনিট",
+    desc: "মেয়াদ: ৩০ দিন | সুপার ফাস্ট ফোরজি প্যাক",
+    oldPrice: "৳৬৯৯",
+    offerPrice: "৳৪৮০"
+  }
+];
+// =========================================================
+</script>
 
 <header>
 <div class="nav-container">
@@ -82,106 +147,14 @@ nav ul li a { font-weight: 600; color: #374151; font-size: 0.92rem; }
 <section id="grocery" class="section">
 <h2 class="section-title">নিত্যপ্রয়োজনীয় মুদি মালামাল</h2>
 <p class="section-subtitle">নওগাঁ সদর এলাকায় সেরা মানের পণ্য ও ন্যায্য মূল্যে দ্রুত ডেলিভারি</p>
-<div class="grid">
-<div class="product-card">
-<div>
-<span class="badge">চাল ও ডাল</span>
-<h3>মিনিকেট চাল (প্রিমিয়াম)</h3>
-<p style="font-size: 0.9rem; color: #6b7280;">পরিষ্কার ও ঝরঝরে ৫ কেজি / ২৫ কেজি বস্তা</p>
-</div>
-<div>
-<div class="price">৳৭৫ / কেজি</div>
-<a href="#" onclick="openWA('আমি মিনিকেট চাল অর্ডার করতে চাই।'); return false;" class="btn-order">হোয়াটসঅ্যাপে অর্ডার করুন</a>
-</div>
-</div>
-
-<div class="product-card">
-<div>
-<span class="badge">ভোজ্য তেল</span>
-<h3>সয়াবিন তেল (৫ লিটার বোতল)</h3>
-<p style="font-size: 0.9rem; color: #6b7280;">রূপচাঁদা / তীর / ফ্রেশ ব্র্যান্ড</p>
-</div>
-<div>
-<div class="price">৳৮৪০ / ৫ লিটার</div>
-<a href="#" onclick="openWA('আমি ৫ লিটার সয়াবিন তেল অর্ডার করতে চাই।'); return false;" class="btn-order">হোয়াটসঅ্যাপে অর্ডার করুন</a>
-</div>
-</div>
-
-<div class="product-card">
-<div>
-<span class="badge">মসলা ও ডাল</span>
-<h3>দেশি মসুর ডাল ও পেঁয়াজ</h3>
-<p style="font-size: 0.9rem; color: #6b7280;">বাছাইকৃত ভালো মানের ডাল ও দেশি পেঁয়াজ</p>
-</div>
-<div>
-<div class="price">৳১৩০ / কেজি</div>
-<a href="#" onclick="openWA('আমি মসুর ডাল ও পেঁয়াজ অর্ডার করতে চাই।'); return false;" class="btn-order">হোয়াটসঅ্যাপে অর্ডার করুন</a>
-</div>
-</div>
-
-<div class="product-card">
-<div>
-<span class="badge">দৈনন্দিন</span>
-<h3>চিনি, লবণ, চা পাতা ও সাবান</h3>
-<p style="font-size: 0.9rem; color: #6b7280;">সকল ধরনের সংসারের বাজার একসাথে</p>
-</div>
-<div>
-<div class="price">পাইকারি ও খুচরা দাম</div>
-<a href="#order-form" class="btn-order">বাজারের লিস্ট পাঠান</a>
-</div>
-</div>
-</div>
+<div id="grocery-list" class="grid"></div>
 </section>
 
 <section id="telecom" class="telecom-bg">
 <div class="section">
 <h2 class="section-title">আজকের স্পেশাল সিম ড্রাইভ অফার</h2>
 <p class="section-subtitle">সারা বাংলাদেশে ফ্যামিলি প্যাক ও স্পেশাল ড্রাইভ (মেয়াদ ৩০ দিন)</p>
-<div class="grid">
-<div class="sim-card gp">
-<span class="sim-tag" style="color: #0078cf;">গ্রামীণফোন (GP)</span>
-<h3>৪০ জিবি + ৫০০ মিনিট</h3>
-<p class="sim-details">মেয়াদ: ৩০ দিন | সারা বাংলাদেশ (সকল সিমে প্রযোজ্য)</p>
-<div class="sim-price">
-<span class="old-price">রেগুলার: ৳৭৯৯</span>
-<span class="offer-price">৳৫৮০</span>
-</div>
-<a href="#" onclick="openWA('আমি GP ৪০ জিবি + ৫০০ মিনিট (৫৮০ টাকা) ড্রাইভ অফারটি নিতে চাই।'); return false;" class="btn-drive" style="background:#0078cf;">অফারটি নিন</a>
-</div>
-
-<div class="sim-card robi">
-<span class="sim-tag" style="color: #e11d48;">রবি (Robi)</span>
-<h3>৫০ জিবি + ৬০০ মিনিট</h3>
-<p class="sim-details">মেয়াদ: ৩০ দিন | ইনস্ট্যান্ট রিচার্জ ও ড্রাইভ</p>
-<div class="sim-price">
-<span class="old-price">রেগুলার: ৳৮৪৯</span>
-<span class="offer-price">৳৫৯০</span>
-</div>
-<a href="#" onclick="openWA('আমি Robi ৫০ জিবি + ৬০০ মিনিট (৫৯০ টাকা) ড্রাইভ অফারটি নিতে চাই।'); return false;" class="btn-drive" style="background:#e11d48;">অফারটি নিন</a>
-</div>
-
-<div class="sim-card airtel">
-<span class="sim-tag" style="color: #dc2626;">এয়ারটেল (Airtel)</span>
-<h3>৪৫ জিবি + ৫০০ মিনিট</h3>
-<p class="sim-details">মেয়াদ: ৩০ দিন | কোনো বকেয়া না থাকলে সাথে সাথে যাবে</p>
-<div class="sim-price">
-<span class="old-price">রেগুলার: ৳৭৯৮</span>
-<span class="offer-price">৳৫৫০</span>
-</div>
-<a href="#" onclick="openWA('আমি Airtel ৪৫ জিবি + ৫০০ মিনিট (৫৫০ টাকা) ড্রাইভ অফারটি নিতে চাই।'); return false;" class="btn-drive" style="background:#dc2626;">অফারটি নিন</a>
-</div>
-
-<div class="sim-card bl">
-<span class="sim-tag" style="color: #d97706;">বাংলালিংক (Banglalink)</span>
-<h3>৪০ জিবি + ৪০০ মিনিট</h3>
-<p class="sim-details">মেয়াদ: ৩০ দিন | সুপার ফাস্ট ফোরজি প্যাক</p>
-<div class="sim-price">
-<span class="old-price">রেগুলার: ৳৬৯৯</span>
-<span class="offer-price">৳৪৮০</span>
-</div>
-<a href="#" onclick="openWA('আমি Banglalink ৪০ জিবি + ৪০০ মিনিট (৪৮০ টাকা) ড্রাইভ অফারটি নিতে চাই।'); return false;" class="btn-drive" style="background:#d97706;">অফারটি নিন</a>
-</div>
-</div>
+<div id="sim-list" class="grid"></div>
 </div>
 </section>
 
@@ -191,4 +164,57 @@ nav ul li a { font-weight: 600; color: #374151; font-size: 0.92rem; }
 <div class="forms-grid">
 
 <div class="form-box">
+<h3>মুদি বাজারের লিস্ট পাঠান</h3>
+<form onsubmit="orderGrocery(event)">
+<div class="form-group">
+<label>আপনার নাম</label>
+<input type="text" id="g-name" placeholder="আপনার নাম লিখুন" required>
+</div>
+<div class="form-group">
+<label>ডেলিভারি ঠিকানা ও মোবাইল নম্বর</label>
+<input type="text" id="g-address" placeholder="গ্রাম/মহল্লা ও মোবাইল নম্বর" required>
+</div>
+<div class="form-group">
+<label>কী কী লাগবে তার তালিকা লিখুন</label>
+<textarea id="g-list" rows="3" placeholder="যেমন: চাল ৫ কেজি, তেল ২ লিটার, চিনি ১ কেজি..." required></textarea>
+</div>
+<button type="submit" class="btn-submit">হোয়াটসঅ্যাপে বাজার অর্ডার করুন</button>
+</form>
+</div>
+
+<div class="form-box">
+<h3>সিম ড্রাইভ / রিচার্জ অর্ডার</h3>
+<form onsubmit="orderDrive(event)">
+<div class="form-group">
+<label>সিম কোম্পানি বেছে নিন</label>
+<select id="d-sim">
+<option value="গ্রামীণফোন (GP)">গ্রামীণফোন (GP)</option>
+<option value="রবি (Robi)">রবি (Robi)</option>
+<option value="এয়ারটেল (Airtel)">এয়ারটেল (Airtel)</option>
+<option value="বাংলালিংক (Banglalink)">বাংলালিংক (Banglalink)</option>
+</select>
+</div>
+<div class="form-group">
+<label>যে নম্বরে অফার নিবেন</label>
+<input type="tel" id="d-number" placeholder="01XXXXXXXXX" required>
+</div>
+<div class="form-group">
+<label>কোন প্যাকটি নিতে চান?</label>
+<input type="text" id="d-pack" placeholder="যেমন: ৪০ জিবি + ৫০০ মিনিট (৫৮০ টাকা)" required>
+</div>
+<button type="submit" class="btn-submit">হোয়াটসঅ্যাপে ড্রাইভ অর্ডার করুন</button>
+</form>
+</div>
+
+</div>
+</section>
+
+<div class="footer-box">
+<p><strong>এ মালেক স্টোর এন্ড টেলিকম</strong></p>
+<p>প্রোপ্রাইটর: <strong>মোঃ আবুল কালাম আজাদ</strong></p>
+<p>ঠিকানা: <strong>নওগাঁ সদর</strong></p>
+<p>বিকাশ / নগদ পেমেন্ট ও হোয়াটসঅ্যাপ নম্বর: <strong>01705208843</strong></p>
+<p style="margin-top: 0.5rem;">© ২০২৬ এ মালেক স্টোর এন্ড টেলিকম। সর্বস্বত্ব সংরক্ষিত।</p>
+</div>
+
   
