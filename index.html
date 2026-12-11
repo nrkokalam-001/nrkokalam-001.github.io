@@ -3,393 +3,183 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>এ মালেক স্টোর এন্ড টেলিকম - নওগাঁ সদর</title>
+    <title>এ মালেক স্টোর এন্ড টেলিকম</title>
+    <script src="https://tailwindcss.com"></script>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        :root {
-            --primary: #0f6848;
-            --primary-dark: #094d34;
-            --secondary: #25D366;
-            --bkash: #e2136e;
-            --bg: #f4f7f6;
-            --card-bg: #ffffff;
-            --text: #1f2937;
-            --text-muted: #6b7280;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Hind Siliguri', sans-serif;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            padding-bottom: 90px;
-        }
-
-        /* Header Section */
-        .top-quote {
-            background: #e6f4ea;
-            color: var(--primary-dark);
-            text-align: center;
-            padding: 8px 12px;
-            font-size: 14px;
-            font-weight: 600;
-            border-bottom: 1px solid #cce8d4;
-        }
-
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            text-align: center;
-            padding: 25px 15px;
-            border-bottom-left-radius: 20px;
-            border-bottom-right-radius: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-
-        header h1 {
-            font-size: 26px;
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-
-        header p {
-            font-size: 14px;
-            opacity: 0.95;
-            margin-bottom: 4px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 15px;
-        }
-
-        .section-card {
-            background: var(--card-bg);
-            border-radius: 15px;
-            padding: 18px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-
-        .section-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        /* Search & Filter */
-        .search-box {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #d1d5db;
-            border-radius: 10px;
-            font-size: 16px;
-            outline: none;
-            transition: border-color 0.2s;
-            margin-bottom: 12px;
-        }
-
-        .search-box:focus {
-            border-color: var(--primary);
-        }
-
-        .category-tabs {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 8px;
-            margin-bottom: 15px;
-        }.tab-btn {
-            background: #e5e7eb;
-            border: none;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            color: var(--text);
-        }
-
-        .tab-btn.active {
-            background: var(--primary);
-            color: white;
-        }
-
-        /* Product Grid */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            gap: 12px;
-        }
-
-        .product-card {
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 12px;
-            background: #fff;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.15s, box-shadow 0.15s;
-        }
-
-        .product-card:hover {
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        }
-
-        .prod-code {
-            font-size: 11px;
-            background: #f3f4f6;
-            color: var(--text-muted);
-            padding: 2px 6px;
-            border-radius: 4px;
-            align-self: flex-start;
-            margin-bottom: 4px;
-        }
-
-        .prod-name {
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--text);
-            line-height: 1.3;
-        }
-
-        .prod-meta {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin: 4px 0 8px 0;
-        }
-
-        .prod-price {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-
-        .add-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 8px;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        .add-btn:active {
-            transform: scale(0.97);
-        }
-
-        .qty-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #e6f4ea;
-            border-radius: 8px;
-            padding: 4px;
-        }
-
-        .qty-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .qty-val {
-            font-weight: 700;
-            font-size: 15px;
-        }
-
-        /* Cart & Order Form */
-        .cart-list {
-            margin-bottom: 15px;
-        }
-
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px dashed #e5e7eb;
-        }
-
-        .cart-item-info h4 {
-            font-size: 15px;
-        }
-
-        .cart-item-info span {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .total-box {
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            padding: 12px 15px;
-            border-radius: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 15px;
-        }
-            border: none;
-            width: 100%;
-            padding: 14px;
-            border-radius: 10px;
-            font-size: 17px;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
-        }
-
-        /* Payment Card */
-        .bkash-card {
-            background: var(--bkash);
-            color: white;
-            border-radius: 16px;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .bkash-header {
-            background: white;
-            color: var(--bkash);
-            padding: 8px 15px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 18px;
-            margin-bottom: 15px;
-            display: inline-block;
-        }
-
-        .qr-wrapper {
-            background: white;
-            padding: 12px;
-            border-radius: 12px;
-            display: inline-block;
-            margin-bottom: 15px;
-        }
-
-        .qr-wrapper img {
-            width: 180px;
-            height: 180px;
-            display: block;
-        }
-
-        .number-box {
-            background: white;
-            color: #111827;
-            padding: 10px 15px;
-            border-radius: 10px;
-            font-size: 20px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .copy-btn {
-            background: var(--bkash);
-            color: white;
-            border: none;
-            padding: 5px 12px;
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        /* Sheet Link & Support */
-        .helper-links {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 12px;
-        }
-
-        .outline-btn {
-            flex: 1;
-            text-align: center;
-            padding: 10px;
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        /* Sticky Bottom Bar */
-        .sticky-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: white;
-            box-shadow: 0 -3px 15px rgba(0,0,0,0.1);
-            padding: 12px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-        }
-
-        .sticky-bar-btn {
-            background: var(--primary);
-            color: white;
-            text-decoration: none;
-            padding: 8px 18px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 15px;
-        }
-.loading-text {
-            text-align: center;
-            padding: 20px;
-            color: var(--text-muted);
-            grid-column: 1 / -1;
-        }
+        body { font-family: 'Hind Siliguri', sans-serif; background-color: #f3f4f6; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body>
+<body class="pb-24">
 
-    <div class="top-quote">• বিসমিল্লাহি তায়ালা "মানুষকে ঠকানো, আল্লাহ ও ক্ষমা করে না"</div>
+    <!-- হেডার সেকশন -->
+    <header class="bg-emerald-700 text-white sticky top-0 z-40 shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold">এ মালেক স্টোর এন্ড টেলিকম</h1>
+                <p class="text-xs text-emerald-100">মুদি সামগ্রী • ইলেকট্রনিক্স • টেলিকম ও কসমেটিক্স</p>
+            </div>
+            <button onclick="toggleCart()" class="relative bg-white text-emerald-800 px-3.5 py-2 rounded-lg font-bold shadow flex items-center gap-2 hover:bg-emerald-50 transition">
+                <span>🛒 কার্ট</span>
+                <span id="cart-count" class="bg-red-600 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+            </button>
+        </div>
 
-    <header>
-        <h1>এ মালেক স্টোর এন্ড টেলিকম</h1>
-        <p>নওগাঁ সদর, নওগাঁ</p>
-        <p>নিত্যপ্রয়োজনীয় মুদি মালামাল ও সকল সিমের আকর্ষণীয় অফার</p>
+        <!-- সার্চ বার -->
+        <div class="max-w-5xl mx-auto px-4 pb-3">
+            <input type="text" id="search-input" onkeyup="filterProducts()" placeholder="পণ্যের নাম বা কোম্পানি লিখে খুঁজুন (যেমন: চাল, তৈল, চিনি, চার্জার)..." 
+                class="w-full px-4 py-2 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-emerald-300 shadow-inner text-sm">
+        </div>
     </header>
 
-    <div class="container">
+    <!-- ক্যাটাগরি বাটন -->
+    <div class="bg-white shadow-sm sticky top-[106px] z-30 border-b">
+        <div id="category-tabs" class="max-w-5xl mx-auto px-4 py-2.5 flex gap-2 overflow-x-auto hide-scrollbar">
+            <button onclick="selectCategory('সব')" class="bg-emerald-600 text-white px-4 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap">সব পণ্য</button>
+        </div>
+    </div>
 
-        <div class="section-card">
-            <div class="section-title">১. পণ্য বাছাই করুন</div>
-            <input type="text" id="searchInput" class="search-box" placeholder="পণ্যের নাম বা কোড লিখে খুঁজুন (যেমন: চিনি, তৈল)..." onkeyup="filterProducts()">
-            
+    <!-- পণ্যের তালিকা (গ্রিড) -->
+    <main class="max-w-5xl mx-auto px-4 mt-5">
+        <div id="loading" class="text-center py-12">
+            <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-emerald-600 border-t-transparent"></div>
+            <p class="mt-2 text-gray-600 font-medium">গুগল শিট থেকে পণ্যের তালিকা লোড হচ্ছে...</p>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
+            <!-- জাভাস্ক্রিপ্ট দিয়ে পণ্য এখানে লোড হবে -->
+        </div>
+    </main>
+
+    <!-- ফ্লোটিং হোয়াটসঅ্যাপ বাটন -->
+    <a href="https://wa.me" target="_blank" class="fixed bottom-5 left-5 bg-green-600 hover:bg-green-700 text-white px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-semibold z-30 text-sm">
+        <span>💬 সরাসরি কথা বলুন</span>
+    </a>
+
+    <!-- শপিং কার্ট ও চেকআউট মডাল -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl">
+            <!-- কার্ট হেডার -->
+            <div class="p-4 bg-emerald-700 text-white flex justify-between items-center">
+                <h2 class="text-lg font-bold">আপনার অর্ডার তালিকা</h2>
+                <button onclick="toggleCart()" class="text-2xl leading-none hover:text-gray-200">&times;</button>
+            </div>
+
+            <!-- কার্ট আইটেম লিস্ট -->
+            <div id="cart-items" class="p-4 overflow-y-auto flex-1 space-y-3">
+                <p class="text-center text-gray-500 mt-10">আপনার কার্ট বর্তমানে খালি</p>
+            </div>
+
+            <!-- চেকআউট ফর্ম ও বিকাশ তথ্য -->
+            <div class="p-4 border-t bg-gray-50 space-y-2.5 overflow-y-auto max-h-[65vh]">
+                <div class="flex justify-between text-lg font-bold text-gray-800">
+                    <span>মোট বিল:</span>
+                    <span id="cart-total">৳ ০</span>
+                </div>
+
+                <!-- বিকাশ পেমেন্ট বক্স -->
+                <div class="bg-pink-50 border border-pink-200 rounded-lg p-3 text-sm">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="font-bold text-pink-700">বিকাশ পেমেন্ট / সেন্ড মানি:</p>
+                            <p class="text-lg font-extrabold text-gray-900 tracking-wider">01319 131 943</p>
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <button onclick="copyBkash()" class="bg-pink-600 text-white text-xs px-2.5 py-1.5 rounded hover:bg-pink-700 font-medium">নম্বর কপি</button>
+                            <button onclick="toggleQR()" class="bg-white border border-pink-600 text-pink-700 text-xs px-2.5 py-1 rounded hover:bg-pink-100 font-medium">QR কোড দেখুন</button>
+                        </div>
+                    </div>
+                    <!-- বিকাশ QR কোড ছবি (গিটহাবে bkash-qr.png নামে আপলোড করলে দেখাবে) -->
+                    <div id="bkash-qr-box" class="hidden mt-3 text-center bg-white p-2 rounded border">
+                        <img src="bkash-qr.png" alt="বিকাশ QR কোড - 01319 131 943" class="w-48 mx-auto rounded">
+                        <p class="text-xs text-gray-500 mt-1">বিকাশ অ্যাপ দিয়ে স্ক্যান করে পেমেন্ট করুন</p>
+                    </div>
+                    <p class="text-xs text-gray-600 mt-1.5">* ক্যাশ অন ডেলিভারি অথবা বিকাশে পেমেন্ট করতে পারবেন।</p>
+                </div>
+
+                <!-- ক্রেতার তথ্য -->
+                <input type="text" id="cust-name" placeholder="আপনার নাম *" class="w-full px-3 py-2 border rounded text-sm focus:outline-none focus:border-emerald-500">
+                <input type="tel" id="cust-phone" placeholder="আপনার মোবাইল নম্বর *" class="w-full px-3 py-2 border rounded text-sm focus:outline-none focus:border-emerald-500">
+                <input type="text" id="cust-address" placeholder="সম্পূর্ণ ঠিকানা (গ্রাম/মহল্লা) *" class="w-full px-3 py-2 border rounded text-sm focus:outline-none focus:border-emerald-500">
+                
+                <select id="payment-method" class="w-full px-3 py-2 border rounded text-sm bg-white focus:outline-none focus:border-emerald-500">
+                    <option value="ক্যাশ অন ডেলিভারি (COD)">ক্যাশ অন ডেলিভারি (পণ্য হাতে পেয়ে টাকা)</option>
+                    <option value="বিকাশ পেমেন্ট (01319131943)">বিকাশ পেমেন্ট (01319131943)</option>
+                </select>
+
+                <button onclick="sendWhatsAppOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg shadow text-center transition">
+                    ✅ হোয়াটসঅ্যাপে অর্ডার নিশ্চিত করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SHEET_ID = '1CnTpTKj2xb_Y5Vds5OWC30KeZLD1TsIHipq7cDATDzQ';
+        const WHATSAPP_NUMBER = '8801705208843';
+        
+        let allProducts = [];
+        let categories = new Set(['সব']);
+        let currentCategory = 'সব';
+        let cart = JSON.parse(localStorage.getItem('malek_store_cart')) || {};
+
+        // গুগল শিট থেকে ডাটা লোড করা
+        async function fetchSheetData() {
+            const url = `https://google.com{SHEET_ID}/gviz/tq?tqx=out:json`;
+            try {
+                const response = await fetch(url);
+                const text = await response.text();
+                const json = JSON.parse(text.substring(47).slice(0, -2));
+                const rows = json.table.rows;
+
+                let activeCategory = 'মুদি সামগ্রী';
+                categories.add(activeCategory);
+
+                rows.forEach((row, index) => {
+                    const c0 = row.c[0]?.v ? String(row.c[0].v).trim() : '';
+                    const c1 = row.c[1]?.v ? String(row.c[1].v).trim() : '';
+                    const c2 = row.c[2]?.v ? String(row.c[2].v).trim() : '';
+                    const c3 = row.c[3]?.v ? String(row.c[3].v).trim() : '';
+                    const c4 = row.c[4]?.v ? String(row.c[4].v).trim() : '';
+
+                    // প্রথম হেডার সারি বাদ দেওয়া
+                    if (index === 0 && c0 === 'কোড') {
+                        return;
+                    }
+
+                    // শিটের মাঝখানে নতুন ক্যাটাগরি হেডার শনাক্ত করা
+                    if (c0 === 'কোড' && c1 !== '') {
+                        activeCategory = c1;
+                        categories.add(activeCategory);
+                        return;
+                    }
+
+                    // পণ্যের নাম এবং সঠিক দাম থাকলে তালিকায় যোগ করা
+                    if (c1 !== '' && c4 !== '' && !isNaN(parseFloat(c4))) {
+                        allProducts.push({
+                            id: c0 || `item_${index}`,
+                            name: c1,
+                            unit: c2,
+                            company: c3,
+                            price: parseFloat(c4),
+                            category: activeCategory
+                        });
+                    }
+                });
+
+                document.getElementById('loading').style.display = 'none';
+                renderCategories();
+                renderProducts(allProducts);
+                updateCartUI();
+            } catch (error) {
+                document.getElementById('loading').innerHTML = `
+                    <p class="text-red-600 font-bold">ডাটা লোড করতে সমস্যা হয়েছে!</p>
+                    <p class="text-sm text-gray-600 mt-1">দয়া করে নিশ্চিত করুন আপনার গুগল শিটটি "Anyone with the link (Viewer)" করা আছে।</p>
+                `;
+            }
+        }
+
+        // ক্যাটাগরি বাটন তৈরি
+        function renderCategories() {
