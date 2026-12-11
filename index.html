@@ -1,518 +1,395 @@
- • বিসমিল্লাহি  তায়ালা 
-"মানুকে ঠকানো, আল্লাহ ও ক্ষমা করে না"
 <!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>এ মালেক স্টোর এন্ড টেলিকম | নওগাঁ সদর</title>
-<style>
+    <title>এ মালেক স্টোর এন্ড টেলিকম - নওগাঁ সদর</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
         :root {
-            --primary: #0f766e;
-            --primary-dark: #115e59;
+            --primary: #0f6848;
+            --primary-dark: #094d34;
+            --secondary: #25D366;
             --bkash: #e2136e;
-            --whatsapp: #25D366;
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #1e293b;
+            --bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #6b7280;
         }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Hind Siliguri', 'SolaimanLipi', 'Segoe UI', sans-serif;
+            font-family: 'Hind Siliguri', sans-serif;
         }
+
         body {
             background-color: var(--bg);
             color: var(--text);
-            line-height: 1.6;
+            padding-bottom: 90px;
         }
+
+        /* Header Section */
+        .top-quote {
+            background: #e6f4ea;
+            color: var(--primary-dark);
+            text-align: center;
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 600;
+            border-bottom: 1px solid #cce8d4;
+        }
+
         header {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
             text-align: center;
-            padding: 2rem 1rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 25px 15px;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
+
         header h1 {
-            font-size: 1.9rem;
-            margin-bottom: 0.3rem;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 5px;
         }
+
         header p {
-            font-size: 1.05rem;
+            font-size: 14px;
             opacity: 0.95;
+            margin-bottom: 4px;
         }
+
         .container {
-            max-width: 1000px;
-            margin: 1.5rem auto;
-            padding: 0 1rem;
-            display: grid;
-            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 15px;
         }
-        .card {
-            background: var(--card);
-            border-radius: 12px;
-            padding: 1.5rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
-        .card h2 {
-            color: var(--primary-dark);
-            margin-bottom: 1rem;
-            font-size: 1.35rem;
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 0.5rem;
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        .btn {
-            display: inline-block;
-            padding: 0.75rem 1.25rem;
-            border-radius: 8px;
-            text-decoration: none;
+
+        /* Search & Filter */
+        .search-box {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }.tab-btn {
+            background: #e5e7eb;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
             font-weight: 600;
-            text-align: center;
-            transition: opacity 0.2s;
             cursor: pointer;
-            border: none;
-            font-size: 1rem;
-        }
-        .btn:hover {
-            opacity: 0.9;
-        }
-        .btn-whatsapp {
-            background-color: var(--whatsapp);
-            color: white;
-            width: 100%;
-            font-size: 1.1rem;
-        }
-        .btn-sheet {
-            background-color: var(--primary);
-            color: white;
-            margin-bottom: 0.5rem;
-        }
-        .btn-add {
-            background-color: var(--primary);
-            color: white;
             white-space: nowrap;
+            color: var(--text);
         }
-        .sheet-actions {
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+        }
+
+        .product-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 12px;
+            background: #fff;
             display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.15s, box-shadow 0.15s;
         }
-        .sheet-wrapper {
-            width: 100%;
-            height: 500px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            overflow: hidden;
-            background: #f1f5f9;
+
+        .product-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
-        .sheet-wrapper iframe {
-            width: 100%;
-            height: 100%;
+
+        .prod-code {
+            font-size: 11px;
+            background: #f3f4f6;
+            color: var(--text-muted);
+            padding: 2px 6px;
+            border-radius: 4px;
+            align-self: flex-start;
+            margin-bottom: 4px;
+        }
+
+        .prod-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        .prod-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 4px 0 8px 0;
+        }
+
+        .prod-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .add-btn {
+            background: var(--primary);
+            color: white;
             border: none;
-        }
-        .fallback-box {
-            background-color: #fef2f2;
-            border: 1px solid #fecaca;
-            color: #991b1b;
-            padding: 1rem;
+            padding: 8px;
             border-radius: 8px;
-            margin-top: 1rem;
-            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
         }
-        .fallback-box p {
-            margin-bottom: 0.75rem;
-            font-weight: 500;
+
+        .add-btn:active {
+            transform: scale(0.97);
         }
-        /* অর্ডার ফর্ম স্টাইল */
-        .order-inputs {
+
+        .qty-controls {
             display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-        }
-        .order-inputs input {
-            flex: 1;
-            min-width: 160px;
-            padding: 0.75rem;
-            border: 1px solid #cbd5e1;
+            align-items: center;
+            justify-content: space-between;
+            background: #e6f4ea;
             border-radius: 8px;
-            font-size: 1rem;
+            padding: 4px;
         }
-        .order-inputs input:focus {
-            outline: 2px solid var(--primary);
-            border-color: transparent;
+
+        .qty-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
         }
-        .order-list {
-            list-style: none;
-            margin-bottom: 1rem;
+
+        .qty-val {
+            font-weight: 700;
+            font-size: 15px;
         }
-        .order-list li {
+
+        /* Cart & Order Form */
+        .cart-list {
+            margin-bottom: 15px;
+        }
+
+        .cart-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #f1f5f9;
-            padding: 0.65rem 1rem;
-            border-radius: 8px;
-            margin-bottom: 0.5rem;
-            border-left: 4px solid var(--primary);
+            padding: 10px 0;
+            border-bottom: 1px dashed #e5e7eb;
         }
-        .remove-btn {
-            background: #ef4444;
-            color: white;
-            border: none;
-            padding: 0.3rem 0.65rem;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.85rem;
+
+        .cart-item-info h4 {
+            font-size: 15px;
         }
-        .customer-info {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 0.75rem;
-            margin-bottom: 1rem;
+
+        .cart-item-info span {
+            font-size: 13px;
+            color: var(--text-muted);
         }
-        .customer-info input {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 1rem;
-        }
-        /* বিকাশ বাংলা QR কার্ড ডিজাইন */
-        .qr-section {
+
+        .total-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 12px 15px;
+            border-radius: 10px;
             display: flex;
-            flex-direction: column;
+            justify-content: space-between;
             align-items: center;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Payment Card */
+        .bkash-card {
+            background: var(--bkash);
+            color: white;
+            border-radius: 16px;
+            padding: 20px;
             text-align: center;
         }
-        .bkash-card {
-            background-color: var(--bkash);
-            color: white;
-            padding: 1.5rem;
-            border-radius: 16px;
-            max-width: 320px;
-            width: 100%;
-            box-shadow: 0 8px 20px rgba(226, 19, 110, 0.25);
-        }
+
         .bkash-header {
             background: white;
             color: var(--bkash);
-            padding: 0.5rem;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-            font-weight: bold;
-            font-size: 1.15rem;
-        }
-        .bkash-header span {
-            display: block;
-            font-size: 0.8rem;
-            color: #334155;
-            letter-spacing: 1px;
-        }
-        #qrcode {
-            background: white;
-            padding: 14px;
-            border-radius: 12px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0 auto;
-            width: fit-content;
-        }
-        .qr-number {
-            background: white;
-            color: #0f172a;
-            font-size: 1.35rem;
+            padding: 8px 15px;
+            border-radius: 10px;
             font-weight: 700;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            margin-top: 1rem;
-            letter-spacing: 1px;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: inline-block;
         }
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1rem;
+
+        .qr-wrapper {
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 15px;
         }
-        .contact-item {
-            background: #f1f5f9;
-            padding: 1rem;
-            border-radius: 8px;
+
+        .qr-wrapper img {
+            width: 180px;
+            height: 180px;
+            display: block;
         }
-        footer {
+
+        .number-box {
+            background: white;
+            color: #111827;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .copy-btn {
+            background: var(--bkash);
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* Sheet Link & Support */
+        .helper-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .outline-btn {
+            flex: 1;
             text-align: center;
-            padding: 1.5rem;
-            color: #64748b;
-            font-size: 0.9rem;
-            margin-top: 1rem;
+            padding: 10px;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Sticky Bottom Bar */
+        .sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -3px 15px rgba(0,0,0,0.1);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .sticky-bar-btn {
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+.loading-text {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            grid-column: 1 / -1;
         }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>এ মালেক স্টোর এন্ড টেলিকম</h1>
-    <p>নওগাঁ সদর, নওগাঁ</p>
-    <p style="font-size: 0.95rem; margin-top: 0.25rem;">নিত্যপ্রয়োজনীয় মুদি মালামাল ও সকল সিমের আকর্ষণীয় অফার</p>
-</header>
+    <div class="top-quote">• বিসমিল্লাহি তায়ালা "মানুষকে ঠকানো, আল্লাহ ও ক্ষমা করে না"</div>
 
-<div class="container">
+    <header>
+        <h1>এ মালেক স্টোর এন্ড টেলিকম</h1>
+        <p>নওগাঁ সদর, নওগাঁ</p>
+        <p>নিত্যপ্রয়োজনীয় মুদি মালামাল ও সকল সিমের আকর্ষণীয় অফার</p>
+    </header>
 
-    <!-- পণ্য ও অফার তালিকা (Google Sheet) -->
-    <section class="card">
-        <h2>১. পণ্য ও অফারের তালিকা</h2>
-        
-        <div class="sheet-actions">
-            <a href="https://docs.google.com/spreadsheets/d/1CnTpTKj2xb_Y5Vds5OWC30KeZLD1TsIHipq7cDATDzQ/edit?usp=drivesdk" target="_blank" class="btn btn-sheet">
-                📄 গুগল শিট বড় করে দেখুন
-            </a>
-        </div>
+    <div class="container">
 
-        <div class="sheet-wrapper">
-            <iframe src="https://docs.google.com/spreadsheets/d/1CnTpTKj2xb_Y5Vds5OWC30KeZLD1TsIHipq7cDATDzQ/preview" title="এ মালেক স্টোর পণ্যের তালিকা"></iframe>
-        </div>
-
-        <!-- শিট না খুললে যোগাযোগের বাটন -->
-        <div class="fallback-box">
-            <p>যাদের মোবাইলে গুগল শিটটি খুলছে না বা দেখতে সমস্যা হচ্ছে, তারা সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন:</p>
-            <a href="https://wa.meালামু%20আলাইকুম%20কালাম%20ভাই,%20আমি%20এ%20মালেক%20স্টোর%20এন্ড%20টেলিকম%20থেকে%20পণ্য%20ও%20অফার%20সম্পর্কে%20জানতে%20চাই।" target="_blank" class="btn btn-whatsapp" style="width: auto;">
-                💬 হোয়াটসঅ্যাপে যোগাযোগ করুন (০১৭০৫-২০৮৮৪৩)
-            </a>
-        </div>
-    </section>
-
-    <!-- হোয়াটসঅ্যাপ অর্ডার তালিকা তৈরির ফর্ম -->
-    <section class="card">
-        <h2>২. অনলাইনে অর্ডার তালিকা তৈরি করুন</h2>
-        <p style="margin-bottom: 1rem; color: #475569;">উপরের তালিকা থেকে পণ্যের <strong>কোড বা নাম</strong> এবং <strong>পরিমাণ</strong> লিখে তালিকায় যোগ করুন:</p>
-
-        <div class="order-inputs">
-  <input type="text" id="itemName" placeholder="পণ্যের নাম (যেমন: চিনি / তেল)">
-  <div style="display:flex; gap:6px;">
-    <input type="number" id="unitPrice" oninput="showLivePrice()" placeholder="১ এককের দাম" style="width:55%;">
-    <select id="itemUnit" onchange="showLivePrice()" style="padding:10px; border:1px solid #cbd5e1; border-radius:6px; width:45%;">
-      <option value="কেজি">কেজি</option>
-      <option value="লিটার">লিটার</option>
-      <option value="পিস">পিস</option>
-      <option value="মণ (৪০ কেজি)">মণ (৪০ কেজি)</option>
-      <option value="বোতল">বোতল</option>
-      <option value="প্যাকেট">প্যাকেট</option>
-    </select>
-  </div>
-  <input type="number" id="itemQty" oninput="showLivePrice()" placeholder="পরিমাণ (যেমন: ২, ৫)">
-  <div id="live-price" style="color:#15803d; font-weight:bold; font-size:14px; margin:4px 0;"></div>
-
-
-            <button type="button" class="btn btn-add" onclick="addItem()">+ তালিকায় যোগ করুন</button>
-       <!-- নির্বাচিত পণ্যের তালিকা ও মোট মূল্য বক্স -->
-<div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin:12px 0;">
-  <h4 style="margin-bottom:8px; color:#115e59;">🛒 নির্বাচিত পণ্যসমূহ:</h4>
-  <ul id="order-list" class="order-list">
-    <li style="color:#64748b;">এখনো কোনো পণ্য যোগ করা হয়নি।</li>
-  </ul>
-  <div style="border-top:2px dashed #cbd5e1; padding-top:8px; display:flex; justify-content:space-between; font-weight:bold; font-size:1.1rem;">
-    <span>সর্বমোট মূল্য:</span>
-    <span style="color:#dc2626;"><span id="grand-total">০</span> টাকা</span>
-  </div>
-</div>
-
-        <div class="customer-info">
-            <input type="text" id="customerName" placeholder="আপনার নাম (ঐচ্ছিক)">
-            <input type="text" id="customerAddress" placeholder="আপনার ঠিকানা বা মোবাইল নম্বর">
-        </div>
-
-        <button type="button" class="btn btn-whatsapp" onclick="sendWhatsAppOrder()">
-            ✅ অর্ডার তালিকা হোয়াটসঅ্যাপে পাঠান (০১৭০৫-২০৮৮৪৩)
-        </button>
-    </section>
-
-    <!-- বিকাশ বাংলা QR পেমেন্ট -->
-    <section class="card qr-section">
-        <h2>৩. অনলাইন পেমেন্ট (বাংলা QR)</h2>
-        <p style="margin-bottom: 1rem; color: #475569;">পেমেন্ট করতে নিচের বিকাশ বাংলা QR কোডটি স্ক্যান করুন অথবা নম্বর ব্যবহার করুন:</p>
-        
-        <div class="bkash-card">
-            <div class="bkash-header">
-                বিকাশ (bKash)
-                <span>বাংলা QR (BANGLA QR)</span>
-            </div>
-   <div id="qrcode">
-  <img id="bkash-qr-img" alt="bKash Bangla QR" style="width: 190px; height: 190px; display: block; margin: 0 auto;">
-</div>
-<script>
-  const domain = ["api", "qrserver", "com"].join(".");
-  const path = "/v1/create-qr-code/?size=200x200&data=";
-  const qrData = "000201010211264100150002010110013191319430213001013191360155204541153030505802BD5917Ma and baba store6014Balovora bagar63042C07";
-  document.getElementById("bkash-qr-img").src = "https://" + domain + path + encodeURIComponent(qrData);
-</script>
-
-
-            <div class="qr-number">০১৩১৯ ১৩১ ৯৪৩</div>
-        </div>
-    </section>
-
-<button type="button" onclick="sendWA()" style="background:#25D366;color:#fff;border:none;border-radius:8px;padding:12px;font-size:16px;font-weight:bold;width:100%;margin-top:12px;">হোয়াটসঅ্যাপে অর্ডার পাঠান</button>
-<script>
-let cart = [];
-let allProducts = [];
-
-window.addEventListener('load', () => {
-  setTimeout(initSearchSystem, 1500);
-});
-
-function initSearchSystem() {
-  const nameInput = document.getElementById('itemName');
-  const qtyInput = document.getElementById('itemQty');
-  const priceBox = document.querySelector('input[placeholder*="দাম"]');
-  if (!nameInput) return;
-
-  // ১. টেবিল থেকে শিটের ডাটা সংগ্রহ (কোড, নাম, বিবরণ/একক, কম্পানি, দর)
-  document.querySelectorAll('table tr').forEach((tr, i) => {
-    const tds = tr.querySelectorAll('td');
-    if (i > 0 && tds.length >= 4) {
-      const code = tds[0]?.innerText.trim() || '';
-      const name = tds[1]?.innerText.trim() || '';
-      const unit = tds[2]?.innerText.trim() || 'পিস'; // শিটের 'বিবরণ' কলাম
-      const company = tds[3]?.innerText.trim() || '';
-      const price = parseFloat((tds[tds.length - 1]?.innerText || '0').replace(/[^0-9.]/g, ''));
-
-      if (name && !isNaN(price) && price > 0 && code !== 'কোড') {
-        const display = company ? `${code}. ${name} (${company})` : `${code}. ${name}`;
-        allProducts.push({ code, name, unit, price, display });
-      }
-    }
-  });
-
-  // ২. মোবাইলে ক্লিক করলে সব নাম ও সার্চ দেখানোর কাস্টম ড্রপডাউন তৈরি
-  const wrapper = document.createElement('div');
-  wrapper.style.position = 'relative';
-  nameInput.parentNode.insertBefore(wrapper, nameInput);
-  wrapper.appendChild(nameInput);
-
-  const dropdown = document.createElement('div');
-  dropdown.style.cssText = 'display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border:1px solid #006644; max-height:220px; overflow-y:auto; z-index:9999; border-radius:6px; box-shadow:0 4px 10px rgba(0,0,0,0.15);';
-  wrapper.appendChild(dropdown);
-
-  function renderList(filterText = '') {
-    const q = filterText.toLowerCase();
-    const filtered = allProducts.filter(p => p.display.toLowerCase().includes(q));
-    
-    dropdown.innerHTML = filtered.length ? filtered.map(p => `
-      <div class="p-opt" data-disp="${p.display}" style="padding:10px 12px; border-bottom:1px solid #eee; cursor:pointer; font-size:14px;">
-        <b>${p.display}</b><br>
-        <span style="color:#006644; font-size:12px;">দর: ${p.price} টাকা / ${p.unit}</span>
-      </div>
-    `).join('') : '<div style="padding:10px; color:#888;">কোনো পণ্য পাওয়া যায়নি</div>';
-    
-    dropdown.style.display = 'block';
-
-    // তালিকা থেকে কোনো পণ্যে ক্লিক করলে
-    dropdown.querySelectorAll('.p-opt').forEach(el => {
-      el.onclick = () => {
-        const selected = allProducts.find(x => x.display === el.dataset.disp);
-        if (selected) {
-          nameInput.value = selected.display;
-          if (priceBox) priceBox.value = selected.price;
-          
-          // এককের ঘরে শিটের বিবরণ (কেজি/বোতল/গ্রাম) বসানো
-          const unitSelect = document.querySelector('select');
-          if (unitSelect) {
-            if (![...unitSelect.options].some(o => o.value === selected.unit)) {
-              unitSelect.add(new Option(selected.unit, selected.unit));
-            }
-            unitSelect.value = selected.unit;
-          }
-          
-          // পরিমাণের ঘরে ডিফল্ট ১ বসানো এবং দাম আপডেট করা
-          if (qtyInput) qtyInput.value = 1;
-          updateLivePrice();
-        }
-        dropdown.style.display = 'none';
-      };
-    });
-  }
-
-  // পণ্যের ঘরে ক্লিক করলে বা লিখলে তালিকা খুলবে
-  nameInput.addEventListener('focus', () => renderList(nameInput.value));
-  nameInput.addEventListener('click', () => renderList(nameInput.value));
-  nameInput.addEventListener('input', () => renderList(nameInput.value));
-
-  // বাইরে ক্লিক করলে ড্রপডাউন বন্ধ হবে
-  document.addEventListener('click', (e) => {
-    if (!wrapper.contains(e.target)) dropdown.style.display = 'none';
-  });
-
-  // ৩. একক/পরিমাণের ঘরে সংখ্যা দিলে সেই অনুযায়ী দাম দেখানো
-  if (qtyInput && priceBox) {
-    qtyInput.addEventListener('input', updateLivePrice);
-  }
-
-  function updateLivePrice() {
-    const selected = allProducts.find(x => x.display === nameInput.value);
-    const qty = parseFloat(qtyInput.value) || 0;
-    if (selected && priceBox) {
-      priceBox.value = qty > 0 ? (selected.price * qty) : selected.price;
-    }
-  }
-}
-
-// তালিকায় যোগ করা
-function addItem() {
-  const n = document.getElementById('itemName').value.trim();
-  const q = parseFloat(document.getElementById('itemQty').value);
-  const totalItemPrice = parseFloat(document.querySelector('input[placeholder*="দাম"]')?.value) || 0;
-  const u = document.querySelector('select')?.value || '';
-
-  if (!n || !q || q <= 0) return alert("পণ্যের নাম ও সঠিক পরিমাণ লিখুন!");
-  
-  cart.push({ n, q, u, total: totalItemPrice });
-  showCart();
-
-  document.getElementById('itemName').value = "";
-  document.getElementById('itemQty').value = "";
-  if (document.querySelector('input[placeholder*="দাম"]')) {
-    document.querySelector('input[placeholder*="দাম"]').value = "";
-  }
-}
-
-// নির্বাচিত তালিকা ও সর্বমোট মূল্য দেখানো
-function showCart() {
-  let sum = 0;
-  const ul = document.querySelector('ul');
-  if (ul) {
-    ul.innerHTML = cart.length ? cart.map((x, i) => {
-      sum += x.total;
-      return `<li style="margin-bottom:5px;">${i+1}. ${x.n} - ${x.q} ${x.u} = <b>${x.total} টাকা</b> <b onclick="cart.splice(${i},1);showCart()" style="color:red;cursor:pointer;">❌</b></li>`;
-    }).join('') : '<li>এখনো কোনো পণ্য যোগ করা হয়নি।</li>';
-  }
-  document.querySelectorAll('span, b').forEach(el => {
-    if (el.innerText.includes('টাকা')) el.innerText = sum + ' টাকা';
-  });
-}
-
-// হোয়াটসঅ্যাপে অর্ডার পাঠানো
-function sendWhatsAppOrder() {
-  if (!cart.length) return alert("আগে পণ্য যোগ করুন!");
-  const cname = document.getElementById('customerName').value.trim();
-  const caddr = document.getElementById('customerAddress').value.trim();
-  let sum = 0;
-
-  let t = "অর্ডার তালিকা:\n" + cart.map((x, i) => {
-    sum += x.total;
-    return `${i+1}. ${x.n} - ${x.q} ${x.u} = ${x.total} টাকা`;
-  }).join('\n');
-
-  if (sum > 0) t += `\n\nসর্বমোট মূল্য: ${sum} টাকা`;
-  if (cname) t += "\n\nনাম: " + cname;
-  if (caddr) t += "\nঠিকানা/মোবাইল: " + caddr;
-
-  window.open("https://wa.me" + encodeURIComponent(t), "_blank");
-}
-</script>
-
-
-</div>
-</body>
-</html>
+        <div class="section-card">
+            <div class="section-title">১. পণ্য বাছাই করুন</div>
+            <input type="text" id="searchInput" class="search-box" placeholder="পণ্যের নাম বা কোড লিখে খুঁজুন (যেমন: চিনি, তৈল)..." onkeyup="filterProducts()">
+            
