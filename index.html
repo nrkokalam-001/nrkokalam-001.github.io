@@ -351,11 +351,9 @@
 
             <div class="qr-number">০১৩১৯ ১৩১ ৯৪৩</div>
         </div>
-    </section><script>
+    </section>
+<script>
 const SHEET_ID = '1CnTpTKj2xb_Y5Vds5OWC30KeZLD1TsIHipq7cDATDzQ';
-// গুগল শিট থেকে সরাসরি CSV ফরম্যাটে ডেটা আনার লিংক
-const CSV_URL = `https://google.com{SHEET_ID}/export?format=csv`;
-
 let products = [];
 let cart = [];
 
@@ -364,51 +362,25 @@ function toEngNum(str) {
   return str.toString().replace(/[০-৯]/g, d => bn.indexOf(d));
 }
 
-// CSV লাইন সঠিকভাবে ভাগ করার ফাংশন (কমা থাকলেও সমস্যা হবে না)
-function parseCSVLine(line) {
-  const result = [];
-  let current = '';
-  let inQuotes = false;
-  for (let i = 0; i < line.length; i++) {
-    let char = line[i];
-    if (char === '"') {
-      inQuotes = !inQuotes;
-    } else if (char === ',' && !inQuotes) {
-      result.push(current.trim());
-      current = '';
-    } else {
-      current += char;
-    }
-  }
-  result.push(current.trim());
-  return result;
-}
+window.handleSheetData = function(json) {
+  try {
+    const rows = json.table.rows;
+    const datalist = document.getElementById('sheetProducts');
+    products = [];
+    if (datalist) datalist.innerHTML = '';
 
-function loadSheetData() {
-  fetch(CSV_URL)
-    .then(res => {
-      if (!res.ok) throw new Error("শিট পারমিশন দেওয়া নেই");
-      return res.text();
-    })
-    .then(csvText => {
-      const lines = csvText.split(/\r?\n/);
-      const datalist = document.getElementById('sheetProducts');
-      products = [];
-      if (datalist) datalist.innerHTML = '';
-
-      lines.forEach((line, index) => {
-        if (index === 0 || !line.trim()) return; // প্রথম হেডার লাইন বাদ দেওয়া
-        const cols = parseCSVLine(line);
+    rows.forEach(r => {
+      // কলাম A(0)=কোড, C(2)=নাম, E(4)=বিবরণ, F(5)=কোম্পানি, G(6)=দর
+      if (r.c && r.c[2] && r.c[6] && r.c[6].v !== null) {
+        let rawCode = r.c[0] && r.c[0].v !== null ? r.c[0].v.toString() : '';
+        let code = toEngNum(rawCode).trim();
+        let name = r.c[2].v.toString().trim();
+        let unit = r.c[4] && r.c[4].v !== null ? r.c[4].v.toString().trim() : 'পিস';
+        let company = r.c[5] && r.c[5].v !== null ? r.c[5].v.toString().trim() : '';
         
-        // কলাম A (0)=কোড, B (1)=নাম, C (2)=বিবরণ, D (3)=কোম্পানি, E (4)=দর
-        let code = cols[0] ? toEngNum(cols[0]).trim() : '';
-        let name = cols[1] ? cols[1].trim() : '';
-        let unit = cols[2] ? cols[2].trim() : 'পিস';
-        let company = cols[3] ? cols[3].trim() : '';
-        let rawPrice = cols[4] ? toEngNum(cols[4]).replace(/[^\d.]/g, '') : '';
+        let rawPrice = toEngNum(r.c[6].v.toString()).replace(/[^\d.]/g, '');
         let price = parseFloat(rawPrice);
 
-        // শুধুমাত্র যেসব পণ্যের নাম এবং বৈধ দাম (সংখ্যা) আছে সেগুলোই লোড হবে
         if (name && !isNaN(price) && price > 0) {
           let fullLabel = code ? `${code} - ${name}` : name;
           if (company) fullLabel += ` (${company})`;
@@ -421,16 +393,20 @@ function loadSheetData() {
             datalist.appendChild(option);
           }
         }
-      });
-      console.log("মোট পণ্য লোড হয়েছে:", products.length);
-    })
-    .catch(err => {
-      console.error("শিট লোড হতে সমস্যা হয়েছে:", err);
+      }
     });
-}
+  } catch (e) {
+    console.error("ডেটা প্রসেস করতে সমস্যা:", e);
+  }
+};
 
-// পেজ লোড হওয়ার সাথে সাথে ডেটা আনবে
-document.addEventListener("DOMContentLoaded", loadSheetData);
+document.addEventListener("DOMContentLoaded", function() {
+  const parts = ["https://docs", "google", "com/spreadsheets/d/"];
+  const url = parts[0] + "." + parts[1] + "." + parts[2] + SHEET_ID + "/gviz/tq?tqx=responseHandler:handleSheetData";
+  const script = document.createElement('script');
+  script.src = url;
+  document.body.appendChild(script);
+});
 
 function findProduct(inputStr) {
   let clean = toEngNum(inputStr).trim().toLowerCase();
@@ -471,12 +447,17 @@ function addItem() {
 
   let found = findProduct(rawName);
   if (!found) {
-    alert("সতর্কতা: এই কোড বা নামের পণ্যের দাম গুগল শিটে পাওয়া যায়নি! দয়া করে সঠিক কোড দিন।");
+    if (products.length === 0) {
+      alert("গুগল শিট থেকে পণ্যের দাম লোড হতে পারেনি! শিটটি 'Publish to web' করা আছে কি না তা চেক করুন।");
+    } else {
+      alert("সতর্কতা: এই কোড বা নামের পণ্য শিটে পাওয়া যায়নি! সঠিক কোড বা নাম দিন।");
+    }
+    return;
   }
 
-  let displayName = found ? found.label : rawName;
-  let unit = found ? found.unit : '';
-  let unitPrice = found ? found.price : 0;
+  let displayName = found.label;
+  let unit = found.unit;
+  let unitPrice = found.price;
   let itemTotal = Math.round(unitPrice * qty);
 
   cart.push({ n: displayName, q: `${qty} ${unit}`, total: itemTotal });
@@ -493,8 +474,8 @@ function delItem(i) {
   showCart(); 
 }
 
-const MIN_ORDER_AMOUNT = 500; // সর্বনিম্ন অর্ডার ৫০০ টাকা
-const DELIVERY_FEE = 15;      // ডেলিভারি চার্জ ১৫ টাকা
+const MIN_ORDER_AMOUNT = 500;
+const DELIVERY_FEE = 15;
 
 function showCart() {
   let l = document.getElementById('order-list');
@@ -541,6 +522,7 @@ function sendWhatsAppOrder() {
   window.open(link + encodeURIComponent(t), "_blank");
 }
 </script>
+
 
 </div>
 </body>
