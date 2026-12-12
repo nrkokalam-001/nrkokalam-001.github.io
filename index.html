@@ -323,9 +323,10 @@
             <input type="text" id="customerAddress" placeholder="আপনার ঠিকানা বা মোবাইল নম্বর">
         </div>
 
-        <button type="button" class="btn btn-whatsapp" onclick="sendWhatsAppOrder()">
-            ✅ অর্ডার তালিকা হোয়াটসঅ্যাপে পাঠান (০১৭০৫-২০৮৮৪৩)
-        </button>
+       <button type="button" id="confirmBtn" class="btn btn-whatsapp" onclick="confirmOrderDirect()">
+    ✅ অর্ডার কনফার্ম করুন
+</button>
+
     </section>
 
     <!-- বিকাশ বাংলা QR পেমেন্ট -->
@@ -352,8 +353,12 @@
             <div class="qr-number">০১৩১৯ ১৩১ ৯৪৩</div>
         </div>
     </section>
+
 <script>
 const SHEET_ID = '1CnTpTKj2xb_Y5Vds5OWC30KeZLD1TsIHipq7cDATDzQ';
+const BOT_TOKEN = '9158662353:AAHdF4eKy70ja5Z4UZmRFCiCD07VZUh-dEk';
+const CHAT_ID = '9232067682';
+
 let products = [];
 let cart = [];
 
@@ -370,7 +375,6 @@ window.handleSheetData = function(json) {
     if (datalist) datalist.innerHTML = '';
 
     rows.forEach(r => {
-      // কলাম A(0)=কোড, C(2)=নাম, E(4)=বিবরণ, F(5)=কোম্পানি, G(6)=দর
       if (r.c && r.c[2] && r.c[6] && r.c[6].v !== null) {
         let rawCode = r.c[0] && r.c[0].v !== null ? r.c[0].v.toString() : '';
         let code = toEngNum(rawCode).trim();
@@ -448,7 +452,7 @@ function addItem() {
   let found = findProduct(rawName);
   if (!found) {
     if (products.length === 0) {
-      alert("গুগল শিট থেকে পণ্যের দাম লোড হতে পারেনি! শিটটি 'Publish to web' করা আছে কি না তা চেক করুন।");
+      alert("গুগল শিট থেকে পণ্যের দাম লোড হতে পারেনি! একটু অপেক্ষা করে আবার চেষ্টা করুন।");
     } else {
       alert("সতর্কতা: এই কোড বা নামের পণ্য শিটে পাওয়া যায়নি! সঠিক কোড বা নাম দিন।");
     }
@@ -498,7 +502,7 @@ function showCart() {
   document.getElementById('grand-total').innerText = grandTotal;
 }
 
-function sendWhatsAppOrder() {
+function confirmOrderDirect() {
   if (!cart.length) return alert("আগে পণ্য যোগ করুন!");
 
   let subTotal = parseFloat(document.getElementById('sub-total').innerText);
@@ -508,18 +512,49 @@ function sendWhatsAppOrder() {
 
   let cname = document.getElementById('customerName').value.trim();
   let caddr = document.getElementById('customerAddress').value.trim();
+
+  if (!cname || !caddr) {
+    return alert("অর্ডার কনফার্ম করতে দয়া করে আপনার নাম এবং ঠিকানা/মোবাইল নম্বর লিখুন!");
+  }
+
   let delivery = document.getElementById('delivery-charge').innerText;
   let total = document.getElementById('grand-total').innerText;
 
-  let t = "অর্ডার তালিকা (এ মালেক স্টোর এন্ড টেলিকম):\n" + cart.map((x, i) => `${i+1}. ${x.n} (${x.q}) = ${x.total}৳`).join('\n');
-  t += `\n\nপণ্যের দাম: ${subTotal} টাকা`;
-  t += `\nডেলিভারি চার্জ: ${delivery} টাকা`;
-  t += `\nসর্বমোট বিল: ${total} টাকা`;
-  if (cname) t += "\nনাম: " + cname;
-  if (caddr) t += "\nঠিকানা/মোবাইল: " + caddr;
+  let msg = "🛒 নতুন অর্ডার (এ মালেক স্টোর এন্ড টেলিকম)\n\n";
+  msg += cart.map((x, i) => `${i+1}. ${x.n} (${x.q}) = ${x.total}৳`).join('\n');
+  msg += `\n\nপণ্যের দাম: ${subTotal} টাকা`;
+  msg += `\nডেলিভারি চার্জ: ${delivery} টাকা`;
+  msg += `\nসর্বমোট বিল: ${total} টাকা`;
+  msg += `\n\n👤 কাস্টমারের নাম: ${cname}`;
+  msg += `\n📍 ঠিকানা/মোবাইল: ${caddr}`;
 
-  let link = "https://" + "wa.me/" + "8801705208843" + "?text=";
-  window.open(link + encodeURIComponent(t), "_blank");
+  let btn = document.getElementById('confirmBtn');
+  btn.innerText = "অর্ডার কনফার্ম হচ্ছে, অপেক্ষা করুন...";
+  btn.disabled = true;
+
+  const tgParts = ["https://api", "telegram", "org/bot"];
+  const tgUrl = `${tgParts[0]}.${tgParts[1]}.${tgParts[2]}${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(msg)}`;
+
+  fetch(tgUrl)
+    .then(res => res.json())
+    .then(data => {
+      if (data.ok) {
+        alert(`ধন্যবাদ ${cname}! আপনার অর্ডারটি সফলভাবে কনফার্ম হয়েছে।\n\nসর্বমোট বিল: ${total} টাকা।\nশীঘ্রই আপনার সাথে যোগাযোগ করা হবে।`);
+        cart = [];
+        showCart();
+        document.getElementById('customerName').value = "";
+        document.getElementById('customerAddress').value = "";
+      } else {
+        alert("অর্ডার পাঠাতে সমস্যা হয়েছে! দয়া করে আবার চেষ্টা করুন।");
+      }
+    })
+    .catch(() => {
+      alert("নেটওয়ার্ক সমস্যার কারণে অর্ডার পাঠানো যায়নি। আবার চেষ্টা করুন।");
+    })
+    .finally(() => {
+      btn.innerText = "✅ অর্ডার কনফার্ম করুন";
+      btn.disabled = false;
+    });
 }
 </script>
 
