@@ -287,8 +287,11 @@
         <p style="margin-bottom: 1rem; color: #475569;">উপরের তালিকা থেকে পণ্যের <strong>কোড বা নাম</strong> এবং <strong>পরিমাণ</strong> লিখে তালিকায় যোগ করুন:</p>
 
         <div class="order-inputs">
-            <input type="text" id="itemName" placeholder="পণ্যের কোড বা নাম (যেমন: ১ - তৈল বা চিনি)">
-            <input type="text" id="itemQty" placeholder="পরিমাণ (যেমন: ২ লিটার / ১ কেজি)">
+            <input type="text" id="itemName" list="sheetProducts" placeholder="পণ্যের কোড বা নাম (যেমন: ১ - তৈল বা চিনি)" onchange="showUnitInfo()" oninput="showUnitInfo()">
+<datalist id="sheetProducts"></datalist>
+<div id="unitPriceDisplay" style="font-size: 0.9rem; color: #0f766e; font-weight: bold; margin: 4px 0;"></div>
+<input type="text"
+ id="itemQty" placeholder="পরিমাণ (যেমন: ২ লিটার / ১ কেজি)">
             <button type="button" class="btn btn-add" onclick="addItem()">+ তালিকায় যোগ করুন</button>
        <!-- নির্বাচিত পণ্যের তালিকা ও মোট মূল্য বক্স -->
 <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin:12px 0;">
@@ -296,14 +299,27 @@
   <ul id="order-list" class="order-list">
     <li style="color:#64748b;">এখনো কোনো পণ্য যোগ করা হয়নি।</li>
   </ul>
-  <div style="border-top:2px dashed #cbd5e1; padding-top:8px; display:flex; justify-content:space-between; font-weight:bold; font-size:1.1rem;">
-    <span>সর্বমোট মূল্য:</span>
-    <span style="color:#dc2626;"><span id="grand-total">০</span> টাকা</span>
-  </div>
+      <div style="border-top:1px dashed #cbd5e1; padding-top:8px; font-size:0.95rem; color:#475569;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+        <span>পণ্যের মোট দাম:</span>
+        <span><span id="sub-total">0</span> টাকা</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+        <span>ডেলিভারি চার্জ (নওগাঁ সদর):</span>
+        <span><span id="delivery-charge">0</span> টাকা</span>
+      </div>
+    </div>
+    <div style="border-top:2px dashed #cbd5e1; padding-top:8px; display:flex; justify-content:space-between; font-weight:bold; font-size:1.15rem;">
+      <span>সর্বমোট বিল:</span>
+      <span style="color:#dc2626;"><span id="grand-total">0</span> টাকা</span>
+    </div>
+    <p id="min-order-note" style="font-size:0.85rem; color:#d97706; margin-top:6px; font-weight:1000;">* সর্বনিম্ন অর্ডার ৫০০ টাকা।</p>
+
+  
 </div>
 
         <div class="customer-info">
-            <input type="text" id="customerName" placeholder="আপনার নাম (ঐচ্ছিক)">
+            <input type="text" id="customerName" placeholder="আপনার নাম">
             <input type="text" id="customerAddress" placeholder="আপনার ঠিকানা বা মোবাইল নম্বর">
         </div>
 
@@ -338,7 +354,8 @@
     </section>
 <script>
 const SHEET_ID = '1CnTpTKj2xb_Y5Vds5OWC30KeZLD1TsIHipq7cDATDzQ';
-const SHEET_URL = 'https://' + 'https://google.com' + SHEET_ID + '/gviz/tq?tqx=out:json';
+const SHEET_URL = 'https://' + ['docs', 'google', 'com'].join('.') + '/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json';
+
 
 let products = [];
 let cart = [];
@@ -437,36 +454,54 @@ function delItem(i) {
   showCart(); 
 }
 
+const MIN_ORDER_AMOUNT = 500; // সর্বনিম্ন অর্ডার ৫০০ টাকা
+const DELIVERY_FEE = 15;      // ডেলিভারি চার্জ ১৫ টাকা
+
 function showCart() {
   let l = document.getElementById('order-list');
-  let grandTotal = 0;
+  let subTotal = 0;
 
   if (cart.length) {
     l.innerHTML = cart.map((x, i) => {
-      grandTotal += x.total;
+      subTotal += x.total;
       return `<li><span>${i+1}. ${x.n} (${x.q}) - <b>${x.total}৳</b></span> <button type="button" class="remove-btn" onclick="delItem(${i})">মুছুন</button></li>`;
     }).join('');
   } else {
     l.innerHTML = '<li style="color:#64748b;">এখনো কোনো পণ্য যোগ করা হয়নি।</li>';
   }
 
+  let delivery = cart.length > 0 ? DELIVERY_FEE : 0;
+  let grandTotal = subTotal + delivery;
+
+  document.getElementById('sub-total').innerText = subTotal;
+  document.getElementById('delivery-charge').innerText = delivery;
   document.getElementById('grand-total').innerText = grandTotal;
 }
 
 function sendWhatsAppOrder() {
   if (!cart.length) return alert("আগে পণ্য যোগ করুন!");
+
+  let subTotal = parseFloat(document.getElementById('sub-total').innerText);
+  if (subTotal < MIN_ORDER_AMOUNT) {
+    return alert(`দুঃখিত! সর্বনিম্ন ${MIN_ORDER_AMOUNT} টাকার পণ্য অর্ডার করতে হবে। আপনার বর্তমান অর্ডার ${subTotal} টাকা।`);
+  }
+
   let cname = document.getElementById('customerName').value.trim();
   let caddr = document.getElementById('customerAddress').value.trim();
+  let delivery = document.getElementById('delivery-charge').innerText;
   let total = document.getElementById('grand-total').innerText;
 
   let t = "অর্ডার তালিকা (এ মালেক স্টোর এন্ড টেলিকম):\n" + cart.map((x, i) => `${i+1}. ${x.n} (${x.q}) = ${x.total}৳`).join('\n');
-  t += `\n\nসর্বমোট মূল্য: ${total} টাকা`;
+  t += `\n\nপণ্যের দাম: ${subTotal} টাকা`;
+  t += `\nডেলিভারি চার্জ: ${delivery} টাকা`;
+  t += `\nসর্বমোট বিল: ${total} টাকা`;
   if (cname) t += "\nনাম: " + cname;
   if (caddr) t += "\nঠিকানা/মোবাইল: " + caddr;
 
   let link = "https://" + "wa.me/" + "8801705208843" + "?text=";
   window.open(link + encodeURIComponent(t), "_blank");
 }
+
 </script>
 </div>
 </body>
