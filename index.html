@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>এ মালেক স্টোর এন্ড টেলিকম - নওগাঁ সদর</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         body {
@@ -85,6 +87,10 @@
             font-size: 18px;
             font-weight: 700;
             margin-top: 10px;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            box-sizing: border-box;
         }
         .telecom-card {
             border: 2px solid #0284c7;
@@ -181,22 +187,23 @@
 </head>
 <body>
 <div class="container">
-    <!-- ব্যানার ছবি (আপনার GitHub-এ থাকা ব্যানার ছবির নাম এখানে দিন) -->
+    <!-- ব্যানার ও স্বাগতম বার্তা -->
     <div class="card" style="padding: 10px;">
-        <img src="banner.jpg" alt="এ মালেক স্টোর এন্ড টেলিকম" class="banner-img">
+        <img src="banner.jpg" alt="এ মালেক স্টোর এন্ড টেলিকম" class="banner-img" onerror="this.style.display='none'">
         <div class="welcome-box">
             <h1>প্রতিদিন বাজার ঘরে আপনাকে স্বাগতম</h1>
             <p style="font-size: 19px; font-weight: 600;">নওগাঁ সদর, নওগাঁ</p>
             <p>নিত্যপ্রয়োজনীয় মুদি মালামাল ও সকল সিমের আকর্ষণীয় অফার</p>
         </div>
     </div>
-    <!-- ১. পণ্য ও অফারের তালিকা -->
+
+    <!-- ১. পণ্য ও অফারের তালিকা (Sheet1) -->
     <div class="card">
         <h2 class="section-title">১. পণ্য ও অফারের তালিকা</h2>
-        <a href="https://google.com" target="_blank" class="btn-green" style="margin-bottom: 15px;">
+        <button onclick="openFullSheet()" class="btn-green" style="margin-bottom: 15px;">
             📄 গুগল শিট বড় করে দেখুন
-        </a>
-        <iframe src="https://google.com" width="100%" height="380" style="border: 1px solid #cbd5e1; border-radius: 8px;"></iframe>
+        </button>
+        <iframe id="sheetFrame" width="100%" height="380" style="border: 1px solid #cbd5e1; border-radius: 8px;"></iframe>
     </div>
 
     <!-- হোয়াটসঅ্যাপ যোগাযোগ -->
@@ -204,12 +211,12 @@
         <p style="color: #b91c1c; font-weight: 600; font-size: 16px; margin-top: 0;">
             যাদের মোবাইলে গুগল শিটটি খুলছে না বা দেখতে সমস্যা হচ্ছে, তারা সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন:
         </p>
-        <a href="https://wa.me" target="_blank" class="btn-whatsapp">
+        <button onclick="openDirectWhatsApp()" class="btn-whatsapp">
             💬 হোয়াটসঅ্যাপে যোগাযোগ করুন<br>(০১৭০৫-২০৮৮৪৩)
-        </a>
+        </button>
     </div>
 
-    <!-- টেলিকম, মিনিট, MB ও ড্রাইভ অফার (Sheet2 থেকে লোড হবে) -->
+    <!-- টেলিকম, মিনিট, MB ও ড্রাইভ অফার (Sheet2 থেকে অটো লোড হবে) -->
     <div class="card telecom-card">
         <h2 class="section-title" style="color: #0369a1; text-align: left;">📱 টেলিকম, মিনিট, MB ও ড্রাইভ অফার</h2>
         <p style="font-size: 15px; color: #334155;">অপারেটর বেছে নিয়ে অফারের উপর ক্লিক করুন এবং যে নম্বরে অফার নেবেন তা দিয়ে অর্ডার করুন (ডেলিভারি চার্জ ফ্রি!):</p>
@@ -226,7 +233,6 @@
             <p style="color: #64748b;">অফার লোড হচ্ছে...</p>
         </div>
     </div>
-
     <!-- ২. অনলাইনে অর্ডার তালিকা তৈরি করুন -->
     <div class="card" id="order-section">
         <h2 class="section-title">২. অনলাইনে অর্ডার তালিকা তৈরি করুন</h2>
@@ -257,7 +263,7 @@
 
         <input type="text" id="custName" class="input-field" placeholder="আপনার নাম">
         <input type="text" id="custAddress" class="input-field" placeholder="আপনার ঠিকানা ও মোবাইল">
-        <button onclick="sendOrderWhatsApp()" class="btn-whatsapp" style="width: 100%; border: none; cursor: pointer;">
+        <button onclick="sendOrderWhatsApp()" class="btn-whatsapp">
             ✅ অর্ডার কনফার্ম করুন
         </button>
     </div>
@@ -273,8 +279,7 @@
                 <p style="margin: 2px 0 0 0; font-size: 14px; font-weight: 600;">বাংলা QR (BANGLA QR)</p>
             </div>
             <div class="qr-box">
-                <!-- আপনার GitHub-এ থাকা QR ছবির নাম এখানে দিন -->
-                <img src="bkash-qr.png" alt="bKash QR" style="width: 200px; height: 200px; display: block;">
+                <img src="bkash-qr.png" alt="bKash QR" style="width: 200px; height: 200px; display: block;" onerror="this.alt='০১৩১৯ ১৩১ ৯৪৩'">
             </div>
             <div class="bkash-inner" style="margin-top: 15px; margin-bottom: 0; color: #1e293b;">
                 <b style="font-size: 22px; letter-spacing: 1px;">০১৩১৯ ১৩১ ৯৪৩</b>
@@ -291,15 +296,30 @@
     </div>
 </div>
 <script>
-    // গুগল শিটের দুটি আলাদা লিংক (Sheet1 = পণ্য, Sheet2 = টেলিকম অফার)
-    const productSheetUrl = "https://google.com";
-    const telecomSheetUrl = "https://google.com";
+    // গুগল শিট এবং হোয়াটসঅ্যাপের সম্পূর্ণ ও নিরাপদ কনফিগারেশন
+    const SHEET_ID = "1CnTpTKj2xb_Y5Vds5OWC30KeZLD1TsIHipq7cDATDzQ";
+    const G_BASE = "https://google.com" + SHEET_ID;
+    const WA_BASE = "https://wa.me";
+
+    const productSheetUrl = G_BASE + "/export?format=csv&gid=0";
+    const telecomSheetUrl = G_BASE + "/export?format=csv&gid=429206493";
+
+    // পেজ লোড হওয়ার সাথে সাথে iframe-এ ১ নম্বর শিট সেট করা
+    document.getElementById("sheetFrame").src = G_BASE + "/htmlembed?gid=0&widget=true&headers=false";
+
+    function openFullSheet() {
+        window.open(G_BASE + "/edit?usp=drivesdk", "_blank");
+    }
+
+    function openDirectWhatsApp() {
+        window.open(WA_BASE, "_blank");
+    }
 
     let productsDB = [];
     let telecomOffersDB = [];
     let cart = [];
 
-    // CSV ডেটা পার্স করার ফাংশন
+    // CSV ডেটা রিড করার ফাংশন
     function parseCSV(text) {
         const rows = [];
         let row = [], cell = '', inQuotes = false;
@@ -349,12 +369,10 @@
         .then(csv => {
             const rows = parseCSV(csv);
             rows.forEach(r => {
-                const desc = r[2];     // কলাম C
-                const type = r[4] || ''; // কলাম E
-                const operator = r[5]; // কলাম F
-                const price = parseFloat(r[6]); // কলাম G
-                
-                // যেসব সারিতে অপারেটর ও দাম আছে শুধু সেগুলো নেবে (হেডার বাদ যাবে)
+                const desc = r[2];
+                const type = r[4] || '';
+                const operator = r[5];
+                const price = parseFloat(r[6]);
                 if (desc && operator && !isNaN(price)) {
                     telecomOffersDB.push({ desc, type, operator, price });
                 }
@@ -363,7 +381,7 @@
         })
         .catch(() => {
             document.getElementById('telecom-offers-container').innerHTML = 
-                '<p style="color:red;">অফার লোড করতে সমস্যা হচ্ছে। ইন্টারনেট সংযোগ চেক করুন।</p>';
+                '<p style="color:red;">অফার লোড করতে সমস্যা হচ্ছে। অনুগ্রহ করে ইন্টারনেট সংযোগ চেক করুন।</p>';
         });
 
     // অপারেটর অনুযায়ী অফার ফিল্টার ও প্রদর্শন
@@ -412,7 +430,7 @@
             updateCartUI();
             document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
         } else if (phone !== null) {
-            alert("সঠিক মোবাইল নম্বর দিন।");
+            alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।");
         }
     }
 
@@ -473,7 +491,6 @@
             listDiv.appendChild(row);
         });
 
-        // শুধু টেলিকম অফার হলে ডেলিভারি চার্জ ফ্রি (০ টাকা), মুদি পণ্য থাকলে ৩০ টাকা
         const delivery = hasGrocery ? 30 : 0;
         document.getElementById('subTotal').innerText = subTotal;
         document.getElementById('deliveryCharge').innerText = delivery;
@@ -508,8 +525,7 @@
         });
         msg += `\n*সর্বমোট বিল: ${total} টাকা*`;
 
-        const waUrl = `https://wa.me{encodeURIComponent(msg)}`;
-        window.open(waUrl, '_blank');
+        window.open(WA_BASE + "?text=" + encodeURIComponent(msg), '_blank');
     }
 </script>
 </body>
