@@ -27,7 +27,7 @@
         .input-field { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
         .summary-box { background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; margin: 15px 0; }
         .selected-list { border-left: 4px solid #0d5c46; padding-left: 10px; margin-bottom: 15px; color: #475569; }
-        .success-banner { display: none; background-color: #dcfce7; border: 2px solid #16a34a; color: #14532d; padding: 15px; border-radius: 10px; text-align: center; margin-top: 15px; font-weight: 600; }
+        .success-banner { display: none; background-color: #dcfce7; border: 2px solid #16a34a; color: #14532d; padding: 15px; border-radius: 10px; text-align: center; margin-top: 15px; font-weight: 600; line-height: 1.5; }
         .bkash-card { background-color: #e2136e; color: white; padding: 20px; border-radius: 15px; text-align: center; }
         .bkash-inner { background: white; color: #e2136e; padding: 12px; border-radius: 10px; margin-bottom: 15px; }
         .qr-box { background: white; padding: 15px; border-radius: 10px; display: inline-block; }
@@ -56,7 +56,7 @@
     <!-- ১ম অর্ডার ঘর: শুধুমাত্র মুদি ও সাধারণ পণ্যের জন্য -->
     <div class="card" id="grocery-order-section">
         <h2 class="section-title">🛒 পণ্যের অর্ডার তালিকা তৈরি করুন</h2>
-        <p style="font-size: 14px; color: #475569;">উপরের তালিকা থেকে পণ্যের <b>কোড বা নাম</b> এবং <b>পরিমাণ</b> লিখে যোগ করুন:</p>
+        <p style="font-size: 14px; color: #475569;">উপরের তালিকা থেকে পণ্যের <b>কোড বা নাম</b> (যেমন: 1 বা তৈল) এবং <b>পরিমাণ</b> লিখে যোগ করুন:</p>
         <input type="text" id="gItemInput" class="input-field" placeholder="পণ্যের কোড বা নাম লিখুন (যেমন: 1 বা তৈল)">
         <input type="number" id="gQtyInput" class="input-field" value="1" min="1" placeholder="পরিমাণ (কেজি/পিস)">
         <button onclick="addGroceryToCart()" class="btn-green">+ পণ্যের তালিকায় যোগ করুন</button>
@@ -78,7 +78,7 @@
         <button id="gOrderBtn" onclick="submitGroceryOrder()" class="btn-whatsapp">✅ পণ্যের অর্ডার কনফার্ম করুন</button>
         <div id="gSuccessMsg" class="success-banner"></div>
     </div>
-    <!-- সিমের অফার ঘর (Sheet2 থেকে লোড হবে) -->
+    <!-- সিমের অফার ঘর (Sheet2 থেকে অটো লোড হবে) -->
     <div class="card telecom-card">
         <h2 class="section-title" style="color: #0369a1; text-align: left;">📱 ২. টেলিকম, মিনিট, MB ও ড্রাইভ অফার</h2>
         <p style="font-size: 14px; color: #334155;">অফারের উপর ক্লিক করুন অথবা নিচের অর্ডার বক্সে অফারের কোড (যেমন: <b>T1, T2</b>) লিখে অর্ডার করুন:</p>
@@ -190,25 +190,23 @@
         return rows;
     }
 
-    // ১ নম্বর শিট থেকে পণ্য লোড করা (সব কলাম চেক করে দাম বের করবে)
+    // ১ নম্বর শিট থেকে সকল বর্তমান ও ভবিষ্যতের নতুন পণ্য অটো লোড (A=কোড, C=নাম, E=বিবরণ, F=কম্পানি, G=দর)
     fetch(productSheetUrl).then(r => r.text()).then(csv => {
-        parseCSV(csv).forEach((r, idx) => {
-            if (idx === 0) return;
-            const rawCode = toEnglishDigits(r[0]).trim();
-            const name = r[1] ? r[1].trim() : '';
-            const unit = r[2] ? r[2].trim() : '';
-            let price = NaN;
-            for (let c = 3; c < r.length; c++) {
-                let p = extractNumber(r[c]);
-                if (!isNaN(p) && p > 0) { price = p; break; }
-            }
-            if (rawCode && name && !isNaN(price)) {
-                productsDB.push({ code: rawCode, name, unit, price });
+        parseCSV(csv).forEach((r) => {
+            const rawCode = toEnglishDigits(r[0]).replace(/[^0-9]/g, '').trim();
+            const name = r[2] ? r[2].trim() : '';
+            const unit = r[4] ? r[4].trim() : '';
+            const company = r[5] ? r[5].trim() : '';
+            const price = extractNumber(r[6]);
+
+            if (rawCode !== "" && name !== "" && !isNaN(price) && price > 0) {
+                const fullName = company ? `${name} (${company})` : name;
+                productsDB.push({ code: rawCode, name: fullName, unit, price });
             }
         });
     });
 
-    // ২ নম্বর শিট থেকে সিম অফার লোড করা
+    // ২ নম্বর শিট থেকে সকল বর্তমান ও ভবিষ্যতের সিম অফার অটো লোড (C=বিবরণ, E=ধরন, F=অপারেটর, G=দাম)
     fetch(telecomSheetUrl).then(r => r.text()).then(csv => {
         let tCount = 1;
         parseCSV(csv).forEach(r => {
@@ -216,24 +214,26 @@
             if (r[2] && r[5] && !isNaN(price) && price > 0) {
                 telecomOffersDB.push({
                     code: "T" + tCount++,
-                    desc: r[2],
-                    type: r[4] || '',
-                    operator: r[5],
+                    desc: r[2].trim(),
+                    type: r[4] ? r[4].trim() : '',
+                    operator: r[5].trim(),
                     price: price
                 });
             }
         });
         filterOffers('ALL');
+    }).catch(() => {
+        document.getElementById('telecom-offers-container').innerHTML = '<p style="color:red;">অফার লোড হতে সমস্যা হচ্ছে।</p>';
     });
 
     // ১ম অর্ডার ঘর: সাধারণ পণ্য যোগ করা
     function addGroceryToCart() {
         const rawQuery = document.getElementById('gItemInput').value.trim();
-        const query = toEnglishDigits(rawQuery).toUpperCase();
+        const query = toEnglishDigits(rawQuery);
         const qty = parseFloat(toEnglishDigits(document.getElementById('gQtyInput').value));
 
         if (!query || isNaN(qty) || qty <= 0) return alert("সঠিক পণ্যের কোড/নাম ও পরিমাণ দিন।");
-        const found = productsDB.find(p => p.code.toUpperCase() === query || p.name.toLowerCase().includes(rawQuery.toLowerCase()));
+        const found = productsDB.find(p => p.code === query || p.name.toLowerCase().includes(rawQuery.toLowerCase()));
         
         if (found) {
             groceryCart.push({ code: found.code, name: found.name, qty, unit: found.unit, unitPrice: found.price, total: found.price * qty });
@@ -326,7 +326,7 @@
     function removeTelecom(idx) { telecomCart.splice(idx, 1); updateTelecomUI(); }
 
     // অটোমেটিক টেলিগ্রামে অর্ডার পাঠানোর ফাংশন
-    function sendToTelegram(messageText, btnElement, successDivId, resetCallback) {
+    function sendToTelegram(messageText, btnElement, defaultBtnText, successDivId, resetCallback) {
         btnElement.disabled = true;
         btnElement.innerText = "⏳ অর্ডার পাঠানো হচ্ছে...";
 
@@ -341,11 +341,11 @@
         .then(res => res.json())
         .then(data => {
             btnElement.disabled = false;
-            btnElement.innerText = "✅ অর্ডার কনফার্ম করুন";
+            btnElement.innerText = defaultBtnText;
             if (data.ok) {
                 const sDiv = document.getElementById(successDivId);
                 sDiv.style.display = "block";
-                sDiv.innerHTML = "🎉 অভিনন্দন! আপনার অর্ডারটি সফলভাবে গৃহীত হয়েছে। শীঘ্রই আমাদের প্রতিনিধি যোগাযোগ করবেন।";
+                sDiv.innerHTML = "🎉 অভিনন্দন! আপনার অর্ডারটি সফলভাবে গৃহীত হয়েছে।<br>শীঘ্রই আমাদের প্রতিনিধি আপনার সাথে যোগাযোগ করবেন।";
                 resetCallback();
             } else {
                 alert("দুঃখিত! অর্ডার পাঠাতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
@@ -353,7 +353,7 @@
         })
         .catch(() => {
             btnElement.disabled = false;
-            btnElement.innerText = "✅ অর্ডার কনফার্ম করুন";
+            btnElement.innerText = defaultBtnText;
             alert("ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।");
         });
     }
@@ -374,7 +374,7 @@
         msg += `\n💰 সর্বমোট বিল: ${document.getElementById('gGrandTotal').innerText} টাকা`;
 
         const btn = document.getElementById('gOrderBtn');
-        sendToTelegram(msg, btn, 'gSuccessMsg', () => {
+        sendToTelegram(msg, btn, "✅ পণ্যের অর্ডার কনফার্ম করুন", 'gSuccessMsg', () => {
             groceryCart = [];
             updateGroceryUI();
             document.getElementById('gCustName').value = '';
@@ -397,7 +397,7 @@
         msg += `\n💰 সর্বমোট অফার বিল: ${document.getElementById('tGrandTotal').innerText} টাকা`;
 
         const btn = document.getElementById('tOrderBtn');
-        sendToTelegram(msg, btn, 'tSuccessMsg', () => {
+        sendToTelegram(msg, btn, "✅ সিম অফার অর্ডার কনফার্ম করুন", 'tSuccessMsg', () => {
             telecomCart = [];
             updateTelecomUI();
             document.getElementById('tCustName').value = '';
