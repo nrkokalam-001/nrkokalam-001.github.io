@@ -391,6 +391,23 @@
         </div>
     </section>
 
+<!-- কপিরাইট এবং ফুটার সেকশন -->
+<footer style="background-color: #1e293b; color: #ffffff; text-align: center; padding: 25px 15px; margin-top: 30px; border-top: 4px solid #28a745;">
+    <div style="max-width: 600px; margin: 0 auto;">
+        <h3 style="margin: 0 0 8px 0; font-size: 18px; color: #4ade80;">এ মালেক স্টোর এন্ড টেলিকম</h3>
+        <p style="margin: 0 0 12px 0; font-size: 13px; color: #cbd5e1;">
+            নওগাঁ সদর, নওগাঁ | যোগাযোগ: ০১৭০৫২০৮৮৪৩
+        </p>
+        <hr style="border: 0; border-top: 1px solid #334155; margin: 12px 0;">
+        <p style="margin: 0; font-size: 13px; color: #e2e8f0;">
+            &copy; ২০২৬ <strong>এ মালেক স্টোর এন্ড টেলিকম</strong>। সর্বস্বত্ব সংরক্ষিত।
+        </p>
+        <p style="margin: 5px 0 0 0; font-size: 11px; color: #94a3b8;">
+            ডিজাইন ও ডেভেলপমেন্ট: মোঃ আবুল কালাম আজাদ
+        </p>
+    </div>
+</footer>
+
 <script>
 const SHEET_ID = '1CnTpTKj2xb_Y5Vds5OWC30KeZLD1TsIHipq7cDATDzQ';
 const BOT_TOKEN = '9158662353:AAHdF4eKy70ja5Z4UZmRFCiCD07VZUh-dEk';
@@ -428,7 +445,6 @@ window.handleSheetData = function(json) {
         let name = r.c[2].v.toString().trim();
         let unit = r.c[4] && r.c[4].v !== null ? r.c[4].v.toString().trim() : 'পিস';
         let company = r.c[5] && r.c[5].v !== null ? r.c[5].v.toString().trim() : '';
-        
         let rawPrice = toEngNum(r.c[6].v.toString()).replace(/[^\d.]/g, '');
         let price = parseFloat(rawPrice);
 
@@ -491,11 +507,9 @@ function renderTelecomOffers(operator) {
     `;
   }).join('');
 }
-
 function selectTelecomOffer(code) {
   selectedOffer = telecomOffers.find(o => o.code === code);
   if (!selectedOffer) return;
-
   const box = document.getElementById('telecomOrderBox');
   const txt = document.getElementById('selectedOfferText');
   txt.innerText = `নির্বাচিত অফার: ${selectedOffer.company} - ${selectedOffer.name} (${selectedOffer.price}৳)`;
@@ -506,9 +520,7 @@ function selectTelecomOffer(code) {
 function addTelecomToCart() {
   if (!selectedOffer) return alert("আগে একটি অফার সিলেক্ট করুন!");
   let phone = toEngNum(document.getElementById('telecomPhone').value.trim());
-  if (phone.length < 11) {
-    return alert("দয়া করে ১১ ডিজিটের সঠিক মোবাইল নম্বর লিখুন!");
-  }
+  if (phone.length < 11) return alert("দয়া করে ১১ ডিজিটের সঠিক মোবাইল নম্বর লিখুন!");
 
   cart.push({
     n: `[সিম অফার] ${selectedOffer.company} - ${selectedOffer.name} (নম্বর: ${phone})`,
@@ -524,8 +536,7 @@ function addTelecomToCart() {
 }
 
 document.addEventListener("DOMContentLoaded", function() {
-  const parts = ["https://docs", "google", "com/spreadsheets/d/"];
-  const url = parts[0] + "." + parts[1] + "." + parts[2] + SHEET_ID + "/gviz/tq?tqx=responseHandler:handleSheetData";
+  const url = "https://google.com" + SHEET_ID + "/gviz/tq?tqx=responseHandler:handleSheetData";
   const script = document.createElement('script');
   script.src = url;
   document.body.appendChild(script);
@@ -547,7 +558,6 @@ function showUnitInfo() {
   let found = findProduct(val);
   let infoBox = document.getElementById('unitPriceDisplay');
   let qtyInput = document.getElementById('itemQty');
-
   if (found && infoBox) {
     infoBox.innerText = `একক: ${found.unit} | দর: ${found.price} টাকা / ${found.unit}`;
     if (qtyInput) qtyInput.placeholder = `পরিমাণ লিখুন (${found.unit})`;
@@ -560,13 +570,10 @@ function showUnitInfo() {
 function addItem() {
   let rawName = document.getElementById('itemName').value.trim();
   let rawQty = document.getElementById('itemQty').value.trim();
-  
   let numMatch = toEngNum(rawQty).match(/[\d.]+/);
   let qty = numMatch ? parseFloat(numMatch[0]) : 0;
 
-  if (!rawName || qty <= 0) {
-    return alert("সঠিক পণ্যের কোড/নাম এবং পরিমাণ লিখুন!");
-  }
+  if (!rawName || qty <= 0) return alert("সঠিক পণ্যের কোড/নাম এবং পরিমাণ লিখুন!");
 
   let found = findProduct(rawName);
   if (!found) {
@@ -578,24 +585,15 @@ function addItem() {
     return;
   }
 
-  let displayName = found.label;
-  let unit = found.unit;
-  let unitPrice = found.price;
-  let itemTotal = Math.round(unitPrice * qty);
-
-  cart.push({ n: displayName, q: `${qty} ${unit}`, total: itemTotal, isTelecom: isTelecomItem(found.unit, found.company) });
+  cart.push({ n: found.label, q: `${qty} ${found.unit}`, total: Math.round(found.price * qty), isTelecom: isTelecomItem(found.unit, found.company) });
   showCart();
-
   document.getElementById('itemName').value = "";
   document.getElementById('itemQty').value = "";
   let infoBox = document.getElementById('unitPriceDisplay');
   if (infoBox) infoBox.innerText = "";
 }
 
-function delItem(i) { 
-  cart.splice(i, 1); 
-  showCart(); 
-}
+function delItem(i) { cart.splice(i, 1); showCart(); }
 
 const MIN_ORDER_AMOUNT = 500;
 const DELIVERY_FEE = 20;
@@ -603,7 +601,6 @@ const DELIVERY_FEE = 20;
 function showCart() {
   let l = document.getElementById('order-list');
   let subTotal = 0;
-
   if (cart.length) {
     l.innerHTML = cart.map((x, i) => {
       subTotal += x.total;
@@ -612,67 +609,54 @@ function showCart() {
   } else {
     l.innerHTML = '<li style="color:#64748b;">এখনো কোনো পণ্য যোগ করা হয়নি।</li>';
   }
-
   let hasGrocery = cart.some(x => !x.isTelecom);
   let delivery = (cart.length > 0 && hasGrocery) ? DELIVERY_FEE : 0;
-  let grandTotal = subTotal + delivery;
-
   document.getElementById('sub-total').innerText = subTotal;
   document.getElementById('delivery-charge').innerText = delivery;
-  document.getElementById('grand-total').innerText = grandTotal;
+  document.getElementById('grand-total').innerText = subTotal + delivery;
 }
 
 function confirmOrderDirect() {
   if (!cart.length) return alert("আগে পণ্য বা অফার যোগ করুন!");
-
   let hasGrocery = cart.some(x => !x.isTelecom);
   let groceryTotal = cart.filter(x => !x.isTelecom).reduce((sum, x) => sum + x.total, 0);
   let subTotal = parseFloat(document.getElementById('sub-total').innerText);
 
   if (hasGrocery && groceryTotal < MIN_ORDER_AMOUNT) {
-    return alert(`দুঃখিত! মুদি ও সাধারণ পণ্যের ক্ষেত্রে সর্বনিম্ন ${MIN_ORDER_AMOUNT} টাকার অর্ডার করতে হবে। আপনার বর্তমান মুদি পণ্যের অর্ডার ${groceryTotal} টাকা।`);
+    return alert(`দুঃখিত! মুদি ও সাধারণ পণ্যের ক্ষেত্রে সর্বনিম্ন ${MIN_ORDER_AMOUNT} টাকার অর্ডার করতে হবে।`);
   }
 
   let cname = document.getElementById('customerName').value.trim();
   let caddr = document.getElementById('customerAddress').value.trim();
-
-  if (!cname || !caddr) {
-    return alert("অর্ডার কনফার্ম করতে দয়া করে আপনার নাম এবং ঠিকানা/মোবাইল নম্বর লিখুন!");
-  }
+  if (!cname || !caddr) return alert("অর্ডার কনফার্ম করতে দয়া করে আপনার নাম এবং ঠিকানা/মোবাইল নম্বর লিখুন!");
 
   let delivery = document.getElementById('delivery-charge').innerText;
   let total = document.getElementById('grand-total').innerText;
-
-  let msg = "🛒 নতুন অর্ডার (এ মালেক স্টোর এন্ড টেলিকম)\n\n";
-  msg += cart.map((x, i) => `${i+1}. ${x.n} (${x.q}) = ${x.total}৳`).join('\n');
-  msg += `\n\nমোট দাম: ${subTotal} টাকা`;
-  msg += `\nডেলিভারি চার্জ: ${delivery} টাকা`;
-  msg += `\nসর্বমোট বিল: ${total} টাকা`;
-  msg += `\n\n👤 কাস্টমারের নাম: ${cname}`;
-  msg += `\n📍 ঠিকানা ও মোবাইল: ${caddr}`;
+  let msg = "🛒 নতুন অর্ডার (এ মালেক স্টোর এন্ড টেলিকম)\n\n" + cart.map((x, i) => `${i+1}. ${x.n} (${x.q}) = ${x.total}৳`).join('\n') + `\n\nমোট দাম: ${subTotal} টাকা\nডেলিভারি চার্জ: ${delivery} টাকা\nসর্বমোট বিল: ${total} টাকা\n\n👤 কাস্টমারের নাম: ${cname}\n📍 ঠিকানা ও মোবাইল: ${caddr}`;
 
   let btn = document.getElementById('confirmBtn');
-  btn.innerText = "অর্ডার কনফার্ম হচ্ছে, অপেক্ষা করুন...";
+  btn.innerText = "অর্ডার কনফার্ম হচ্ছে...";
   btn.disabled = true;
 
-
-
-</div><!-- কপিরাইট এবং ফুটার সেকশন -->
-<footer style="background-color: #1e293b; color: #ffffff; text-align: center; padding: 25px 15px; margin-top: 30px; border-top: 4px solid #28a745;">
-    <div style="max-width: 600px; margin: 0 auto;">
-        <h3 style="margin: 0 0 8px 0; font-size: 18px; color: #4ade80;">এ মালেক স্টোর এন্ড টেলিকম</h3>
-        <p style="margin: 0 0 12px 0; font-size: 13px; color: #cbd5e1;">
-            নওগাঁ সদর, নওগাঁ | যোগাযোগ: ০১৭০৫২০৮৮৪৩
-        </p>
-        <hr style="border: 0; border-top: 1px solid #334155; margin: 12px 0;">
-        <p style="margin: 0; font-size: 13px; color: #e2e8f0;">
-            &copy; ২০২৬ <strong>এ মালেক স্টোর এন্ড টেলিকম</strong>। সর্বস্বত্ব সংরক্ষিত।
-        </p>
-        <p style="margin: 5px 0 0 0; font-size: 11px; color: #94a3b8;">
-            ডিজাইন ও ডেভেলপমেন্ট: মোঃ আবুল কালাম আজাদ
-        </p>
-    </div>
-</footer>
-
+  fetch("https://telegram.org" + BOT_TOKEN + "/sendMessage?chat_id=" + CHAT_ID + "&text=" + encodeURIComponent(msg))
+    .then(res => res.json())
+    .then(data => {
+      if (data.ok) {
+        alert(`ধন্যবাদ ${cname}! আপনার অর্ডারটি সফলভাবে কনফার্ম হয়েছে।\nসর্বমোট বিল: ${total} টাকা।`);
+        cart.length = 0;
+        showCart();
+        document.getElementById('customerName').value = "";
+        document.getElementById('customerAddress').value = "";
+      } else {
+        alert("অর্ডার পাঠাতে সমস্যা হয়েছে!");
+      }
+    })
+    .catch(() => alert("নেটওয়ার্ক সমস্যার কারণে অর্ডার পাঠানো যায়নি।"))
+    .finally(() => {
+      btn.innerText = "✅ অর্ডার কনফার্ম করুন";
+      btn.disabled = false;
+    });
+}
+</script>
 </body>
 </html>
