@@ -258,7 +258,7 @@
 <div class="container">
 
 <header>
-    <h1>এ মালেক স্টোর এন্ড টেলিকম</h1>
+    <h1>প্রতিদিন বাজার ঘরে আপনাকে স্বাগতম</h1>
     <p>নওগাঁ সদর, নওগাঁ</p>
     <p style="font-size: 0.95rem; margin-top: 0.25rem;">নিত্যপ্রয়োজনীয় মুদি মালামাল ও সকল সিমের আকর্ষণীয় অফার</p>
 </header>
@@ -320,7 +320,7 @@
       <span>সর্বমোট বিল:</span>
       <span style="color:#dc2626;"><span id="grand-total">0</span> টাকা</span>
     </div>
-    <p id="min-order-note" style="font-size:0.85rem; color:#d97706; margin-top:6px; font-weight:1000;">* সর্বনিম্ন অর্ডার ৫০০ টাকা।</p> <p style="font-size:0.85rem; color:#d97706; margin-top:4px; font-weight:1000;">* ২০ কেজির বেশি হলে ১ প্রতি বস্তা ১০ টাকা করে দিতে হবে।</p>
+    <p id="min-order-note" style="font-size:0.85rem; color:#d97706; margin-top:6px; font-weight:1000;">* সর্বনিম্ন অর্ডার ৫০০ টাকা।</p> <p style="font-size:0.85rem; color:#d97706; margin-top:4px; font-weight:1000;">* ২০ কেজির বেশি হলে ১,, বস্তা ১০ টাকা করে দিতে হবে।</p>
 
 
   
@@ -328,7 +328,7 @@
 
         <div class="customer-info">
             <input type="text" id="customerName" placeholder="আপনার নাম">
-            <input type="text" id="customerAddress" placeholder="আপনার ঠিকানা বা মোবাইল নম্বর">
+            <input type="text" id="customerAddress" placeholder="আপনার ঠিকানা ও মোবাইল নম্বর">
         </div>
 
        <button type="button" id="confirmBtn" class="btn btn-whatsapp" onclick="confirmOrderDirect()">
@@ -534,7 +534,7 @@ function confirmOrderDirect() {
   msg += `\nডেলিভারি চার্জ: ${delivery} টাকা`;
   msg += `\nসর্বমোট বিল: ${total} টাকা`;
   msg += `\n\n👤 কাস্টমারের নাম: ${cname}`;
-  msg += `\n📍 ঠিকানা/মোবাইল: ${caddr}`;
+  msg += `\n📍 ঠিকানা ও মোবাইল: ${caddr}`;
 
   let btn = document.getElementById('confirmBtn');
   btn.innerText = "অর্ডার কনফার্ম হচ্ছে, অপেক্ষা করুন...";
@@ -567,6 +567,22 @@ function confirmOrderDirect() {
 </script>
 
 
-</div>
+</div><!-- কপিরাইট এবং ফুটার সেকশন -->
+<footer style="background-color: #1e293b; color: #ffffff; text-align: center; padding: 25px 15px; margin-top: 30px; border-top: 4px solid #28a745;">
+    <div style="max-width: 600px; margin: 0 auto;">
+        <h3 style="margin: 0 0 8px 0; font-size: 18px; color: #4ade80;">এ মালেক স্টোর এন্ড টেলিকম</h3>
+        <p style="margin: 0 0 12px 0; font-size: 13px; color: #cbd5e1;">
+            নওগাঁ সদর, নওগাঁ | যোগাযোগ: ০১৩১৯-১৩১৯৪৩
+        </p>
+        <hr style="border: 0; border-top: 1px solid #334155; margin: 12px 0;">
+        <p style="margin: 0; font-size: 13px; color: #e2e8f0;">
+            &copy; ২০২৬ <strong>এ মালেক স্টোর এন্ড টেলিকম</strong>। সর্বস্বত্ব সংরক্ষিত।
+        </p>
+        <p style="margin: 5px 0 0 0; font-size: 11px; color: #94a3b8;">
+            ডিজাইন ও ডেভেলপমেন্ট: মোঃ আবুল কালাম আজাদ
+        </p>
+    </div>
+</footer>
+
 </body>
 </html>
