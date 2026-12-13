@@ -535,12 +535,14 @@ function addTelecomToCart() {
   alert("সিম অফারটি আপনার অর্ডার তালিকায় যোগ হয়েছে! নিচে নাম ও ঠিকানা দিয়ে অর্ডার কনফার্ম করুন।");
 }
 
+// গুগল শিট লোড করার সঠিক অংশ
 document.addEventListener("DOMContentLoaded", function() {
   const url = "https://google.com" + SHEET_ID + "/gviz/tq?tqx=responseHandler:handleSheetData";
   const script = document.createElement('script');
   script.src = url;
   document.body.appendChild(script);
 });
+
 
 function findProduct(inputStr) {
   let clean = toEngNum(inputStr).trim().toLowerCase();
@@ -638,7 +640,8 @@ function confirmOrderDirect() {
   btn.innerText = "অর্ডার কনফার্ম হচ্ছে...";
   btn.disabled = true;
 
-  fetch("https://telegram.org" + BOT_TOKEN + "/sendMessage?chat_id=" + CHAT_ID + "&text=" + encodeURIComponent(msg))
+    fetch("https://telegram.org" + BOT_TOKEN + "/sendMessage?chat_id=" + CHAT_ID + "&text=" + encodeURIComponent(msg))
+chat_id=" + CHAT_ID + "&text=" + encodeURIComponent(msg))
     .then(res => res.json())
     .then(data => {
       if (data.ok) {
