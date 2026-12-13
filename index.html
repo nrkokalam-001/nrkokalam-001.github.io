@@ -410,7 +410,7 @@
 
 <script>
 const SHEET_ID = '1CnTpTKj2xb_Y5Vds5OWC30KeZLD1TsIHipq7cDATDzQ';
-const BOT_TOKEN = '9158662353:AAHdF4eKy70ja5Z4UZmRFCiCD07VZUh-dEk';
+const BOT_TOKEN = 'আপনার_নতুন_বট_টোকেন_এখানে_দিন';
 const CHAT_ID = '9232067682';
 
 let products = [];
@@ -439,13 +439,13 @@ window.handleSheetData = function(json) {
     if (datalist) datalist.innerHTML = '';
 
     rows.forEach(r => {
-      if (r.c && r.c[2] && r.c[6] && r.c[6].v !== null) {
+      if (r.c && r.c[1] && r.c[4] && r.c[4].v !== null) {
         let rawCode = r.c[0] && r.c[0].v !== null ? r.c[0].v.toString() : '';
         let code = toEngNum(rawCode).trim();
-        let name = r.c[2].v.toString().trim();
-        let unit = r.c[4] && r.c[4].v !== null ? r.c[4].v.toString().trim() : 'পিস';
-        let company = r.c[5] && r.c[5].v !== null ? r.c[5].v.toString().trim() : '';
-        let rawPrice = toEngNum(r.c[6].v.toString()).replace(/[^\d.]/g, '');
+        let name = r.c[1].v.toString().trim();
+        let unit = r.c[2] && r.c[2].v !== null ? r.c[2].v.toString().trim() : 'পিস';
+        let company = r.c[3] && r.c[3].v !== null ? r.c[3].v.toString().trim() : '';
+        let rawPrice = toEngNum(r.c[4].v.toString()).replace(/[^\d.]/g, '');
         let price = parseFloat(rawPrice);
 
         if (name && !isNaN(price) && price > 0) {
@@ -507,6 +507,7 @@ function renderTelecomOffers(operator) {
     `;
   }).join('');
 }
+
 function selectTelecomOffer(code) {
   selectedOffer = telecomOffers.find(o => o.code === code);
   if (!selectedOffer) return;
@@ -535,15 +536,12 @@ function addTelecomToCart() {
   alert("সিম অফারটি আপনার অর্ডার তালিকায় যোগ হয়েছে! নিচে নাম ও ঠিকানা দিয়ে অর্ডার কনফার্ম করুন।");
 }
 
-// গুগল শিট লোড করার সঠিক অংশ
 document.addEventListener("DOMContentLoaded", function() {
-  const url = "https://google.com" + SHEET_ID + "/gviz/tq?tqx=responseHandler:handleSheetData";
+  const url = `https://google.com{SHEET_ID}/gviz/tq?tqx=responseHandler:handleSheetData`;
   const script = document.createElement('script');
   script.src = url;
   document.body.appendChild(script);
 });
-
-
 function findProduct(inputStr) {
   let clean = toEngNum(inputStr).trim().toLowerCase();
   return products.find(p => 
@@ -587,78 +585,87 @@ function addItem() {
     return;
   }
 
-  cart.push({ n: found.label, q: `${qty} ${found.unit}`, total: Math.round(found.price * qty), isTelecom: isTelecomItem(found.unit, found.company) });
+  let itemTotal = Math.round(found.price * qty);
+  cart.push({ n: found.label, q: `${qty} ${found.unit}`, total: itemTotal, isTelecom: false });
   showCart();
-  document.getElementById('itemName').value = "";
-  document.getElementById('itemQty').value = "";
+
+  document.getElementById('itemName').value = '';
+  document.getElementById('itemQty').value = '';
   let infoBox = document.getElementById('unitPriceDisplay');
-  if (infoBox) infoBox.innerText = "";
+  if (infoBox) infoBox.innerText = '';
 }
 
-function delItem(i) { cart.splice(i, 1); showCart(); }
-
-const MIN_ORDER_AMOUNT = 500;
-const DELIVERY_FEE = 20;
+function removeItem(index) {
+  cart.splice(index, 1);
+  showCart();
+}
 
 function showCart() {
-  let l = document.getElementById('order-list');
-  let subTotal = 0;
-  if (cart.length) {
-    l.innerHTML = cart.map((x, i) => {
-      subTotal += x.total;
-      return `<li><span>${i+1}. ${x.n} (${x.q}) - <b>${x.total}৳</b></span> <button type="button" class="remove-btn" onclick="delItem(${i})">মুছুন</button></li>`;
-    }).join('');
+  const list = document.getElementById('orderList');
+  if (!list) return;
+
+  if (cart.length === 0) {
+    list.innerHTML = '<li style="justify-content:center; color:#64748b;">এখনো কোনো পণ্য যোগ করা হয়নি।</li>';
   } else {
-    l.innerHTML = '<li style="color:#64748b;">এখনো কোনো পণ্য যোগ করা হয়নি।</li>';
+    list.innerHTML = cart.map((item, idx) => `
+      <li>
+        <div>
+          <strong>${item.n}</strong><br>
+          <span style="font-size:0.9rem; color:#475569;">পরিমাণ: ${item.q} | দাম: ${item.total} টাকা</span>
+        </div>
+        <button class="remove-btn" onclick="removeItem(${idx})">বাদ দিন</button>
+      </li>
+    `).join('');
   }
-  let hasGrocery = cart.some(x => !x.isTelecom);
-  let delivery = (cart.length > 0 && hasGrocery) ? DELIVERY_FEE : 0;
-  document.getElementById('sub-total').innerText = subTotal;
-  document.getElementById('delivery-charge').innerText = delivery;
-  document.getElementById('grand-total').innerText = subTotal + delivery;
+
+  let subTotal = cart.reduce((sum, item) => sum + item.total, 0);
+  let hasGrocery = cart.some(item => !item.isTelecom);
+  let delivery = (hasGrocery && subTotal > 0) ? 50 : 0;
+  let grandTotal = subTotal + delivery;
+
+  if (document.getElementById('subTotal')) document.getElementById('subTotal').innerText = subTotal + ' টাকা';
+  if (document.getElementById('deliveryCharge')) document.getElementById('deliveryCharge').innerText = delivery + ' টাকা';
+  if (document.getElementById('grandTotal')) document.getElementById('grandTotal').innerText = grandTotal + ' টাকা';
 }
 
-function confirmOrderDirect() {
-  if (!cart.length) return alert("আগে পণ্য বা অফার যোগ করুন!");
-  let hasGrocery = cart.some(x => !x.isTelecom);
-  let groceryTotal = cart.filter(x => !x.isTelecom).reduce((sum, x) => sum + x.total, 0);
-  let subTotal = parseFloat(document.getElementById('sub-total').innerText);
+function sendOrder() {
+  if (cart.length === 0) return alert("অর্ডার তালিকায় অন্তত একটি পণ্য যোগ করুন!");
 
-  if (hasGrocery && groceryTotal < MIN_ORDER_AMOUNT) {
-    return alert(`দুঃখিত! মুদি ও সাধারণ পণ্যের ক্ষেত্রে সর্বনিম্ন ${MIN_ORDER_AMOUNT} টাকার অর্ডার করতে হবে।`);
+  let name = document.getElementById('custName') ? document.getElementById('custName').value.trim() : '';
+  let phone = document.getElementById('custPhone') ? document.getElementById('custPhone').value.trim() : '';
+  let address = document.getElementById('custAddress') ? document.getElementById('custAddress').value.trim() : '';
+
+  if (!name || !phone || !address) return alert("দয়া করে আপনার নাম, মোবাইল নম্বর এবং পূর্ণ ঠিকানা লিখুন!");
+
+  let subTotal = cart.reduce((sum, item) => sum + item.total, 0);
+  let hasGrocery = cart.some(item => !item.isTelecom);
+  if (hasGrocery && subTotal < 500) {
+    return alert("মুদি মালামালের সর্বনিম্ন অর্ডার ৫০০ টাকা!");
   }
 
-  let cname = document.getElementById('customerName').value.trim();
-  let caddr = document.getElementById('customerAddress').value.trim();
-  if (!cname || !caddr) return alert("অর্ডার কনফার্ম করতে দয়া করে আপনার নাম এবং ঠিকানা/মোবাইল নম্বর লিখুন!");
+  let delivery = hasGrocery ? 50 : 0;
+  let grandTotal = subTotal + delivery;
 
-  let delivery = document.getElementById('delivery-charge').innerText;
-  let total = document.getElementById('grand-total').innerText;
-  let msg = "🛒 নতুন অর্ডার (এ মালেক স্টোর এন্ড টেলিকম)\n\n" + cart.map((x, i) => `${i+1}. ${x.n} (${x.q}) = ${x.total}৳`).join('\n') + `\n\nমোট দাম: ${subTotal} টাকা\nডেলিভারি চার্জ: ${delivery} টাকা\nসর্বমোট বিল: ${total} টাকা\n\n👤 কাস্টমারের নাম: ${cname}\n📍 ঠিকানা ও মোবাইল: ${caddr}`;
+  let itemsText = cart.map((i, idx) => `${idx + 1}. ${i.n} (${i.q}) = ${i.total}৳`).join('\n');
+  let msg = `🛒 *নতুন অর্ডার - এ মালেক স্টোর এন্ড টেলিকম*\n\n` +
+            `👤 নাম: ${name}\n` +
+            `📞 মোবাইল: ${phone}\n` +
+            `📍 ঠিকানা: ${address}\n\n` +
+            `📦 *পণ্যের তালিকা:*\n${itemsText}\n\n` +
+            `💰 পণ্যের দাম: ${subTotal} টাকা\n` +
+            `🚚 ডেলিভারি চার্জ: ${delivery} টাকা\n` +
+            `✅ *সর্বমোট বিল: ${grandTotal} টাকা*`;
 
-  let btn = document.getElementById('confirmBtn');
-  btn.innerText = "অর্ডার কনফার্ম হচ্ছে...";
-  btn.disabled = true;
+  // টেলিগ্রামে অর্ডার পাঠানো
+  fetch(`https://telegram.org{BOT_TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: CHAT_ID, text: msg, parse_mode: 'Markdown' })
+  }).catch(err => console.error(err));
 
-    fetch("https://telegram.org" + BOT_TOKEN + "/sendMessage?chat_id=" + CHAT_ID + "&text=" + encodeURIComponent(msg))
-chat_id=" + CHAT_ID + "&text=" + encodeURIComponent(msg))
-    .then(res => res.json())
-    .then(data => {
-      if (data.ok) {
-        alert(`ধন্যবাদ ${cname}! আপনার অর্ডারটি সফলভাবে কনফার্ম হয়েছে।\nসর্বমোট বিল: ${total} টাকা।`);
-        cart.length = 0;
-        showCart();
-        document.getElementById('customerName').value = "";
-        document.getElementById('customerAddress').value = "";
-      } else {
-        alert("অর্ডার পাঠাতে সমস্যা হয়েছে!");
-      }
-    })
-    .catch(() => alert("নেটওয়ার্ক সমস্যার কারণে অর্ডার পাঠানো যায়নি।"))
-    .finally(() => {
-      btn.innerText = "✅ অর্ডার কনফার্ম করুন";
-      btn.disabled = false;
-    });
+  // হোয়াটসঅ্যাপে অর্ডার পাঠানো
+  let waUrl = `https://wa.me{encodeURIComponent(msg)}`;
+  window.open(waUrl, '_blank');
 }
 </script>
 </body>
