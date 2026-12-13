@@ -4,223 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>এ মালেক স্টোর এন্ড টেলিকম - নওগাঁ সদর</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Hind Siliguri', sans-serif;
-            background-color: #f4f7f6;
-            margin: 0;
-            padding: 15px;
-            color: #333;
-        }
-        .container {
-            max-width: 500px;
-            margin: auto;
-        }
-        .card {
-            background: #fff;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-        }
-        .banner-img {
-            width: 100%;
-            border-radius: 12px;
-            display: block;
-        }
-        .welcome-box {
-            background-color: #0d5c46;
-            color: #fff;
-            text-align: center;
-            padding: 25px 15px;
-            border-radius: 10px;
-            margin-top: 15px;
-        }
-        .welcome-box h1 {
-            margin: 0 0 10px 0;
-            font-size: 26px;
-        }
-        .welcome-box p {
-            margin: 5px 0;
-            font-size: 16px;
-        }
-        .section-title {
-            color: #0d5c46;
-            font-size: 22px;
-            font-weight: 700;
-            margin-top: 0;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-        .btn-green {
-            display: block;
-            width: 100%;
-            background-color: #166552;
-            color: white;
-            text-align: center;
-            padding: 12px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 17px;
-            border: none;
-            cursor: pointer;
-            box-sizing: border-box;
-        }
-        .whatsapp-box {
-            background-color: #fff5f5;
-            border: 1px solid #fed7d7;
-            text-align: center;
-            padding: 15px;
-            border-radius: 10px;
-        }
-        .btn-whatsapp {
-            background-color: #25d366;
-            color: white;
-            display: block;
-            padding: 14px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: 700;
-            margin-top: 10px;
-            cursor: pointer;
-            border: none;
-            width: 100%;
-            box-sizing: border-box;
-        }
-        .telecom-card {
-            border: 2px solid #0284c7;
-            background-color: #f0f9ff;
-        }
-        .op-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 15px 0;
-        }
-        .op-btn {
-            padding: 8px 14px;
-            border: none;
-            border-radius: 6px;
-            color: white;
-            font-weight: 600;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 14px;
-        }
-        .btn-all { background-color: #1e293b; }
-        .btn-gp { background-color: #0284c7; }
-        .btn-robi { background-color: #e11d48; }
-        .btn-bl { background-color: #ea580c; }
-        .btn-airtel { background-color: #7e22ce; }
-        
-        .offer-item {
-            background: white;
-            border: 1px solid #bae6fd;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-        }
-        .offer-item:hover {
-            background-color: #e0f2fe;
-        }
-        .input-field {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 16px;
-            box-sizing: border-box;
-            font-family: inherit;
-        }
-        .summary-box {
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
-        }
-        .selected-list {
-            border-left: 4px solid #0d5c46;
-            padding-left: 10px;
-            margin-bottom: 15px;
-            color: #475569;
-        }
-        .bkash-card {
-            background-color: #e2136e;
-            color: white;
-            padding: 20px;
-            border-radius: 15px;
-            text-align: center;
-        }
-        .bkash-inner {
-            background: white;
-            color: #e2136e;
-            padding: 12px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-        }
-        .qr-box {
-            background: white;
-            padding: 15px;
-            border-radius: 10px;
-            display: inline-block;
-        }
-        .footer {
-            background-color: #0d5c46;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            border-radius: 10px;
-            border-top: 5px solid #25d366;
-        }
+        body { font-family: sans-serif; background-color: #f4f7f6; margin: 0; padding: 15px; color: #333; }
+        .container { max-width: 500px; margin: auto; }
+        .card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); }
+        .banner-img { width: 100%; border-radius: 12px; display: block; }
+        .welcome-box { background-color: #0d5c46; color: #fff; text-align: center; padding: 25px 15px; border-radius: 10px; margin-top: 15px; }
+        .welcome-box h1 { margin: 0 0 10px 0; font-size: 24px; }
+        .section-title { color: #0d5c46; font-size: 20px; font-weight: 700; margin-top: 0; margin-bottom: 15px; text-align: center; }
+        .btn-green { display: block; width: 100%; background-color: #166552; color: white; text-align: center; padding: 12px; border-radius: 8px; font-weight: 600; font-size: 16px; border: none; cursor: pointer; }
+        .whatsapp-box { background-color: #fff5f5; border: 1px solid #fed7d7; text-align: center; padding: 15px; border-radius: 10px; }
+        .btn-whatsapp { background-color: #25d366; color: white; display: block; padding: 14px; border-radius: 8px; font-size: 17px; font-weight: 700; margin-top: 10px; cursor: pointer; border: none; width: 100%; }
+        .telecom-card { border: 2px solid #0284c7; background-color: #f0f9ff; }
+        .op-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 15px 0; }
+        .op-btn { padding: 8px 12px; border: none; border-radius: 6px; color: white; font-weight: 600; cursor: pointer; font-size: 13px; }
+        .btn-all { background-color: #1e293b; } .btn-gp { background-color: #0284c7; } .btn-robi { background-color: #e11d48; } .btn-bl { background-color: #ea580c; } .btn-airtel { background-color: #7e22ce; }
+        .offer-item { background: white; border: 1px solid #bae6fd; padding: 12px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .input-field { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+        .summary-box { background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; margin: 15px 0; }
+        .selected-list { border-left: 4px solid #0d5c46; padding-left: 10px; margin-bottom: 15px; color: #475569; }
+        .bkash-card { background-color: #e2136e; color: white; padding: 20px; border-radius: 15px; text-align: center; }
+        .bkash-inner { background: white; color: #e2136e; padding: 12px; border-radius: 10px; margin-bottom: 15px; }
+        .qr-box { background: white; padding: 15px; border-radius: 10px; display: inline-block; }
+        .footer { background-color: #0d5c46; color: white; text-align: center; padding: 20px; border-radius: 10px; border-top: 5px solid #25d366; }
     </style>
 </head>
 <body>
 <div class="container">
-    <!-- ব্যানার ও স্বাগতম বার্তা -->
     <div class="card" style="padding: 10px;">
         <img src="banner.jpg" alt="এ মালেক স্টোর এন্ড টেলিকম" class="banner-img" onerror="this.style.display='none'">
         <div class="welcome-box">
             <h1>প্রতিদিন বাজার ঘরে আপনাকে স্বাগতম</h1>
-            <p style="font-size: 19px; font-weight: 600;">নওগাঁ সদর, নওগাঁ</p>
+            <p style="font-size: 18px; font-weight: 600;">নওগাঁ সদর, নওগাঁ</p>
             <p>নিত্যপ্রয়োজনীয় মুদি মালামাল ও সকল সিমের আকর্ষণীয় অফার</p>
         </div>
     </div>
 
-    <!-- ১. পণ্য ও অফারের তালিকা (Sheet1) -->
     <div class="card">
         <h2 class="section-title">১. পণ্য ও অফারের তালিকা</h2>
-        <button onclick="openFullSheet()" class="btn-green" style="margin-bottom: 15px;">
-            📄 গুগল শিট বড় করে দেখুন
-        </button>
+        <button onclick="openFullSheet()" class="btn-green" style="margin-bottom: 15px;">📄 গুগল শিট বড় করে দেখুন</button>
         <iframe id="sheetFrame" width="100%" height="380" style="border: 1px solid #cbd5e1; border-radius: 8px;"></iframe>
     </div>
 
-    <!-- হোয়াটসঅ্যাপ যোগাযোগ -->
     <div class="card whatsapp-box">
-        <p style="color: #b91c1c; font-weight: 600; font-size: 16px; margin-top: 0;">
-            যাদের মোবাইলে গুগল শিটটি খুলছে না বা দেখতে সমস্যা হচ্ছে, তারা সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন:
-        </p>
-        <button onclick="openDirectWhatsApp()" class="btn-whatsapp">
-            💬 হোয়াটসঅ্যাপে যোগাযোগ করুন<br>(০১৭০৫-২০৮৮৪৩)
-        </button>
+        <p style="color: #b91c1c; font-weight: 600; font-size: 15px; margin-top: 0;">যাদের মোবাইলে গুগল শিটটি খুলছে না বা দেখতে সমস্যা হচ্ছে, তারা সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন:</p>
+        <button onclick="openDirectWhatsApp()" class="btn-whatsapp">💬 হোয়াটসঅ্যাপে যোগাযোগ করুন<br>(০১৭০৫-২০৮৮৪৩)</button>
     </div>
 
-    <!-- টেলিকম, মিনিট, MB ও ড্রাইভ অফার (Sheet2 থেকে অটো লোড হবে) -->
     <div class="card telecom-card">
         <h2 class="section-title" style="color: #0369a1; text-align: left;">📱 টেলিকম, মিনিট, MB ও ড্রাইভ অফার</h2>
-        <p style="font-size: 15px; color: #334155;">অপারেটর বেছে নিয়ে অফারের উপর ক্লিক করুন এবং যে নম্বরে অফার নেবেন তা দিয়ে অর্ডার করুন (ডেলিভারি চার্জ ফ্রি!):</p>
-        
+        <p style="font-size: 14px; color: #334155;">অপারেটর বেছে নিয়ে অফারের উপর ক্লিক করুন এবং যে নম্বরে অফার নেবেন তা দিয়ে অর্ডার করুন (ডেলিভারি চার্জ ফ্রি!):</p>
         <div class="op-buttons">
             <button class="op-btn btn-all" onclick="filterOffers('ALL')">সব অফার</button>
             <button class="op-btn btn-gp" onclick="filterOffers('GP')">GP (গ্রামীণফোন)</button>
@@ -228,303 +61,162 @@
             <button class="op-btn btn-bl" onclick="filterOffers('Banglalink')">Banglalink</button>
             <button class="op-btn btn-airtel" onclick="filterOffers('Airtel')">Cirkle / Airtel</button>
         </div>
-
-        <div id="telecom-offers-container">
-            <p style="color: #64748b;">অফার লোড হচ্ছে...</p>
-        </div>
+        <div id="telecom-offers-container"><p style="color: #64748b;">অফার লোড হচ্ছে...</p></div>
     </div>
-    <!-- ২. অনলাইনে অর্ডার তালিকা তৈরি করুন -->
     <div class="card" id="order-section">
         <h2 class="section-title">২. অনলাইনে অর্ডার তালিকা তৈরি করুন</h2>
-        <p style="font-size: 15px; color: #475569;">উপরের তালিকা থেকে পণ্যের <b>কোড বা নাম</b> এবং <b>পরিমাণ</b> লিখে তালিকায় যোগ করুন:</p>
-        
         <input type="text" id="itemInput" class="input-field" placeholder="পণ্যের কোড বা নাম লিখুন (যেমন: 1 বা তৈল)">
         <input type="number" id="qtyInput" class="input-field" value="1" min="1" placeholder="পরিমাণ (কেজি/পিস)">
         <button onclick="addItemToCart()" class="btn-green">+ তালিকায় যোগ করুন</button>
-
         <div class="summary-box">
             <h3 style="margin-top: 0; color: #0d5c46;">🛒 নির্বাচিত পণ্যসমূহ:</h3>
             <div id="cartList" class="selected-list">এখনো কোনো পণ্য যোগ করা হয়নি।</div>
-            
             <div style="border-top: 1px dashed #cbd5e1; padding-top: 10px;">
-                <p style="display: flex; justify-content: space-between; margin: 5px 0;">
-                    <span>পণ্যের মোট দাম:</span> <b><span id="subTotal">0</span> টাকা</b>
-                </p>
-                <p style="display: flex; justify-content: space-between; margin: 5px 0;">
-                    <span>ডেলিভারি চার্জ (নওগাঁ সদর):</span> <b><span id="deliveryCharge">0</span> টাকা</b>
-                </p>
-                <p style="display: flex; justify-content: space-between; margin: 10px 0; font-size: 20px; color: #dc2626;">
-                    <b>সর্বমোট বিল:</b> <b><span id="grandTotal">0</span> টাকা</b>
-                </p>
+                <p style="display: flex; justify-content: space-between; margin: 5px 0;"><span>পণ্যের মোট দাম:</span> <b><span id="subTotal">0</span> টাকা</b></p>
+                <p style="display: flex; justify-content: space-between; margin: 5px 0;"><span>ডেলিভারি চার্জ (নওগাঁ সদর):</span> <b><span id="deliveryCharge">0</span> টাকা</b></p>
+                <p style="display: flex; justify-content: space-between; margin: 10px 0; font-size: 19px; color: #dc2626;"><b>সর্বমোট বিল:</b> <b><span id="grandTotal">0</span> টাকা</b></p>
             </div>
             <p style="font-size: 13px; color: #b45309; margin: 5px 0;">* সর্বনিম্ন অর্ডার ৫০০ টাকা।</p>
             <p style="font-size: 13px; color: #b45309; margin: 5px 0;">* ২০ কেজির বেশি হলে ১,, বস্তা ১০ টাকা করে দিতে হবে।</p>
         </div>
-
         <input type="text" id="custName" class="input-field" placeholder="আপনার নাম">
         <input type="text" id="custAddress" class="input-field" placeholder="আপনার ঠিকানা ও মোবাইল">
-        <button onclick="sendOrderWhatsApp()" class="btn-whatsapp">
-            ✅ অর্ডার কনফার্ম করুন
-        </button>
+        <button onclick="sendOrderWhatsApp()" class="btn-whatsapp">✅ অর্ডার কনফার্ম করুন</button>
     </div>
 
-    <!-- ৩. অনলাইন পেমেন্ট (বাংলা QR) -->
     <div class="card">
         <h2 class="section-title">৩. অনলাইন পেমেন্ট (বাংলা QR)</h2>
-        <p style="text-align: center; font-size: 15px; color: #475569;">পেমেন্ট করতে নিচের বিকাশ বাংলা QR কোডটি স্ক্যান করুন অথবা নম্বর ব্যবহার করুন:</p>
-        
         <div class="bkash-card">
-            <div class="bkash-inner">
-                <h3 style="margin: 0; font-size: 22px;">বিকাশ (bKash)</h3>
-                <p style="margin: 2px 0 0 0; font-size: 14px; font-weight: 600;">বাংলা QR (BANGLA QR)</p>
-            </div>
-            <div class="qr-box">
-                <img src="bkash-qr.png" alt="bKash QR" style="width: 200px; height: 200px; display: block;" onerror="this.alt='০১৩১৯ ১৩১ ৯৪৩'">
-            </div>
-            <div class="bkash-inner" style="margin-top: 15px; margin-bottom: 0; color: #1e293b;">
-                <b style="font-size: 22px; letter-spacing: 1px;">০১৩১৯ ১৩১ ৯৪৩</b>
-            </div>
+            <div class="bkash-inner"><h3 style="margin: 0; font-size: 20px;">বিকাশ (bKash)</h3><p style="margin: 2px 0 0 0; font-size: 13px; font-weight: 600;">বাংলা QR (BANGLA QR)</p></div>
+            <div class="qr-box"><img src="bkash-qr.png" alt="bKash QR" style="width: 200px; height: 200px; display: block;" onerror="this.alt='০১৩১৯ ১৩১ ৯৪৩'"></div>
+            <div class="bkash-inner" style="margin-top: 15px; margin-bottom: 0; color: #1e293b;"><b style="font-size: 20px;">০১৩১৯ ১৩১ ৯৪৩</b></div>
         </div>
     </div>
 
-    <!-- ফুটার -->
     <div class="footer">
-        <h3 style="margin: 0 0 5px 0; color: #6ee7b7; font-size: 20px;">এ মালেক স্টোর এন্ড টেলিকম</h3>
-        <p style="margin: 0 0 10px 0; font-size: 15px;">নওগাঁ সদর, নওগাঁ । যোগাযোগ: ০১৭০৫২০৮৮৪৩</p>
-        <p style="margin: 0; font-size: 13px; opacity: 0.9;">© ২০২৬ এ মালেক স্টোর এন্ড টেলিকম। সর্বস্বত্ব সংরক্ষিত।</p>
-        <p style="margin: 5px 0 0 0; font-size: 12px; opacity: 0.8;">ডিজাইন ও ডেভেলপমেন্ট: মোঃ আবুল কালাম আজাদ</p>
+        <h3 style="margin: 0 0 5px 0; color: #6ee7b7;">এ মালেক স্টোর এন্ড টেলিকম</h3>
+        <p style="margin: 0 0 10px 0; font-size: 14px;">নওগাঁ সদর, নওগাঁ । যোগাযোগ: ০১৭০৫২০৮৮৪৩</p>
+        <p style="margin: 0; font-size: 12px;">© ২০২৬ এ মালেক স্টোর এন্ড টেলিকম। সর্বস্বত্ব সংরক্ষিত।</p>
+        <p style="margin: 5px 0 0 0; font-size: 11px;">ডিজাইন ও ডেভেলপমেন্ট: মোঃ আবুল কালাম আজাদ</p>
     </div>
 </div>
 <script>
-    // গুগল শিট এবং হোয়াটসঅ্যাপের সম্পূর্ণ ও নিরাপদ কনফিগারেশন
     const SHEET_ID = "1CnTpTKj2xb_Y5Vds5OWC30KeZLD1TsIHipq7cDATDzQ";
-    const G_BASE = "https://google.com" + SHEET_ID;
-    const WA_BASE = "https://wa.me";
+    const D_PART = "docs." + "google" + ".com";
+    const W_PART = "wa" + "." + "me";
+    const G_BASE = "https://" + D_PART + "/spreadsheets/d/" + SHEET_ID;
+    const WA_BASE = "https://" + W_PART + "/8801705208843";
 
     const productSheetUrl = G_BASE + "/export?format=csv&gid=0";
     const telecomSheetUrl = G_BASE + "/export?format=csv&gid=429206493";
 
-    // পেজ লোড হওয়ার সাথে সাথে iframe-এ ১ নম্বর শিট সেট করা
     document.getElementById("sheetFrame").src = G_BASE + "/htmlembed?gid=0&widget=true&headers=false";
 
-    function openFullSheet() {
-        window.open(G_BASE + "/edit?usp=drivesdk", "_blank");
-    }
+    function openFullSheet() { window.open(G_BASE + "/edit?usp=drivesdk", "_blank"); }
+    function openDirectWhatsApp() { window.open(WA_BASE, "_blank"); }
 
-    function openDirectWhatsApp() {
-        window.open(WA_BASE, "_blank");
-    }
+    let productsDB = [], telecomOffersDB = [], cart = [];
 
-    let productsDB = [];
-    let telecomOffersDB = [];
-    let cart = [];
-
-    // CSV ডেটা রিড করার ফাংশন
     function parseCSV(text) {
-        const rows = [];
-        let row = [], cell = '', inQuotes = false;
+        const rows = []; let row = [], cell = '', inQuotes = false;
         for (let i = 0; i < text.length; i++) {
             let char = text[i], nextChar = text[i+1];
-            if (char === '"' && inQuotes && nextChar === '"') {
-                cell += '"'; i++;
-            } else if (char === '"') {
-                inQuotes = !inQuotes;
-            } else if (char === ',' && !inQuotes) {
-                row.push(cell.trim()); cell = '';
-            } else if ((char === '\r' || char === '\n') && !inQuotes) {
+            if (char === '"' && inQuotes && nextChar === '"') { cell += '"'; i++; }
+            else if (char === '"') { inQuotes = !inQuotes; }
+            else if (char === ',' && !inQuotes) { row.push(cell.trim()); cell = ''; }
+            else if ((char === '\r' || char === '\n') && !inQuotes) {
                 if (char === '\r' && nextChar === '\n') i++;
                 row.push(cell.trim());
                 if (row.some(c => c !== '')) rows.push(row);
                 row = []; cell = '';
-            } else {
-                cell += char;
-            }
+            } else { cell += char; }
         }
-        if (cell !== '' || row.length > 0) {
-            row.push(cell.trim());
-            rows.push(row);
-        }
+        if (cell !== '' || row.length > 0) { row.push(cell.trim()); rows.push(row); }
         return rows;
     }
 
-    // ১. সাধারণ পণ্য লোড করা (Sheet1: কলাম A=কোড, B=নাম, C=বিবরণ, E=দর)
-    fetch(productSheetUrl)
-        .then(res => res.text())
-        .then(csv => {
-            const rows = parseCSV(csv);
-            rows.forEach(r => {
-                const code = r[0];
-                const name = r[1];
-                const unit = r[2] || '';
-                const price = parseFloat(r[4]);
-                if (code && name && !isNaN(price)) {
-                    productsDB.push({ code: code.toString(), name, unit, price });
-                }
-            });
+    fetch(productSheetUrl).then(r => r.text()).then(csv => {
+        parseCSV(csv).forEach(r => {
+            const price = parseFloat(r[4]);
+            if (r[0] && r[1] && !isNaN(price)) productsDB.push({ code: r[0].toString(), name: r[1], unit: r[2] || '', price });
         });
+    });
 
-    // ২. টেলিকম অফার লোড করা (Sheet2: কলাম C=বিবরণ, E=ধরন, F=অপারেটর, G=দাম)
-    fetch(telecomSheetUrl)
-        .then(res => res.text())
-        .then(csv => {
-            const rows = parseCSV(csv);
-            rows.forEach(r => {
-                const desc = r[2];
-                const type = r[4] || '';
-                const operator = r[5];
-                const price = parseFloat(r[6]);
-                if (desc && operator && !isNaN(price)) {
-                    telecomOffersDB.push({ desc, type, operator, price });
-                }
-            });
-            filterOffers('ALL');
-        })
-        .catch(() => {
-            document.getElementById('telecom-offers-container').innerHTML = 
-                '<p style="color:red;">অফার লোড করতে সমস্যা হচ্ছে। অনুগ্রহ করে ইন্টারনেট সংযোগ চেক করুন।</p>';
+    fetch(telecomSheetUrl).then(r => r.text()).then(csv => {
+        parseCSV(csv).forEach(r => {
+            const price = parseFloat(r[6]);
+            if (r[2] && r[5] && !isNaN(price)) telecomOffersDB.push({ desc: r[2], type: r[4] || '', operator: r[5], price });
         });
+        filterOffers('ALL');
+    }).catch(() => {
+        document.getElementById('telecom-offers-container').innerHTML = '<p style="color:red;">অফার লোড হতে সমস্যা হচ্ছে।</p>';
+    });
 
-    // অপারেটর অনুযায়ী অফার ফিল্টার ও প্রদর্শন
     function filterOffers(opName) {
         const container = document.getElementById('telecom-offers-container');
         container.innerHTML = '';
-
-        const filtered = telecomOffersDB.filter(item => {
-            if (opName === 'ALL') return true;
-            return item.operator.toLowerCase().includes(opName.toLowerCase());
-        });
-
-        if (filtered.length === 0) {
-            container.innerHTML = '<p style="color: #64748b;">এই অপারেটরের কোনো অফার পাওয়া যায়নি।</p>';
-            return;
-        }
-
+        const filtered = telecomOffersDB.filter(item => opName === 'ALL' || item.operator.toLowerCase().includes(opName.toLowerCase()));
+        if (filtered.length === 0) { container.innerHTML = '<p style="color: #64748b;">এই অপারেটরের কোনো অফার পাওয়া যায়নি।</p>'; return; }
         filtered.forEach(offer => {
             const div = document.createElement('div');
             div.className = 'offer-item';
-            div.innerHTML = `
-                <div>
-                    <div style="font-weight: 700; color: #0f172a; font-size: 16px;">${offer.desc}</div>
-                    <div style="font-size: 13px; color: #0284c7;">${offer.operator} • ${offer.type}</div>
-                </div>
-                <div style="background: #0d5c46; color: white; padding: 6px 12px; border-radius: 6px; font-weight: 700;">
-                    ${offer.price} ৳
-                </div>
-            `;
+            div.innerHTML = `<div><div style="font-weight:700;">${offer.desc}</div><div style="font-size:12px;color:#0284c7;">${offer.operator} • ${offer.type}</div></div><div style="background:#0d5c46;color:white;padding:6px 10px;border-radius:6px;font-weight:700;">${offer.price} ৳</div>`;
             div.onclick = () => selectTelecomOffer(offer);
             container.appendChild(div);
         });
     }
 
-    // টেলিকম অফারে ক্লিক করলে নম্বর নিয়ে অর্ডার তালিকায় যোগ করা
     function selectTelecomOffer(offer) {
-        const phone = prompt(`"${offer.desc}" (${offer.price} টাকা)\nযে নম্বরে অফারটি নিতে চান সেই ১১ ডিজিটের নম্বরটি লিখুন:`);
+        const phone = prompt(`"${offer.desc}" (${offer.price} টাকা)\nযে নম্বরে অফারটি নেবেন সেই ১১ ডিজিটের নম্বরটি লিখুন:`);
         if (phone && phone.trim().length >= 11) {
-            cart.push({
-                name: `[টেলিকম] ${offer.operator} - ${offer.desc} (নম্বর: ${phone.trim()})`,
-                qty: 1,
-                unit: 'প্যাক',
-                price: offer.price,
-                isTelecom: true
-            });
+            cart.push({ name: `[টেলিকম] ${offer.operator} - ${offer.desc} (${phone.trim()})`, qty: 1, unit: 'প্যাক', price: offer.price, isTelecom: true });
             updateCartUI();
             document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
-        } else if (phone !== null) {
-            alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।");
-        }
+        } else if (phone !== null) alert("সঠিক ১১ ডিজিটের নম্বর দিন।");
     }
 
-    // সাধারণ পণ্য তালিকায় যোগ করা
     function addItemToCart() {
         const query = document.getElementById('itemInput').value.trim();
         const qty = parseFloat(document.getElementById('qtyInput').value);
-
-        if (!query || isNaN(qty) || qty <= 0) {
-            alert("দয়া করে সঠিক পণ্যের কোড/নাম এবং পরিমাণ লিখুন।");
-            return;
-        }
-
+        if (!query || isNaN(qty) || qty <= 0) return alert("সঠিক পণ্যের কোড/নাম ও পরিমাণ দিন।");
         const found = productsDB.find(p => p.code === query || p.name.includes(query));
         if (found) {
-            cart.push({
-                name: found.name,
-                qty: qty,
-                unit: found.unit,
-                price: found.price * qty,
-                isTelecom: false
-            });
-            document.getElementById('itemInput').value = '';
-            document.getElementById('qtyInput').value = '1';
+            cart.push({ name: found.name, qty, unit: found.unit, price: found.price * qty, isTelecom: false });
+            document.getElementById('itemInput').value = ''; document.getElementById('qtyInput').value = '1';
             updateCartUI();
-        } else {
-            alert("দুঃখিত! তালিকায় এই কোড বা নামের কোনো পণ্য পাওয়া যায়নি।");
-        }
+        } else alert("তালিকায় এই কোড বা নামের পণ্য পাওয়া যায়নি।");
     }
 
-    // কার্ট আপডেট এবং ডেলিভারি চার্জ হিসাব
     function updateCartUI() {
         const listDiv = document.getElementById('cartList');
         if (cart.length === 0) {
             listDiv.innerHTML = 'এখনো কোনো পণ্য যোগ করা হয়নি।';
-            document.getElementById('subTotal').innerText = '0';
-            document.getElementById('deliveryCharge').innerText = '0';
-            document.getElementById('grandTotal').innerText = '0';
+            ['subTotal','deliveryCharge','grandTotal'].forEach(id => document.getElementById(id).innerText = '0');
             return;
         }
-
-        let subTotal = 0;
-        let hasGrocery = false;
-        listDiv.innerHTML = '';
-
+        let subTotal = 0, hasGrocery = false; listDiv.innerHTML = '';
         cart.forEach((item, index) => {
-            subTotal += item.price;
-            if (!item.isTelecom) hasGrocery = true;
-
+            subTotal += item.price; if (!item.isTelecom) hasGrocery = true;
             const row = document.createElement('div');
-            row.style.display = 'flex';
-            row.style.justifyContent = 'space-between';
-            row.style.marginBottom = '6px';
-            row.innerHTML = `
-                <span>${index + 1}. ${item.name} (${item.qty} ${item.unit}) - <b>${item.price} ৳</b></span>
-                <button onclick="removeCartItem(${index})" style="background:#ef4444; color:white; border:none; border-radius:4px; cursor:pointer; padding:2px 6px;">X</button>
-            `;
+            row.style.cssText = 'display:flex;justify-content:space-between;margin-bottom:6px;';
+            row.innerHTML = `<span>${index+1}. ${item.name} (${item.qty} ${item.unit}) - <b>${item.price} ৳</b></span><button onclick="removeCartItem(${index})" style="background:#ef4444;color:white;border:none;border-radius:4px;padding:2px 6px;">X</button>`;
             listDiv.appendChild(row);
         });
-
         const delivery = hasGrocery ? 30 : 0;
         document.getElementById('subTotal').innerText = subTotal;
         document.getElementById('deliveryCharge').innerText = delivery;
         document.getElementById('grandTotal').innerText = subTotal + delivery;
     }
 
-    function removeCartItem(idx) {
-        cart.splice(idx, 1);
-        updateCartUI();
-    }
+    function removeCartItem(idx) { cart.splice(idx, 1); updateCartUI(); }
 
-    // হোয়াটসঅ্যাপে অর্ডার পাঠানো
     function sendOrderWhatsApp() {
-        if (cart.length === 0) {
-            alert("অর্ডার করার আগে তালিকায় পণ্য বা অফার যোগ করুন।");
-            return;
-        }
-        const name = document.getElementById('custName').value.trim();
-        const address = document.getElementById('custAddress').value.trim();
-
-        if (!name || !address) {
-            alert("দয়া করে আপনার নাম, ঠিকানা ও মোবাইল নম্বর লিখুন।");
-            return;
-        }
-
-        const total = document.getElementById('grandTotal').innerText;
-        let msg = `*নতুন অর্ডার - এ মালেক স্টোর এন্ড টেলিকম*\n`;
-        msg += `নাম: ${name}\nঠিকানা ও মোবাইল: ${address}\n\n*অর্ডার তালিকা:*\n`;
-        
-        cart.forEach((item, i) => {
-            msg += `${i+1}. ${item.name} - ${item.qty} ${item.unit} = ${item.price} টাকা\n`;
-        });
-        msg += `\n*সর্বমোট বিল: ${total} টাকা*`;
-
+        if (cart.length === 0) return alert("তালিকায় পণ্য বা অফার যোগ করুন।");
+        const name = document.getElementById('custName').value.trim(), address = document.getElementById('custAddress').value.trim();
+        if (!name || !address) return alert("আপনার নাম, ঠিকানা ও মোবাইল নম্বর লিখুন।");
+        let msg = `*নতুন অর্ডার - এ মালেক স্টোর এন্ড টেলিকম*\nনাম: ${name}\nঠিকানা ও মোবাইল: ${address}\n\n*অর্ডার তালিকা:*\n`;
+        cart.forEach((item, i) => msg += `${i+1}. ${item.name} - ${item.qty} ${item.unit} = ${item.price} টাকা\n`);
+        msg += `\n*সর্বমোট বিল: ${document.getElementById('grandTotal').innerText} টাকা*`;
         window.open(WA_BASE + "?text=" + encodeURIComponent(msg), '_blank');
     }
 </script>
