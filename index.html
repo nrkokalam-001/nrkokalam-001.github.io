@@ -286,7 +286,36 @@
     💬 হোয়াটসঅ্যাপে যোগাযোগ করুন (০১৭০৫-২০৮৮৪৩)
 </a>
         </div>
-    </section>
+    </section><!-- টেলিকম ও ড্রাইভ অফার বক্স -->
+<div class="card" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 2px solid #0284c7; border-radius: 12px; padding: 18px; margin: 20px 0; box-shadow: 0 4px 10px rgba(2,132,199,0.1);">
+  <h2 style="color: #0369a1; margin-top: 0; font-size: 1.3rem;">📱 টেলিকম, মিনিট, MB ও ড্রাইভ অফার</h2>
+  <p style="color: #334155; font-size: 0.9rem; margin-bottom: 12px;">অপারেটর বেছে নিয়ে অফারের উপর ক্লিক করুন এবং যে নম্বরে অফার নেবেন তা দিয়ে অর্ডার করুন (ডেলিভারি চার্জ ফ্রি!):</p>
+  
+  <!-- অপারেটর ফিল্টার বাটন -->
+  <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;">
+    <button type="button" onclick="renderTelecomOffers('ALL')" style="background:#0f172a; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:0.85rem; cursor:pointer;">সব অফার</button>
+    <button type="button" onclick="renderTelecomOffers('GP')" style="background:#0078cf; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:0.85rem; cursor:pointer;">GP (গ্রামীণফোন)</button>
+    <button type="button" onclick="renderTelecomOffers('Robi')" style="background:#e11d48; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:0.85rem; cursor:pointer;">Robi (রবি)</button>
+    <button type="button" onclick="renderTelecomOffers('Banglalink')" style="background:#ea580c; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:0.85rem; cursor:pointer;">Banglalink</button>
+    <button type="button" onclick="renderTelecomOffers('Cirkle')" style="background:#7c3aed; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:0.85rem; cursor:pointer;">Cirkle / Airtel</button>
+  </div>
+
+  <!-- অফার তালিকা -->
+  <div id="telecomOfferList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; max-height: 360px; overflow-y: auto; padding: 4px;">
+    <p style="color:#64748b;">অফার লোড হচ্ছে...</p>
+  </div>
+
+  <!-- সিলেক্ট করা অফার অর্ডার করার বক্স -->
+  <div id="telecomOrderBox" style="display:none; background:#ffffff; border: 2px solid #0284c7; padding: 14px; border-radius: 10px; margin-top: 14px;">
+    <div id="selectedOfferText" style="font-weight: bold; color: #0f172a; margin-bottom: 8px; font-size: 0.95rem;"></div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <input type="tel" id="telecomPhone" placeholder="যে নম্বরে অফার নেবেন (০১...)" style="flex: 1; min-width: 180px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem;">
+      <button type="button" onclick="addTelecomToCart()" style="background: #16a34a; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: bold; cursor: pointer;">+ তালিকায় যোগ করুন</button>
+    </div>
+  </div>
+</div>
+
+
 
     <!-- হোয়াটসঅ্যাপ অর্ডার তালিকা তৈরির ফর্ম -->
     <section class="card">
@@ -368,6 +397,8 @@ const BOT_TOKEN = '9158662353:AAHdF4eKy70ja5Z4UZmRFCiCD07VZUh-dEk';
 const CHAT_ID = '9232067682';
 
 let products = [];
+let telecomOffers = [];
+let selectedOffer = null;
 let cart = [];
 
 function toEngNum(str) {
@@ -375,11 +406,19 @@ function toEngNum(str) {
   return str.toString().replace(/[০-৯]/g, d => bn.indexOf(d));
 }
 
+function isTelecomItem(unit, company) {
+  const u = (unit || '').toLowerCase();
+  const c = (company || '').toLowerCase();
+  return u.includes('মিনিট') || u.includes('mb') || u.includes('gb') || u.includes('কম্বো') || u.includes('কল রেট') || u.includes('ড্রাইভ') ||
+         c.includes('gp') || c.includes('robi') || c.includes('banglalink') || c.includes('cirkle') || c.includes('airtel');
+}
+
 window.handleSheetData = function(json) {
   try {
     const rows = json.table.rows;
     const datalist = document.getElementById('sheetProducts');
     products = [];
+    telecomOffers = [];
     if (datalist) datalist.innerHTML = '';
 
     rows.forEach(r => {
@@ -397,9 +436,12 @@ window.handleSheetData = function(json) {
           let fullLabel = code ? `${code} - ${name}` : name;
           if (company) fullLabel += ` (${company})`;
 
-          products.push({ code: code, label: fullLabel, name: name, unit: unit, price: price });
+          let itemObj = { code: code, label: fullLabel, name: name, unit: unit, company: company, price: price };
+          products.push(itemObj);
 
-          if (datalist) {
+          if (isTelecomItem(unit, company)) {
+            telecomOffers.push(itemObj);
+          } else if (datalist) {
             let option = document.createElement('option');
             option.value = fullLabel;
             datalist.appendChild(option);
@@ -407,10 +449,79 @@ window.handleSheetData = function(json) {
         }
       }
     });
+
+    renderTelecomOffers('ALL');
   } catch (e) {
     console.error("ডেটা প্রসেস করতে সমস্যা:", e);
   }
 };
+
+function renderTelecomOffers(operator) {
+  const container = document.getElementById('telecomOfferList');
+  if (!container) return;
+
+  let filtered = telecomOffers;
+  if (operator !== 'ALL') {
+    filtered = telecomOffers.filter(o => o.company.toLowerCase().includes(operator.toLowerCase()));
+  }
+
+  if (!filtered.length) {
+    container.innerHTML = '<p style="color:#64748b;">এই অপারেটরের কোনো অফার পাওয়া যায়নি।</p>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(o => {
+    let isDrive = o.unit.includes('ড্রাইভ');
+    let badgeBg = isDrive ? '#fef08a' : '#e0f2fe';
+    let badgeColor = isDrive ? '#854d0e' : '#0369a1';
+    return `
+      <div onclick="selectTelecomOffer('${o.code}')" style="background:#ffffff; border:1px solid #bae6fd; border-radius:8px; padding:10px; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span style="font-size:0.75rem; font-weight:bold; color:#475569;">${o.company}</span>
+            <span style="font-size:0.7rem; background:${badgeBg}; color:${badgeColor}; padding:2px 6px; border-radius:4px; font-weight:bold;">${o.unit}</span>
+          </div>
+          <div style="font-weight:bold; color:#0f172a; font-size:0.9rem; margin-bottom:6px;">${o.name}</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px dashed #e2e8f0; padding-top:6px;">
+          <span style="color:#16a34a; font-weight:bold; font-size:1rem;">${o.price}৳</span>
+          <span style="background:#0284c7; color:#fff; font-size:0.75rem; padding:4px 8px; border-radius:4px;">অর্ডার করুন</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function selectTelecomOffer(code) {
+  selectedOffer = telecomOffers.find(o => o.code === code);
+  if (!selectedOffer) return;
+
+  const box = document.getElementById('telecomOrderBox');
+  const txt = document.getElementById('selectedOfferText');
+  txt.innerText = `নির্বাচিত অফার: ${selectedOffer.company} - ${selectedOffer.name} (${selectedOffer.price}৳)`;
+  box.style.display = 'block';
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function addTelecomToCart() {
+  if (!selectedOffer) return alert("আগে একটি অফার সিলেক্ট করুন!");
+  let phone = toEngNum(document.getElementById('telecomPhone').value.trim());
+  if (phone.length < 11) {
+    return alert("দয়া করে ১১ ডিজিটের সঠিক মোবাইল নম্বর লিখুন!");
+  }
+
+  cart.push({
+    n: `[সিম অফার] ${selectedOffer.company} - ${selectedOffer.name} (নম্বর: ${phone})`,
+    q: '১ প্যাক',
+    total: selectedOffer.price,
+    isTelecom: true
+  });
+
+  showCart();
+  document.getElementById('telecomPhone').value = '';
+  document.getElementById('telecomOrderBox').style.display = 'none';
+  alert("সিম অফারটি আপনার অর্ডার তালিকায় যোগ হয়েছে! নিচে নাম ও ঠিকানা দিয়ে অর্ডার কনফার্ম করুন।");
+}
 
 document.addEventListener("DOMContentLoaded", function() {
   const parts = ["https://docs", "google", "com/spreadsheets/d/"];
@@ -472,7 +583,7 @@ function addItem() {
   let unitPrice = found.price;
   let itemTotal = Math.round(unitPrice * qty);
 
-  cart.push({ n: displayName, q: `${qty} ${unit}`, total: itemTotal });
+  cart.push({ n: displayName, q: `${qty} ${unit}`, total: itemTotal, isTelecom: isTelecomItem(found.unit, found.company) });
   showCart();
 
   document.getElementById('itemName').value = "";
@@ -502,7 +613,8 @@ function showCart() {
     l.innerHTML = '<li style="color:#64748b;">এখনো কোনো পণ্য যোগ করা হয়নি।</li>';
   }
 
-  let delivery = cart.length > 0 ? DELIVERY_FEE : 0;
+  let hasGrocery = cart.some(x => !x.isTelecom);
+  let delivery = (cart.length > 0 && hasGrocery) ? DELIVERY_FEE : 0;
   let grandTotal = subTotal + delivery;
 
   document.getElementById('sub-total').innerText = subTotal;
@@ -511,11 +623,14 @@ function showCart() {
 }
 
 function confirmOrderDirect() {
-  if (!cart.length) return alert("আগে পণ্য যোগ করুন!");
+  if (!cart.length) return alert("আগে পণ্য বা অফার যোগ করুন!");
 
+  let hasGrocery = cart.some(x => !x.isTelecom);
+  let groceryTotal = cart.filter(x => !x.isTelecom).reduce((sum, x) => sum + x.total, 0);
   let subTotal = parseFloat(document.getElementById('sub-total').innerText);
-  if (subTotal < MIN_ORDER_AMOUNT) {
-    return alert(`দুঃখিত! সর্বনিম্ন ${MIN_ORDER_AMOUNT} টাকার পণ্য অর্ডার করতে হবে। আপনার বর্তমান অর্ডার ${subTotal} টাকা।`);
+
+  if (hasGrocery && groceryTotal < MIN_ORDER_AMOUNT) {
+    return alert(`দুঃখিত! মুদি ও সাধারণ পণ্যের ক্ষেত্রে সর্বনিম্ন ${MIN_ORDER_AMOUNT} টাকার অর্ডার করতে হবে। আপনার বর্তমান মুদি পণ্যের অর্ডার ${groceryTotal} টাকা।`);
   }
 
   let cname = document.getElementById('customerName').value.trim();
@@ -530,7 +645,7 @@ function confirmOrderDirect() {
 
   let msg = "🛒 নতুন অর্ডার (এ মালেক স্টোর এন্ড টেলিকম)\n\n";
   msg += cart.map((x, i) => `${i+1}. ${x.n} (${x.q}) = ${x.total}৳`).join('\n');
-  msg += `\n\nপণ্যের দাম: ${subTotal} টাকা`;
+  msg += `\n\nমোট দাম: ${subTotal} টাকা`;
   msg += `\nডেলিভারি চার্জ: ${delivery} টাকা`;
   msg += `\nসর্বমোট বিল: ${total} টাকা`;
   msg += `\n\n👤 কাস্টমারের নাম: ${cname}`;
@@ -540,31 +655,6 @@ function confirmOrderDirect() {
   btn.innerText = "অর্ডার কনফার্ম হচ্ছে, অপেক্ষা করুন...";
   btn.disabled = true;
 
-  const tgParts = ["https://api", "telegram", "org/bot"];
-  const tgUrl = `${tgParts[0]}.${tgParts[1]}.${tgParts[2]}${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(msg)}`;
-
-  fetch(tgUrl)
-    .then(res => res.json())
-    .then(data => {
-      if (data.ok) {
-        alert(`ধন্যবাদ ${cname}! আপনার অর্ডারটি সফলভাবে কনফার্ম হয়েছে।\n\nসর্বমোট বিল: ${total} টাকা।\nশীঘ্রই আপনার সাথে যোগাযোগ করা হবে।`);
-        cart = [];
-        showCart();
-        document.getElementById('customerName').value = "";
-        document.getElementById('customerAddress').value = "";
-      } else {
-        alert("অর্ডার পাঠাতে সমস্যা হয়েছে! দয়া করে আবার চেষ্টা করুন।");
-      }
-    })
-    .catch(() => {
-      alert("নেটওয়ার্ক সমস্যার কারণে অর্ডার পাঠানো যায়নি। আবার চেষ্টা করুন।");
-    })
-    .finally(() => {
-      btn.innerText = "✅ অর্ডার কনফার্ম করুন";
-      btn.disabled = false;
-    });
-}
-</script>
 
 
 </div><!-- কপিরাইট এবং ফুটার সেকশন -->
