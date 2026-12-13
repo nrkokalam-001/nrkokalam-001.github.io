@@ -13,6 +13,7 @@
         .welcome-box h1 { margin: 0 0 10px 0; font-size: 24px; }
         .section-title { color: #0d5c46; font-size: 20px; font-weight: 700; margin-top: 0; margin-bottom: 15px; text-align: center; }
         .btn-green { display: block; width: 100%; background-color: #166552; color: white; text-align: center; padding: 12px; border-radius: 8px; font-weight: 600; font-size: 16px; border: none; cursor: pointer; }
+        .btn-blue { display: block; width: 100%; background-color: #0284c7; color: white; text-align: center; padding: 12px; border-radius: 8px; font-weight: 600; font-size: 16px; border: none; cursor: pointer; }
         .whatsapp-box { background-color: #fff5f5; border: 1px solid #fed7d7; text-align: center; padding: 15px; border-radius: 10px; }
         .btn-whatsapp { background-color: #25d366; color: white; display: block; padding: 14px; border-radius: 8px; font-size: 17px; font-weight: 700; margin-top: 10px; cursor: pointer; border: none; width: 100%; }
         .telecom-card { border: 2px solid #0284c7; background-color: #f0f9ff; }
@@ -26,6 +27,7 @@
         .input-field { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
         .summary-box { background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; margin: 15px 0; }
         .selected-list { border-left: 4px solid #0d5c46; padding-left: 10px; margin-bottom: 15px; color: #475569; }
+        .success-banner { display: none; background-color: #dcfce7; border: 2px solid #16a34a; color: #14532d; padding: 15px; border-radius: 10px; text-align: center; margin-top: 15px; font-weight: 600; }
         .bkash-card { background-color: #e2136e; color: white; padding: 20px; border-radius: 15px; text-align: center; }
         .bkash-inner { background: white; color: #e2136e; padding: 12px; border-radius: 10px; margin-bottom: 15px; }
         .qr-box { background: white; padding: 15px; border-radius: 10px; display: inline-block; }
@@ -46,45 +48,40 @@
 
     <!-- ১. সাধারণ পণ্যের তালিকা (Sheet1) -->
     <div class="card">
-        <h2 class="section-title">১. পণ্য ও অফারের তালিকা</h2>
+        <h2 class="section-title">১. নিত্যপ্রয়োজনীয় পণ্যের তালিকা</h2>
         <button onclick="openFullSheet()" class="btn-green" style="margin-bottom: 15px;">📄 গুগল শিট বড় করে দেখুন</button>
         <iframe id="sheetFrame" width="100%" height="380" style="border: 1px solid #cbd5e1; border-radius: 8px;"></iframe>
     </div>
 
-    <!-- সরাসরি হোয়াটসঅ্যাপ যোগাযোগ -->
-    <div class="card whatsapp-box">
-        <p style="color: #b91c1c; font-weight: 600; font-size: 15px; margin-top: 0;">যাদের মোবাইলে গুগল শিটটি খুলছে না বা দেখতে সমস্যা হচ্ছে, তারা সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন:</p>
-        <button onclick="openDirectWhatsApp()" class="btn-whatsapp">💬 হোয়াটসঅ্যাপে যোগাযোগ করুন<br>(০১৭০৫-২০৮৮৪৩)</button>
-    </div>
-
-    <!-- ২. অনলাইনে অর্ডার তালিকা তৈরি করুন -->
-    <div class="card" id="order-section">
-        <h2 class="section-title">২. অনলাইনে অর্ডার তালিকা তৈরি করুন</h2>
-        <p style="font-size: 14px; color: #475569;">উপরের তালিকা থেকে পণ্যের <b>কোড বা নাম</b> (যেমন: 1 বা তৈল) অথবা নিচের সিম অফারের কোড (যেমন: T1) লিখে যোগ করুন:</p>
-        <input type="text" id="itemInput" class="input-field" placeholder="কোড বা নাম লিখুন (যেমন: 1, তৈল বা T1)">
-        <input type="number" id="qtyInput" class="input-field" value="1" min="1" placeholder="পরিমাণ (কেজি/পিস)">
-        <button onclick="addItemToCart()" class="btn-green">+ তালিকায় যোগ করুন</button>
+    <!-- ১ম অর্ডার ঘর: শুধুমাত্র মুদি ও সাধারণ পণ্যের জন্য -->
+    <div class="card" id="grocery-order-section">
+        <h2 class="section-title">🛒 পণ্যের অর্ডার তালিকা তৈরি করুন</h2>
+        <p style="font-size: 14px; color: #475569;">উপরের তালিকা থেকে পণ্যের <b>কোড বা নাম</b> এবং <b>পরিমাণ</b> লিখে যোগ করুন:</p>
+        <input type="text" id="gItemInput" class="input-field" placeholder="পণ্যের কোড বা নাম লিখুন (যেমন: 1 বা তৈল)">
+        <input type="number" id="gQtyInput" class="input-field" value="1" min="1" placeholder="পরিমাণ (কেজি/পিস)">
+        <button onclick="addGroceryToCart()" class="btn-green">+ পণ্যের তালিকায় যোগ করুন</button>
         
         <div class="summary-box">
-            <h3 style="margin-top: 0; color: #0d5c46;">🛒 নির্বাচিত পণ্যসমূহ:</h3>
-            <div id="cartList" class="selected-list">এখনো কোনো পণ্য যোগ করা হয়নি।</div>
+            <h3 style="margin-top: 0; color: #0d5c46;">📋 নির্বাচিত পণ্যের বিবরণ:</h3>
+            <div id="gCartList" class="selected-list">এখনো কোনো পণ্য যোগ করা হয়নি।</div>
             <div style="border-top: 1px dashed #cbd5e1; padding-top: 10px;">
-                <p style="display: flex; justify-content: space-between; margin: 5px 0;"><span>পণ্যের মোট দাম:</span> <b><span id="subTotal">0</span> টাকা</b></p>
-                <p style="display: flex; justify-content: space-between; margin: 5px 0;"><span>ডেলিভারি চার্জ (নওগাঁ সদর):</span> <b><span id="deliveryCharge">0</span> টাকা</b></p>
-                <p style="display: flex; justify-content: space-between; margin: 10px 0; font-size: 19px; color: #dc2626;"><b>সর্বমোট বিল:</b> <b><span id="grandTotal">0</span> টাকা</b></p>
+                <p style="display: flex; justify-content: space-between; margin: 5px 0;"><span>পণ্যের মোট দাম:</span> <b><span id="gSubTotal">0</span> টাকা</b></p>
+                <p style="display: flex; justify-content: space-between; margin: 5px 0;"><span>ডেলিভারি চার্জ (নওগাঁ সদর):</span> <b><span id="gDelivery">0</span> টাকা</b></p>
+                <p style="display: flex; justify-content: space-between; margin: 10px 0; font-size: 19px; color: #dc2626;"><b>সর্বমোট বিল:</b> <b><span id="gGrandTotal">0</span> টাকা</b></p>
             </div>
             <p style="font-size: 13px; color: #b45309; margin: 5px 0;">* সর্বনিম্ন অর্ডার ৫০০ টাকা।</p>
             <p style="font-size: 13px; color: #b45309; margin: 5px 0;">* ২০ কেজির বেশি হলে ১,, বস্তা ১০ টাকা করে দিতে হবে।</p>
         </div>
 
-        <input type="text" id="custName" class="input-field" placeholder="আপনার নাম">
-        <input type="text" id="custAddress" class="input-field" placeholder="আপনার ঠিকানা ও মোবাইল">
-        <button onclick="sendOrder()" class="btn-whatsapp">✅ অর্ডার কনফার্ম করুন</button>
+        <input type="text" id="gCustName" class="input-field" placeholder="আপনার নাম">
+        <input type="text" id="gCustAddress" class="input-field" placeholder="আপনার ঠিকানা ও মোবাইল নম্বর">
+        <button id="gOrderBtn" onclick="submitGroceryOrder()" class="btn-whatsapp">✅ পণ্যের অর্ডার কনফার্ম করুন</button>
+        <div id="gSuccessMsg" class="success-banner"></div>
     </div>
-    <!-- সিমের অফার ঘর (পেমেন্টের ঠিক উপরে এবং কোডসহ) -->
+    <!-- সিমের অফার ঘর (Sheet2 থেকে লোড হবে) -->
     <div class="card telecom-card">
-        <h2 class="section-title" style="color: #0369a1; text-align: left;">📱 টেলিকম, মিনিট, MB ও ড্রাইভ অফার</h2>
-        <p style="font-size: 14px; color: #334155;">অফারের উপর ক্লিক করুন অথবা উপরের অর্ডার বক্সে অফারের কোড (যেমন: <b>T1, T2</b>) লিখে অর্ডার করুন (ডেলিভারি চার্জ ফ্রি!):</p>
+        <h2 class="section-title" style="color: #0369a1; text-align: left;">📱 ২. টেলিকম, মিনিট, MB ও ড্রাইভ অফার</h2>
+        <p style="font-size: 14px; color: #334155;">অফারের উপর ক্লিক করুন অথবা নিচের অর্ডার বক্সে অফারের কোড (যেমন: <b>T1, T2</b>) লিখে অর্ডার করুন:</p>
         <div class="op-buttons">
             <button class="op-btn btn-all" onclick="filterOffers('ALL')">সব অফার</button>
             <button class="op-btn btn-gp" onclick="filterOffers('GP')">GP (গ্রামীণফোন)</button>
@@ -93,6 +90,29 @@
             <button class="op-btn btn-airtel" onclick="filterOffers('Airtel')">Cirkle / Airtel</button>
         </div>
         <div id="telecom-offers-container" class="offer-grid"><p style="color: #64748b;">অফার লোড হচ্ছে...</p></div>
+    </div>
+
+    <!-- ২য় অর্ডার ঘর: শুধুমাত্র সিমের অফারের জন্য -->
+    <div class="card telecom-card" id="telecom-order-section" style="background-color: #fff;">
+        <h2 class="section-title" style="color: #0369a1;">📲 সিম অফারের অর্ডার বক্স</h2>
+        <p style="font-size: 14px; color: #475569;">উপরের তালিকা থেকে অফারের <b>কোড</b> (যেমন: T1) এবং যে নম্বরে অফার নেবেন তা লিখুন:</p>
+        <input type="text" id="tCodeInput" class="input-field" placeholder="অফারের কোড লিখুন (যেমন: T1)">
+        <input type="tel" id="tPhoneInput" class="input-field" placeholder="যে নম্বরে অফার নেবেন (১১ ডিজিট)">
+        <button onclick="addTelecomByCode()" class="btn-blue">+ অফার তালিকায় যোগ করুন</button>
+
+        <div class="summary-box" style="border-color: #bae6fd;">
+            <h3 style="margin-top: 0; color: #0369a1;">📋 নির্বাচিত অফারের বিবরণ:</h3>
+            <div id="tCartList" class="selected-list" style="border-left-color: #0284c7;">এখনো কোনো অফার যোগ করা হয়নি।</div>
+            <div style="border-top: 1px dashed #cbd5e1; padding-top: 10px;">
+                <p style="display: flex; justify-content: space-between; margin: 5px 0;"><span>ডেলিভারি চার্জ:</span> <b style="color: #16a34a;">ফ্রি (০ টাকা)</b></p>
+                <p style="display: flex; justify-content: space-between; margin: 10px 0; font-size: 19px; color: #dc2626;"><b>সর্বমোট অফার বিল:</b> <b><span id="tGrandTotal">0</span> টাকা</b></p>
+            </div>
+        </div>
+
+        <input type="text" id="tCustName" class="input-field" placeholder="আপনার নাম (ঐচ্ছিক)">
+        <input type="text" id="tCustContact" class="input-field" placeholder="আপনার যোগাযোগের মোবাইল নম্বর">
+        <button id="tOrderBtn" onclick="submitTelecomOrder()" class="btn-whatsapp">✅ সিম অফার অর্ডার কনফার্ম করুন</button>
+        <div id="tSuccessMsg" class="success-banner"></div>
     </div>
 
     <!-- ৩. অনলাইন পেমেন্ট (বাংলা QR) -->
@@ -105,7 +125,12 @@
         </div>
     </div>
 
-    <!-- ফুটার -->
+    <!-- সরাসরি হোয়াটসঅ্যাপ ও ফুটার -->
+    <div class="card whatsapp-box">
+        <p style="color: #b91c1c; font-weight: 600; font-size: 15px; margin-top: 0;">যেকোনো প্রয়োজনে সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন:</p>
+        <button onclick="openDirectWhatsApp()" class="btn-whatsapp">💬 হোয়াটসঅ্যাপে যোগাযোগ করুন (০১৭০৫-২০৮৮৪৩)</button>
+    </div>
+
     <div class="footer">
         <h3 style="margin: 0 0 5px 0; color: #6ee7b7;">এ মালেক স্টোর এন্ড টেলিকম</h3>
         <p style="margin: 0 0 10px 0; font-size: 14px;">নওগাঁ সদর, নওগাঁ । যোগাযোগ: ০১৭০৫২০৮৮৪৩</p>
@@ -131,7 +156,8 @@
     function openFullSheet() { window.open(G_BASE + "/edit?usp=drivesdk", "_blank"); }
     function openDirectWhatsApp() { window.open(WA_BASE, "_blank"); }
 
-    let productsDB = [], telecomOffersDB = [], cart = [];
+    let productsDB = [], telecomOffersDB = [];
+    let groceryCart = [], telecomCart = [];
 
     function toEnglishDigits(str) {
         if (!str) return "";
@@ -164,25 +190,25 @@
         return rows;
     }
 
-    // ১ নম্বর শিট থেকে পণ্য লোড (স্মার্ট কলাম ডিটেকশনসহ)
+    // ১ নম্বর শিট থেকে পণ্য লোড করা (সব কলাম চেক করে দাম বের করবে)
     fetch(productSheetUrl).then(r => r.text()).then(csv => {
         parseCSV(csv).forEach((r, idx) => {
-            if (idx === 0) return; // হেডার সারি বাদ
+            if (idx === 0) return;
             const rawCode = toEnglishDigits(r[0]).trim();
             const name = r[1] ? r[1].trim() : '';
             const unit = r[2] ? r[2].trim() : '';
-            // কলাম E(4), D(3), বা F(5) যেকোনো জায়গা থেকে দাম খুঁজে নেবে
-            let price = extractNumber(r[4]);
-            if (isNaN(price)) price = extractNumber(r[3]);
-            if (isNaN(price)) price = extractNumber(r[5]);
-
-            if (rawCode && name && !isNaN(price) && price > 0) {
+            let price = NaN;
+            for (let c = 3; c < r.length; c++) {
+                let p = extractNumber(r[c]);
+                if (!isNaN(p) && p > 0) { price = p; break; }
+            }
+            if (rawCode && name && !isNaN(price)) {
                 productsDB.push({ code: rawCode, name, unit, price });
             }
         });
     });
 
-    // ২ নম্বর শিট থেকে টেলিকম অফার লোড (প্রতিটি অফারের জন্য অটো কোড T1, T2... তৈরি হবে)
+    // ২ নম্বর শিট থেকে সিম অফার লোড করা
     fetch(telecomSheetUrl).then(r => r.text()).then(csv => {
         let tCount = 1;
         parseCSV(csv).forEach(r => {
@@ -198,10 +224,50 @@
             }
         });
         filterOffers('ALL');
-    }).catch(() => {
-        document.getElementById('telecom-offers-container').innerHTML = '<p style="color:red;">অফার লোড হতে সমস্যা হচ্ছে।</p>';
     });
 
+    // ১ম অর্ডার ঘর: সাধারণ পণ্য যোগ করা
+    function addGroceryToCart() {
+        const rawQuery = document.getElementById('gItemInput').value.trim();
+        const query = toEnglishDigits(rawQuery).toUpperCase();
+        const qty = parseFloat(toEnglishDigits(document.getElementById('gQtyInput').value));
+
+        if (!query || isNaN(qty) || qty <= 0) return alert("সঠিক পণ্যের কোড/নাম ও পরিমাণ দিন।");
+        const found = productsDB.find(p => p.code.toUpperCase() === query || p.name.toLowerCase().includes(rawQuery.toLowerCase()));
+        
+        if (found) {
+            groceryCart.push({ code: found.code, name: found.name, qty, unit: found.unit, unitPrice: found.price, total: found.price * qty });
+            document.getElementById('gItemInput').value = '';
+            document.getElementById('gQtyInput').value = '1';
+            updateGroceryUI();
+        } else {
+            alert("তালিকায় এই কোড বা নামের পণ্য পাওয়া যায়নি।");
+        }
+    }
+
+    function updateGroceryUI() {
+        const listDiv = document.getElementById('gCartList');
+        if (groceryCart.length === 0) {
+            listDiv.innerHTML = 'এখনো কোনো পণ্য যোগ করা হয়নি।';
+            ['gSubTotal','gDelivery','gGrandTotal'].forEach(id => document.getElementById(id).innerText = '0');
+            return;
+        }
+        let subTotal = 0; listDiv.innerHTML = '';
+        groceryCart.forEach((item, i) => {
+            subTotal += item.total;
+            const row = document.createElement('div');
+            row.style.cssText = 'display:flex;justify-content:space-between;margin-bottom:6px;';
+            row.innerHTML = `<span>${i+1}. [কোড: ${item.code}] ${item.name} (${item.qty} ${item.unit} × ${item.unitPrice}৳) = <b>${item.total} ৳</b></span><button onclick="removeGrocery(${i})" style="background:#ef4444;color:white;border:none;border-radius:4px;padding:2px 6px;">X</button>`;
+            listDiv.appendChild(row);
+        });
+        const delivery = 30;
+        document.getElementById('gSubTotal').innerText = subTotal;
+        document.getElementById('gDelivery').innerText = delivery;
+        document.getElementById('gGrandTotal').innerText = subTotal + delivery;
+    }
+
+    function removeGrocery(idx) { groceryCart.splice(idx, 1); updateGroceryUI(); }
+    // সিমের অফার ফিল্টার ও প্রদর্শন
     function filterOffers(opName) {
         const container = document.getElementById('telecom-offers-container');
         container.innerHTML = '';
@@ -211,93 +277,132 @@
             const div = document.createElement('div');
             div.className = 'offer-item';
             div.innerHTML = `<div><div><span class="code-badge">${offer.code}</span><span style="font-weight:700;">${offer.desc}</span></div><div style="font-size:12px;color:#0284c7;margin-top:3px;">${offer.operator} • ${offer.type}</div></div><div style="background:#0d5c46;color:white;padding:6px 10px;border-radius:6px;font-weight:700;white-space:nowrap;">${offer.price} ৳</div>`;
-            div.onclick = () => selectTelecomOffer(offer);
+            div.onclick = () => {
+                document.getElementById('tCodeInput').value = offer.code;
+                document.getElementById('telecom-order-section').scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('tPhoneInput').focus();
+            };
             container.appendChild(div);
         });
     }
 
-    function selectTelecomOffer(offer) {
-        const phone = prompt(`"${offer.desc}" (${offer.price} টাকা)\nযে নম্বরে অফারটি নেবেন সেই ১১ ডিজিটের নম্বরটি লিখুন:`);
-        if (phone && phone.trim().length >= 11) {
-            cart.push({ name: `[টেলিকম - ${offer.code}] ${offer.operator} - ${offer.desc} (${phone.trim()})`, qty: 1, unit: 'প্যাক', price: offer.price, isTelecom: true });
-            updateCartUI();
-            document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
-        } else if (phone !== null) alert("সঠিক ১১ ডিজিটের নম্বর দিন।");
-    }
+    // ২য় অর্ডার ঘর: কোড দিয়ে সিম অফার যোগ করা
+    function addTelecomByCode() {
+        const codeQuery = toEnglishDigits(document.getElementById('tCodeInput').value.trim()).toUpperCase();
+        const phone = toEnglishDigits(document.getElementById('tPhoneInput').value.trim());
 
-    // সাধারণ পণ্য ও টেলিকম কোড (T1, T2...) দিয়ে কার্টে যোগ করা
-    function addItemToCart() {
-        const rawQuery = document.getElementById('itemInput').value.trim();
-        const query = toEnglishDigits(rawQuery).toUpperCase();
-        const qty = parseFloat(toEnglishDigits(document.getElementById('qtyInput').value));
+        if (!codeQuery) return alert("অফারের কোড লিখুন (যেমন: T1)।");
+        if (!phone || phone.length < 11) return alert("যে নম্বরে অফার নেবেন সেই ১১ ডিজিটের নম্বরটি লিখুন।");
 
-        if (!query || isNaN(qty) || qty <= 0) return alert("সঠিক পণ্যের কোড/নাম ও পরিমাণ দিন।");
-        
-        // প্রথমে টেলিকম অফারের কোড (যেমন T1, T2) চেক করবে
-        const foundTelecom = telecomOffersDB.find(t => t.code === query);
-        if (foundTelecom) {
-            selectTelecomOffer(foundTelecom);
-            document.getElementById('itemInput').value = '';
-            return;
-        }
-
-        // এরপর ১ নম্বর শিটের সাধারণ পণ্য চেক করবে
-        const found = productsDB.find(p => p.code.toUpperCase() === query || p.name.toLowerCase().includes(rawQuery.toLowerCase()));
-        if (found) {
-            cart.push({ name: found.name, qty, unit: found.unit, price: found.price * qty, isTelecom: false });
-            document.getElementById('itemInput').value = ''; 
-            document.getElementById('qtyInput').value = '1';
-            updateCartUI();
+        const foundOffer = telecomOffersDB.find(t => t.code === codeQuery);
+        if (foundOffer) {
+            telecomCart.push({ code: foundOffer.code, operator: foundOffer.operator, desc: foundOffer.desc, phone: phone, price: foundOffer.price });
+            document.getElementById('tCodeInput').value = '';
+            document.getElementById('tPhoneInput').value = '';
+            updateTelecomUI();
         } else {
-            alert("তালিকায় এই কোড বা নামের পণ্য পাওয়া যায়নি। (লোডকৃত পণ্য: " + productsDB.length + " টি)");
+            alert("সঠিক অফার কোড দিন (যেমন: T1, T2)।");
         }
     }
 
-    function updateCartUI() {
-        const listDiv = document.getElementById('cartList');
-        if (cart.length === 0) {
-            listDiv.innerHTML = 'এখনো কোনো পণ্য যোগ করা হয়নি।';
-            ['subTotal','deliveryCharge','grandTotal'].forEach(id => document.getElementById(id).innerText = '0');
+    function updateTelecomUI() {
+        const listDiv = document.getElementById('tCartList');
+        if (telecomCart.length === 0) {
+            listDiv.innerHTML = 'এখনো কোনো অফার যোগ করা হয়নি।';
+            document.getElementById('tGrandTotal').innerText = '0';
             return;
         }
-        let subTotal = 0, hasGrocery = false; listDiv.innerHTML = '';
-        cart.forEach((item, index) => {
-            subTotal += item.price; if (!item.isTelecom) hasGrocery = true;
+        let total = 0; listDiv.innerHTML = '';
+        telecomCart.forEach((item, i) => {
+            total += item.price;
             const row = document.createElement('div');
             row.style.cssText = 'display:flex;justify-content:space-between;margin-bottom:6px;';
-            row.innerHTML = `<span>${index+1}. ${item.name} (${item.qty} ${item.unit}) - <b>${item.price} ৳</b></span><button onclick="removeCartItem(${index})" style="background:#ef4444;color:white;border:none;border-radius:4px;padding:2px 6px;">X</button>`;
+            row.innerHTML = `<span>${i+1}. [${item.code}] ${item.operator} - ${item.desc} (নম্বর: <b>${item.phone}</b>) = <b>${item.price} ৳</b></span><button onclick="removeTelecom(${i})" style="background:#ef4444;color:white;border:none;border-radius:4px;padding:2px 6px;">X</button>`;
             listDiv.appendChild(row);
         });
-        const delivery = hasGrocery ? 30 : 0;
-        document.getElementById('subTotal').innerText = subTotal;
-        document.getElementById('deliveryCharge').innerText = delivery;
-        document.getElementById('grandTotal').innerText = subTotal + delivery;
+        document.getElementById('tGrandTotal').innerText = total;
     }
 
-    function removeCartItem(idx) { cart.splice(idx, 1); updateCartUI(); }
+    function removeTelecom(idx) { telecomCart.splice(idx, 1); updateTelecomUI(); }
 
-    function sendOrder() {
-        if (cart.length === 0) return alert("তালিকায় পণ্য বা অফার যোগ করুন।");
-        const name = document.getElementById('custName').value.trim();
-        const address = document.getElementById('custAddress').value.trim();
-        if (!name || !address) return alert("আপনার নাম, ঠিকানা ও মোবাইল নম্বর লিখুন।");
-
-        let msg = `🛒 নতুন অর্ডার - এ মালেক স্টোর এন্ড টেলিকম\n`;
-        msg += `👤 নাম: ${name}\n📍 ঠিকানা ও মোবাইল: ${address}\n\n📋 অর্ডার তালিকা:\n`;
-        cart.forEach((item, i) => {
-            msg += `${i+1}. ${item.name} - ${item.qty} ${item.unit} = ${item.price} টাকা\n`;
-        });
-        msg += `\n💰 সর্বমোট বিল: ${document.getElementById('grandTotal').innerText} টাকা`;
+    // অটোমেটিক টেলিগ্রামে অর্ডার পাঠানোর ফাংশন
+    function sendToTelegram(messageText, btnElement, successDivId, resetCallback) {
+        btnElement.disabled = true;
+        btnElement.innerText = "⏳ অর্ডার পাঠানো হচ্ছে...";
 
         const tgHost = "api." + "telegram" + ".org";
         const tgUrl = `https://${tgHost}/bot${TG_BOT_TOKEN}/sendMessage`;
+
         fetch(tgUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: TG_CHAT_ID, text: msg })
-        }).catch(err => console.log("Telegram error:", err));
+            body: JSON.stringify({ chat_id: TG_CHAT_ID, text: messageText })
+        })
+        .then(res => res.json())
+        .then(data => {
+            btnElement.disabled = false;
+            btnElement.innerText = "✅ অর্ডার কনফার্ম করুন";
+            if (data.ok) {
+                const sDiv = document.getElementById(successDivId);
+                sDiv.style.display = "block";
+                sDiv.innerHTML = "🎉 অভিনন্দন! আপনার অর্ডারটি সফলভাবে গৃহীত হয়েছে। শীঘ্রই আমাদের প্রতিনিধি যোগাযোগ করবেন।";
+                resetCallback();
+            } else {
+                alert("দুঃখিত! অর্ডার পাঠাতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
+            }
+        })
+        .catch(() => {
+            btnElement.disabled = false;
+            btnElement.innerText = "✅ অর্ডার কনফার্ম করুন";
+            alert("ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।");
+        });
+    }
 
-        window.open(WA_BASE + "?text=" + encodeURIComponent(msg), '_blank');
+    // ১ম অর্ডার (পণ্য) সাবমিট
+    function submitGroceryOrder() {
+        if (groceryCart.length === 0) return alert("আগে তালিকায় পণ্য যোগ করুন।");
+        const name = document.getElementById('gCustName').value.trim();
+        const address = document.getElementById('gCustAddress').value.trim();
+        if (!name || !address) return alert("আপনার নাম, ঠিকানা ও মোবাইল নম্বর লিখুন।");
+
+        let msg = `🛒 নতুন পণ্যের অর্ডার - এ মালেক স্টোর\n`;
+        msg += `👤 নাম: ${name}\n📍 ঠিকানা ও মোবাইল: ${address}\n\n📋 পণ্যের বিবরণ:\n`;
+        groceryCart.forEach((item, i) => {
+            msg += `${i+1}. [${item.code}] ${item.name} - ${item.qty} ${item.unit} = ${item.total} টাকা\n`;
+        });
+        msg += `\n🚚 ডেলিভারি চার্জ: ${document.getElementById('gDelivery').innerText} টাকা`;
+        msg += `\n💰 সর্বমোট বিল: ${document.getElementById('gGrandTotal').innerText} টাকা`;
+
+        const btn = document.getElementById('gOrderBtn');
+        sendToTelegram(msg, btn, 'gSuccessMsg', () => {
+            groceryCart = [];
+            updateGroceryUI();
+            document.getElementById('gCustName').value = '';
+            document.getElementById('gCustAddress').value = '';
+        });
+    }
+
+    // ২য় অর্ডার (সিম অফার) সাবমিট
+    function submitTelecomOrder() {
+        if (telecomCart.length === 0) return alert("আগে সিমের অফার যোগ করুন।");
+        const name = document.getElementById('tCustName').value.trim() || "ক্রেতা";
+        const contact = document.getElementById('tCustContact').value.trim();
+        if (!contact) return alert("আপনার যোগাযোগের মোবাইল নম্বর লিখুন।");
+
+        let msg = `📱 নতুন সিম অফার অর্ডার - এ মালেক টেলিকম\n`;
+        msg += `👤 ক্রেতার নাম: ${name}\n📞 যোগাযোগ নম্বর: ${contact}\n\n📋 অফারের বিবরণ:\n`;
+        telecomCart.forEach((item, i) => {
+            msg += `${i+1}. [${item.code}] ${item.operator} - ${item.desc} (অফার নম্বর: ${item.phone}) = ${item.price} টাকা\n`;
+        });
+        msg += `\n💰 সর্বমোট অফার বিল: ${document.getElementById('tGrandTotal').innerText} টাকা`;
+
+        const btn = document.getElementById('tOrderBtn');
+        sendToTelegram(msg, btn, 'tSuccessMsg', () => {
+            telecomCart = [];
+            updateTelecomUI();
+            document.getElementById('tCustName').value = '';
+            document.getElementById('tCustContact').value = '';
+        });
     }
 </script>
 </body>
